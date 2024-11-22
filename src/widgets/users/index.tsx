@@ -15,7 +15,7 @@ export const Users = () => {
 
 	useEffect(() => {
 		tg.ready()
-		tg.requestFullscreen()
+		// tg.requestFullscreen()
 	}, [])
 
 	useEffect(() => {
