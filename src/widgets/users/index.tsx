@@ -3,7 +3,7 @@ import { useTelegram } from "@/shared/hooks/useTelegram.ts"
 import { useEffect } from "react"
 
 export const Users = () => {
-	const {tg,user,queryId} = useTelegram();
+	const {tg,user} = useTelegram();
 
 	console.log(tg,'tggggg',user,'useruseruseruseruseruser')
 
