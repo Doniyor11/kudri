@@ -1,5 +1,5 @@
 import { useEffect } from "react"
-import { useLocation, useNavigate } from "react-router-dom"
+import { Outlet, useLocation, useNavigate } from "react-router-dom"
 
 import { AppPages } from "@/shared/constants/routes.ts"
 import { useTelegram } from "@/shared/hooks/useTelegram.ts"
@@ -28,6 +28,5 @@ export const Users = () => {
 		}
 	}, [pathname])
 
-	// return <Outlet />
-	return <div>dfgfdg</div>
+	return <Outlet />
 }
