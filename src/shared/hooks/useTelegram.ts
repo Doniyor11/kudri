@@ -14,7 +14,15 @@ export function useTelegram() {
 		}
 	}
 
+	const tgInit = () => {
+		if (tg) {
+			tg.ready()
+			tg.BackButton.show()
+		}
+	}
+
 	return {
+		tgInit,
 		onClose,
 		onToggleButton,
 		tg,
