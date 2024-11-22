@@ -1,5 +1,5 @@
 import { useEffect } from "react"
-import { Outlet, useLocation, useNavigate } from "react-router-dom"
+import { useLocation, useNavigate } from "react-router-dom"
 
 import { AppPages } from "@/shared/constants/routes.ts"
 import { useTelegram } from "@/shared/hooks/useTelegram.ts"
