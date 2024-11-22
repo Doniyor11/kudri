@@ -1,0 +1,57 @@
+.btnFilled {
+	border-radius: 12px;
+	width: 100%;
+	height: 60px;
+	backdrop-filter: blur(13px);
+	background: #ff90e0;
+
+	font-weight: 700;
+	font-size: 20px;
+	line-height: 82%;
+	color: #fff;
+
+	&.pen {
+		min-width: 60px;
+		max-width: 60px;
+		padding: 0;
+		border-radius: 100%;
+	}
+}
+
+.drawerRoot {
+	border-radius: 20px 20px 0 0;
+}
+
+.drawerClose {
+	border-radius: 100%;
+	width: 35px;
+	height: 35px;
+	background: rgba(147, 147, 147, 0.3);
+
+	&:hover {
+		background: rgba(147, 147, 147, 0.3);
+	}
+
+	svg {
+		width: 18px !important;
+		height: 18px !important;
+
+		path {
+			fill: #ffffff;
+			stroke: #ffffff;
+		}
+	}
+}
+
+.drawerBody {
+	height: calc(100% - 85px);
+
+	.drawerTxt {
+		font-weight: 600;
+		font-size: 20px;
+		line-height: 121%;
+		text-align: center;
+		color: #abb5bd;
+		max-width: 280px;
+	}
+}

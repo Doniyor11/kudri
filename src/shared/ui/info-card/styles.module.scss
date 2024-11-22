@@ -1,0 +1,74 @@
+.card {
+	width: 100%;
+	padding: 20px 25px;
+	background: #fbf6fa;
+	display: flex;
+	align-items: center;
+	column-gap: 22px;
+	border-radius: 20px;
+
+	.image {
+		border: 3px solid rgba(245, 52, 191, 0.3);
+		border-radius: 100%;
+		width: 80px;
+		min-width: 80px;
+		max-width: 80px;
+		height: 80px;
+		padding: 0;
+		overflow: hidden;
+
+		img {
+			width: 100% !important;
+			height: 100% !important;
+			object-fit: cover !important;
+		}
+	}
+
+	.content {
+		display: flex;
+		column-gap: 22px;
+		align-items: flex-end;
+		width: 100%;
+
+		p {
+			color: #b086a4;
+			letter-spacing: 0.01em;
+		}
+
+		.name {
+			font-weight: 700;
+			font-size: 20px;
+			line-height: 115%;
+		}
+
+		.service {
+			font-weight: 600;
+			font-size: 14px;
+			line-height: 164%;
+
+			span {
+				font-weight: 700;
+			}
+		}
+
+		.badge {
+			border-radius: 9px;
+			width: 100%;
+			padding: 4.5px 6px;
+			backdrop-filter: blur(26px);
+			background: rgba(245, 52, 191, 0.1);
+
+			font-weight: 700;
+			font-size: 14px;
+			line-height: 126%;
+			text-align: center;
+			color: #b086a4;
+		}
+
+		.tgLink {
+			display: flex;
+			align-items: center;
+			column-gap: 8px;
+		}
+	}
+}

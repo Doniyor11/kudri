@@ -1,0 +1,125 @@
+import { Box, Button, Flex, Text } from "@mantine/core"
+import cx from "clsx"
+import { useNavigate } from "react-router-dom"
+
+import { useAddNoteStore } from "@/features/add-note/model"
+import { AddNote } from "@/features/add-note/ui"
+import { useCompleteDrawerStore } from "@/features/complete-drawer/model"
+import { CompleteDrawer } from "@/features/complete-drawer/ui"
+
+import { ReactComponent as IconPen } from "@/shared/assets/images/icon-pencil.svg"
+import ImageCat from "@/shared/assets/images/image-cat.png"
+import { AppPages } from "@/shared/constants/routes.ts"
+import { InfoCard } from "@/shared/ui/info-card"
+
+import s from "./styles.module.scss"
+
+const Records = () => {
+	const navigate = useNavigate()
+	const [setCompleteDrawer] = useCompleteDrawerStore((s) => [
+		s.setCompleteDrawer,
+	])
+	const [setAddNote] = useAddNoteStore((s) => [s.setAddNote])
+	return (
+		<>
+			<div className={cx(s.sectionWrapper, "container")}>
+				<div className={s.cards}>
+					<div className={s.card}>
+						<Text className={s.label}>Заявки</Text>
+						<InfoCard
+							date={"15.10, 13:00"}
+							name={"Анастасия Ваенга"}
+							price={"2000р"}
+							services={"депиляция ног, подмышек"}
+							image={ImageCat}
+							tgLink={"#"}
+						/>
+						<Flex gap={14} mt={10}>
+							<Button className={cx(s.cardBtn, s.acceptBtn)}>Принять</Button>
+							<Button className={cx(s.cardBtn, s.cancelBtn)}>Отменить</Button>
+							{/*<Button className={cx(s.cardBtn,s.addBtn)}>*/}
+							{/*    Добавить заметку*/}
+							{/*</Button>*/}
+						</Flex>
+					</div>
+					<div className={s.card}>
+						<Text className={s.label}>Активные записи</Text>
+						<InfoCard
+							date={"15.10, 12:00"}
+							name={"Лолита Дмитриевна"}
+							price={"1400р"}
+							services={"депиляция ног"}
+							image={ImageCat}
+							tgLink={"#"}
+						/>
+						<Flex gap={14} mt={10}>
+							<Button
+								className={cx(s.cardBtn, s.acceptBtn)}
+								onClick={() => setCompleteDrawer(true)}
+							>
+								Завершить
+							</Button>
+
+							<Button
+								className={cx(s.cardBtn, s.addBtn)}
+								onClick={() => setAddNote(true)}
+							>
+								Добавить заметку
+							</Button>
+						</Flex>
+					</div>
+					<div className={s.card}>
+						<Text className={s.label}>История</Text>
+						<InfoCard
+							date={"15.10, 8:00"}
+							name={"Дора Дуровна"}
+							price={"2400р"}
+							services={"депиляция ног"}
+							image={ImageCat}
+							tgLink={"#"}
+						/>
+						<Flex gap={14} mt={10}>
+							<Button
+								className={cx(s.cardBtn, s.acceptBtn)}
+								onClick={() => setCompleteDrawer(true)}
+							>
+								Завершить
+							</Button>
+
+							<Button
+								className={cx(s.cardBtn, s.addBtn)}
+								onClick={() => setAddNote(true)}
+							>
+								Добавить заметку
+							</Button>
+						</Flex>
+					</div>
+				</div>
+				<Box mt={12}>
+					<Flex gap={20}>
+						<Button
+							className={s.btnFilled}
+							onClick={() => navigate(AppPages.AddRecordPage)}
+						>
+							Назначить запись
+						</Button>
+						<Button className={cx(s.btnFilled, s.pen)}>
+							<IconPen />
+						</Button>
+					</Flex>
+					<Button
+						mt={10}
+						className={s.btnFilled}
+						onClick={() => navigate(AppPages.InviteClientPage)}
+					>
+						Пригласить клиента
+					</Button>
+				</Box>
+			</div>
+			<AddNote />
+			<CompleteDrawer />
+		</>
+	)
+}
+
+export default Records

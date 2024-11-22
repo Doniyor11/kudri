@@ -1,0 +1,15 @@
+.button {
+	border-radius: 12px;
+
+	backdrop-filter: blur(13px);
+	background: #ff90e0;
+
+	font-weight: 700;
+	font-size: 20px;
+	line-height: 82%;
+	letter-spacing: 0;
+
+	&:hover {
+		background: #ff90e0;
+	}
+}

@@ -1,0 +1,86 @@
+.sectionWrapper {
+	height: 100vh;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	position: relative;
+
+	.content {
+		.label {
+			font-weight: 700;
+			font-size: 22px;
+			line-height: 91%;
+			color: #000;
+			margin-bottom: 10px;
+		}
+
+		.cards {
+			height: calc(100vh - 176px);
+			overflow: auto;
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			grid-template-rows: auto;
+			grid-column-gap: 10px;
+			grid-row-gap: 16px;
+
+			.card {
+				width: 100%;
+
+				&.disabled {
+					opacity: 0.3;
+				}
+
+				.point {
+					border-radius: 45px;
+					width: 10px;
+					height: 10px;
+					background: #31eb7b;
+				}
+
+				.name {
+					font-weight: 700;
+					font-size: 17px;
+					line-height: 92%;
+					letter-spacing: 0.01em;
+					color: #151515;
+					margin: 12px 0 10px;
+					display: flex;
+					align-items: center;
+					column-gap: 8px;
+				}
+
+				.infoText {
+					font-weight: 600;
+					font-size: 15px;
+					line-height: 109%;
+					letter-spacing: 0.01em;
+					color: rgba(21, 21, 21, 0.42);
+				}
+
+				.btn {
+					margin-top: 16px;
+					border-radius: 12px;
+					width: 100%;
+					height: 48px;
+					background: #ff90e0;
+
+					font-weight: 700;
+					font-size: 20px;
+					line-height: 80%;
+					color: #fff;
+				}
+			}
+		}
+	}
+
+	.addBtn {
+		width: 68px;
+		height: 68px;
+		border-radius: 100%;
+		background: #f897dd;
+		padding: 0;
+		position: absolute;
+		bottom: 30px;
+		right: 16px;
+	}
+}
