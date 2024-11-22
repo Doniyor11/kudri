@@ -2,16 +2,12 @@ import { ActionIcon, Button, Center, Input, Switch, Text } from "@mantine/core"
 import cx from "clsx"
 import { IMaskInput } from "react-imask"
 
-import { useDatePickerStore } from "@/features/date-picker/model"
-import { DatePicker } from "@/features/date-picker/ui"
-
 import { ReactComponent as IconArrow } from "@/shared/assets/images/icon-arrow-left-2.svg"
 import { ReactComponent as IconPen } from "@/shared/assets/images/icon-pencil.svg"
 
 import s from "./styles.module.scss"
 
 export const ScheduleAppointment = () => {
-	const [setOpenDrawer] = useDatePickerStore((s) => [s.setOpenDrawer])
 	return (
 		<>
 			<div className={cx(s.sectionWrapper, "container")}>
@@ -66,16 +62,8 @@ export const ScheduleAppointment = () => {
 					</div>
 				</div>
 
-				<Button
-					className={s.btn}
-					onClick={() => {
-						setOpenDrawer(true)
-					}}
-				>
-					Оплатить подписку
-				</Button>
+				<Button className={s.btn}>Оплатить подписку</Button>
 			</div>
-			<DatePicker />
 		</>
 	)
 }

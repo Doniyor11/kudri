@@ -5,6 +5,7 @@ export enum AppPages {
 	RecordsPage = "/records",
 	AddRecordPage = "/add-records",
 	InviteClientPage = "/invite-client",
+	ChooseDatePage = "/choose-date",
 	MasterInfo = "/:id",
 	NotFoundPage = "/404",
 	AnyPage = "*",

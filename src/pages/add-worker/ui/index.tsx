@@ -91,7 +91,9 @@ export const AddWorker = () => {
 
 				<Button
 					className={s.btn}
-					onClick={() => navigate(AppPages.RecordsListPage)}
+					onClick={() => {
+						navigate(AppPages.RootPage)
+					}}
 				>
 					Оплатить подписку
 				</Button>

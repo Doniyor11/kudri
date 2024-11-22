@@ -10,11 +10,9 @@ import {
 import cx from "clsx"
 import { useState } from "react"
 import { Marker } from "react-leaflet"
+import { useNavigate, useParams } from "react-router-dom"
 
 import { MapWrapper } from "@/widgets/map-wrapper"
-
-import { useDatePickerStore } from "@/features/date-picker/model"
-import { DatePicker } from "@/features/date-picker/ui"
 
 import { ReactComponent as IconArrow } from "@/shared/assets/images/icon-arrow-left.svg"
 import { ReactComponent as IconCalendar } from "@/shared/assets/images/icon-calender.svg"
@@ -22,12 +20,20 @@ import { ReactComponent as IconHeart } from "@/shared/assets/images/icon-heart.s
 import { ReactComponent as IconPin } from "@/shared/assets/images/icon-pin.svg"
 import { ReactComponent as IconStar } from "@/shared/assets/images/icon-star.svg"
 import ImageMaster from "@/shared/assets/images/image-master-2.png"
+import { AppPages } from "@/shared/constants/routes.ts"
 
+import { useGetUserRecordsQuery } from "../api/query.ts"
 import s from "./styles.module.scss"
 
 const MasterInfoPage = () => {
-	const [setOpenDrawer] = useDatePickerStore((s) => [s.setOpenDrawer])
+	const params = useParams()
+	const navigate = useNavigate()
+
 	const [like, setLike] = useState(false)
+
+	const { data } = useGetUserRecordsQuery(params.id)
+
+	console.log(data, "data")
 	return (
 		<>
 			<Box className={s.sectionWrapper}>
@@ -68,7 +74,12 @@ const MasterInfoPage = () => {
 						В сфере депиляции я уже более 5 лет, обожаю свою работу :) Не делаю
 						зону бикини.
 					</Text>
-					<div className={s.datePicker} onClick={() => setOpenDrawer(true)}>
+					<div
+						className={s.datePicker}
+						onClick={() => {
+							navigate(AppPages.ChooseDatePage)
+						}}
+					>
 						<Text component={"p"}>
 							<IconCalendar />
 							13 сентября, 16:00
@@ -117,11 +128,15 @@ const MasterInfoPage = () => {
 						</div>
 					</div>
 				</Box>
-				<Button className={s.sendBtn} onClick={() => console.log("click")}>
+				<Button
+					className={s.sendBtn}
+					onClick={() => {
+						navigate(AppPages.RootPage)
+					}}
+				>
 					Записаться, 13 сентября, 16:00
 				</Button>
 			</Box>
-			<DatePicker />
 		</>
 	)
 }

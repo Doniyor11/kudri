@@ -1,9 +1,10 @@
 import { createBrowserRouter, Navigate } from "react-router-dom"
 
 import { AddWorker } from "@/pages/add-worker/ui"
+import { DatePicker } from "@/pages/date-picker/ui"
 import HomePage from "@/pages/home/ui"
 import InviteClient from "@/pages/invite-client/ui"
-import MasterInfo from "@/pages/master-info"
+import MasterInfo from "@/pages/master-info/ui"
 import NotFoundPage from "@/pages/not-found"
 import Records from "@/pages/records/ui"
 import { ScheduleAppointment } from "@/pages/schedule-appointment/ui"
@@ -26,6 +27,10 @@ export const router = createBrowserRouter([
 			{
 				path: AppPages.MasterInfo,
 				element: <MasterInfo />,
+			},
+			{
+				path: AppPages.ChooseDatePage,
+				element: <DatePicker />,
 			},
 			{
 				index: true,

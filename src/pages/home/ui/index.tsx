@@ -1,15 +1,22 @@
-import {Box, Button, Image, Text} from "@mantine/core"
+import { Box, Button, Image, Text } from "@mantine/core"
 import cx from "clsx"
-import {useNavigate} from "react-router-dom"
+import { useNavigate } from "react-router-dom"
 
 import ImageMaster from "@/shared/assets/images/image-master.png"
-import {AppPages} from "@/shared/constants/routes.ts"
+import { userId } from "@/shared/constants/api-keys.ts"
+import { AppPages } from "@/shared/constants/routes.ts"
 
+// import { useTelegram } from "@/shared/hooks/useTelegram.ts"
+import { useUserGetOrderQuery } from "../api/query.ts"
 import s from "./styles.module.scss"
 
 const HomePage = () => {
 	const navigate = useNavigate()
-	// const {data} = useUserGetOrdersQuery()
+	// const { user } = useTelegram()
+
+	const { data } = useUserGetOrderQuery(userId)
+
+	console.log(data, "data")
 
 	return (
 		<>

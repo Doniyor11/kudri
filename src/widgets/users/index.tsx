@@ -11,7 +11,7 @@ export const Users = () => {
 
 	const { tg, user } = useTelegram()
 
-	console.log(tg, "tggggg", user, "useruseruseruseruseruser")
+	console.log(tg, "tg", user, "user")
 
 	useEffect(() => {
 		tg.ready()
