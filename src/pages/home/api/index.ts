@@ -9,3 +9,10 @@ export const getUserGetOrder = async (tg_id: number | undefined) => {
 	})
 	return response.data
 }
+
+export const checkUserRole = async (tg_id: number | undefined) => {
+	const response = await clientApi.post(`${apiKeys.check_user_role}`, {
+		tg_id,
+	})
+	return response.data
+}
