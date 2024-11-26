@@ -58,7 +58,7 @@ const MasterInfoPage = () => {
 				</div>
 				<Box className={cx(s.content, "container")}>
 					<Text component={"p"} className={s.name}>
-						Елена Ямская, 28 <div className={s.point} />
+						Елена Ямская, 28 <span className={s.point} />
 					</Text>
 					<Flex m={"10px 0"} align={"center"} gap={12}>
 						<Text className={s.info}>

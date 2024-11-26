@@ -29,7 +29,7 @@ const WorkersList = () => {
 								fit={"cover"}
 							/>
 							<Text className={s.name} component={"p"}>
-								Наталья Вишнева <div className={s.point} />
+								Наталья Вишнева <span className={s.point} />
 							</Text>
 							<Text className={s.infoText} component={"p"}>
 								Депиляция ног, <br /> подмышек 18 августа, 12:00
