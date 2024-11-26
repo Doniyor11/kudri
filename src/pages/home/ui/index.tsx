@@ -1,11 +1,13 @@
 import { Box, Button, Image, Text } from "@mantine/core"
 import cx from "clsx"
 import { useEffect } from "react"
+import { When } from "react-if"
 import { useNavigate } from "react-router-dom"
 
 import ImageMaster from "@/shared/assets/images/image-master.png"
 import { AppPages } from "@/shared/constants/routes.ts"
 import { useViewerStore } from "@/shared/stores/viewer"
+import { Loader } from "@/shared/ui/loader"
 
 import { useCheckUserRoleQuery, useUserGetOrderQuery } from "../api/query.ts"
 import s from "./styles.module.scss"
@@ -31,6 +33,9 @@ const HomePage = () => {
 
 	return (
 		<>
+			<When condition={isLoading}>
+				<Loader />
+			</When>
 			<Box className={cx(s.sectionWrapper, "container")}>
 				<div className={s.content}>
 					<Text component={"p"} className={s.label}>
