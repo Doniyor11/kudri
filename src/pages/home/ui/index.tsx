@@ -4,27 +4,30 @@ import { useEffect } from "react"
 import { useNavigate } from "react-router-dom"
 
 import ImageMaster from "@/shared/assets/images/image-master.png"
-import { userId } from "@/shared/constants/api-keys.ts"
 import { AppPages } from "@/shared/constants/routes.ts"
+import { useViewerStore } from "@/shared/stores/viewer"
 
-// import { useTelegram } from "@/shared/hooks/useTelegram.ts"
 import { useCheckUserRoleQuery, useUserGetOrderQuery } from "../api/query.ts"
 import s from "./styles.module.scss"
 
 const HomePage = () => {
 	const navigate = useNavigate()
-	// const { user } = useTelegram()
 
-	const { data } = useUserGetOrderQuery(userId)
-	const { mutate } = useCheckUserRoleQuery()
+	const [userTgInfo, webAppUser] = useViewerStore((s) => [
+		s.userTgInfo,
+		s.webAppUser,
+	])
+
+	const { data } = useUserGetOrderQuery()
+	const { mutate, isLoading } = useCheckUserRoleQuery()
 
 	useEffect(() => {
-		if (userId) {
-			mutate(userId)
+		if (userTgInfo?.id) {
+			mutate(userTgInfo?.id)
 		}
-	}, [])
+	}, [userTgInfo?.id])
 
-	console.log(data, "data")
+	console.log(data, "data", isLoading, "isLoading", webAppUser, "webAppUser")
 
 	return (
 		<>
@@ -45,7 +48,7 @@ const HomePage = () => {
 								fit={"cover"}
 							/>
 							<Text className={s.name} component={"p"}>
-								Наталья Вишнева <div className={s.point} />
+								Наталья Вишнева <span className={s.point} />
 							</Text>
 							<Text className={s.infoText} component={"p"}>
 								Депиляция ног, <br /> подмышек 18 августа, 12:00

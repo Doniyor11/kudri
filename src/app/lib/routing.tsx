@@ -1,5 +1,7 @@
 import { createBrowserRouter, Navigate } from "react-router-dom"
 
+import { WrapperRoute } from "@/app/lib/wrapper-route.tsx"
+
 import { AddWorker } from "@/pages/add-worker/ui"
 import { DatePicker } from "@/pages/date-picker/ui"
 import HomePage from "@/pages/home/ui"
@@ -10,14 +12,12 @@ import Records from "@/pages/records/ui"
 import { ScheduleAppointment } from "@/pages/schedule-appointment/ui"
 import WorkersList from "@/pages/workers-list"
 
-import { Users } from "@/widgets/users"
-
 import { AppPages } from "@/shared/constants/routes"
 
 export const router = createBrowserRouter([
 	{
 		path: AppPages.RootPage,
-		element: <Users />,
+		element: <WrapperRoute />,
 		children: [
 			{
 				index: true,

@@ -16,5 +16,3 @@ export enum apiKeys {
 	user_notes = "user-notes",
 	get_user_records = "get_user_records",
 }
-
-export const userId = 1452109307
