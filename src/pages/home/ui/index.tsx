@@ -1,14 +1,14 @@
-import { Box, Button, Image, Text } from "@mantine/core"
+import {Box, Button, Image, Text} from "@mantine/core"
 import cx from "clsx"
-import { useEffect } from "react"
-import { useNavigate } from "react-router-dom"
+import {useEffect} from "react"
+import {useNavigate} from "react-router-dom"
 
 import ImageMaster from "@/shared/assets/images/image-master.png"
-import { userId } from "@/shared/constants/api-keys.ts"
-import { AppPages } from "@/shared/constants/routes.ts"
+import {userId} from "@/shared/constants/api-keys.ts"
+import {AppPages} from "@/shared/constants/routes.ts"
 
 // import { useTelegram } from "@/shared/hooks/useTelegram.ts"
-import { useCheckUserRoleQuery, useUserGetOrderQuery } from "../api/query.ts"
+import {useCheckUserRoleQuery, useUserGetOrderQuery} from "../api/query.ts"
 import s from "./styles.module.scss"
 
 const HomePage = () => {
@@ -81,6 +81,7 @@ const HomePage = () => {
 					Стать мастером
 				</Button>
 			</Box>
+			{/*<Loader/>*/}
 		</>
 	)
 }

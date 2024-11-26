@@ -4,6 +4,10 @@ import { ToastContainer } from "react-toastify"
 export const WithToastify = (Component: FC) => () => (
 	<>
 		<Component />
-		<ToastContainer limit={2} position="bottom-right" />
+		<ToastContainer
+			limit={2}
+			position="top-center"
+			className="custom-toast-container"
+		/>
 	</>
 )
