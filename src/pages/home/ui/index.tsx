@@ -53,8 +53,6 @@ const HomePage = () => {
 												key={serviceIndex}
 											>
 												{getValueFromGivenObjectByKey(service, "service_name")},
-												<br />
-												{getValueFromGivenObjectByKey(service, "time")}
 											</Text>
 										))}
 

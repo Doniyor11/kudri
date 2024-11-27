@@ -3,7 +3,7 @@ export const getValueFromGivenObjectByKey = (
 	key: string | ((object: Record<string, any>) => any),
 	onNotFoundValueMsg = "—",
 ) => {
-	if (!key || !object) return
+	if (!key || !object) return onNotFoundValueMsg
 	if (typeof key === "function") {
 		// eslint-disable-next-line consistent-return
 		return key(object)
