@@ -46,15 +46,9 @@ const HomePage = () => {
 											{getValueFromGivenObjectByKey(item, "name")}
 											<span className={s.point} />
 										</Text>
-										{item.services?.map((service, serviceIndex) => (
-											<Text
-												className={s.infoText}
-												component={"p"}
-												key={serviceIndex}
-											>
-												{getValueFromGivenObjectByKey(service, "service_name")},
-											</Text>
-										))}
+										<Text className={s.infoText} component={"p"}>
+											{item.services?.map((i) => i.service_name).join(", ")}
+										</Text>
 
 										<Button onClick={() => navigate("/1")} className={s.btn}>
 											Подробности
