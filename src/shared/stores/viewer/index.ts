@@ -1,7 +1,8 @@
 import { create } from "zustand"
 import { devtools } from "zustand/middleware"
 
-import { AppPages } from "@/shared/constants/routes.ts"
+import { AppPages, routeHistory } from "@/shared/constants/routes.ts"
+import { UserRoles } from "@/shared/types/example-user.ts"
 
 import { InitialState, IViewerStore } from "./types.ts"
 
@@ -14,29 +15,41 @@ const tg = Telegram.WebApp
 export const useViewerStore = create<IViewerStore>()(
 	devtools((set) => ({
 		...initialState,
-		initTelegram: () => {
+		initTelegram: (mutate) => {
 			// init telegram
 			tg.ready()
 
 			// full screen mode
 			// tg.requestFullscreen()
 
+			const user = tg.initDataUnsafe?.user
+			if (user) {
+				mutate(user.id)
+			}
 			set({
-				userTgInfo: tg.initDataUnsafe?.user || null,
+				userTgInfo: user,
 			})
 		},
-		backButtonEvents: ({ pathname, callBackEvent }) => {
-			if (pathname === AppPages.RootPage) {
+		backButtonEvents: ({ pathname }) => {
+			if (
+				pathname === AppPages.RootPage ||
+				pathname === AppPages.RecordsListPage
+			) {
 				tg.BackButton.hide()
 			} else {
 				tg.BackButton.show()
 				tg.BackButton.onClick(() => {
-					callBackEvent()
+					history.go(-1)
 				})
 			}
 		},
 		getUserInfo: (data) => {
-			console.log(data, "data")
+			if (data.role === UserRoles.MASTER) {
+				routeHistory.push(AppPages.RecordsListPage)
+			} else {
+				routeHistory.push(AppPages.RootPage)
+			}
+			set({ webAppUser: data })
 		},
 	})),
 )

@@ -1,11 +1,13 @@
 import { useEffect } from "react"
-import { Outlet, useLocation, useNavigate } from "react-router-dom"
+import { Outlet, useLocation } from "react-router-dom"
 
 import { useViewerStore } from "@/shared/stores/viewer"
+import { useUserInfoQuery } from "@/shared/stores/viewer/query.ts"
 
 export const WrapperRoute = () => {
-	const navigate = useNavigate()
 	const { pathname } = useLocation()
+
+	const { mutate } = useUserInfoQuery()
 
 	const [initTelegram, backButtonEvents] = useViewerStore((s) => [
 		s.initTelegram,
@@ -13,15 +15,12 @@ export const WrapperRoute = () => {
 	])
 
 	useEffect(() => {
-		initTelegram()
+		initTelegram(mutate)
 	}, [])
 
 	useEffect(() => {
 		backButtonEvents({
 			pathname,
-			callBackEvent: () => {
-				navigate(-1)
-			},
 		})
 	}, [pathname])
 

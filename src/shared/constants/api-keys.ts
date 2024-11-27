@@ -15,4 +15,5 @@ export enum apiKeys {
 	notes_master_id = "notes_master_id",
 	user_notes = "user-notes",
 	get_user_records = "get_user_records",
+	master_list = "master_list",
 }

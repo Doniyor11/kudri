@@ -1,3 +1,5 @@
+import { createBrowserHistory } from "history"
+
 export enum AppPages {
 	RootPage = "/",
 	RecordsListPage = "/records-list",
@@ -10,3 +12,5 @@ export enum AppPages {
 	NotFoundPage = "/404",
 	AnyPage = "*",
 }
+
+export const routeHistory = createBrowserHistory()

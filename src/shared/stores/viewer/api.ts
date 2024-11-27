@@ -1,0 +1,9 @@
+import clientApi from "../../api/base-api.ts"
+import { apiKeys } from "../../constants/api-keys.ts"
+
+export const webUserInfo = async (tg_id: number | undefined) => {
+	const response = await clientApi.post(`${apiKeys.check_user_role}`, {
+		tg_id,
+	})
+	return response.data
+}

@@ -1,8 +1,11 @@
-import { Loader } from "@mantine/core"
-import { RouterProvider } from "react-router-dom"
+import { Suspense } from "react"
 
-import { router } from "./routing"
+import { Loader } from "@/shared/ui/loader"
+
+import { RoutesViews } from "./routing.tsx"
 
 export const WithRouter = () => () => (
-	<RouterProvider router={router} fallbackElement={<Loader />} />
+	<Suspense fallback={<Loader />}>
+		<RoutesViews />
+	</Suspense>
 )

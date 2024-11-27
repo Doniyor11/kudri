@@ -1,18 +1,13 @@
 import { TelegramWebApps } from "@/shared/types/declarations"
+import { ViewerInfo } from "@/shared/types/example-user.ts"
 
 export interface InitialState {
 	userTgInfo: null | TelegramWebApps.WebAppUser
-	webAppUser: null
+	webAppUser: null | ViewerInfo
 }
 
 export interface IViewerStore extends InitialState {
-	initTelegram: () => void
-	backButtonEvents: ({
-		pathname,
-		callBackEvent,
-	}: {
-		pathname: string
-		callBackEvent: () => void
-	}) => void
-	getUserInfo: (data: unknown) => void
+	initTelegram: (mutate: (id: number | undefined) => void) => void
+	backButtonEvents: ({ pathname }: { pathname: string }) => void
+	getUserInfo: (data: ViewerInfo) => void
 }

@@ -1,18 +1,21 @@
 import clientApi from "@/shared/api/base-api.ts"
 import { apiKeys } from "@/shared/constants/api-keys.ts"
 
-export const getUserGetOrder = async (tg_id: number | undefined) => {
-	const response = await clientApi.get(`${apiKeys.user_get_orders}`, {
-		params: {
-			tg_id,
-		},
-	})
-	return response.data
+interface Services {
+	service_name: string
+	price: number
+	time: number
 }
 
-export const checkUserRole = async (tg_id: number | undefined) => {
-	const response = await clientApi.post(`${apiKeys.check_user_role}`, {
-		tg_id,
-	})
+interface MasterList {
+	name: string
+	photo: string | null
+	services: Services[]
+}
+
+export const getUserGetOrder = async () => {
+	const response = await clientApi.get<{ data: MasterList[] }>(
+		`${apiKeys.master_list}`,
+	)
 	return response.data
 }
