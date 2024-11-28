@@ -23,6 +23,7 @@ export const useViewerStore = create<IViewerStore>()(
 			// tg.requestFullscreen()
 
 			const user = tg.initDataUnsafe?.user
+			console.log(tg.initDataUnsafe, "tg.initDataUnsafe")
 			if (user) {
 				mutate(user.id)
 			}

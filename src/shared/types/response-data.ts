@@ -4,3 +4,14 @@ export interface IResponseData<T> {
 	statusCode: number
 	show: boolean
 }
+
+interface Errors {
+	input: string
+	loc: string[]
+	msg: string
+	type: string
+}
+
+export interface ResponseError {
+	detail: Errors[]
+}
