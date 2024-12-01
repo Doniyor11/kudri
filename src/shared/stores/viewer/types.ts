@@ -11,3 +11,10 @@ export interface IViewerStore extends InitialState {
 	backButtonEvents: ({ pathname }: { pathname: string }) => void
 	getUserInfo: (data: ViewerInfo) => void
 }
+
+export interface Service {
+	id: number
+	service_name: string
+	price: number
+	time: number
+}

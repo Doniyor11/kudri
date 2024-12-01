@@ -8,7 +8,7 @@ import { AppPages } from "@/shared/constants/routes.ts"
 
 import s from "./styles.module.scss"
 
-const WorkersList = () => {
+export const WorkersList = () => {
 	const navigate = useNavigate()
 	return (
 		<>
@@ -66,5 +66,3 @@ const WorkersList = () => {
 		</>
 	)
 }
-
-export default WorkersList

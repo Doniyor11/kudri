@@ -1,3 +1,5 @@
+import dayjs from "dayjs"
+
 import clientApi from "@/shared/api/base-api.ts"
 import { apiKeys } from "@/shared/constants/api-keys.ts"
 
@@ -9,7 +11,7 @@ export async function createMaster(body: UserId & FormValues) {
 	Object.entries(body).forEach(([key, value]) => {
 		if (!value) return
 		if (value instanceof Date) {
-			formData.append(key, value.toLocaleDateString())
+			formData.append(key, dayjs(value).format("YYYY-MM-DD"))
 		} else {
 			formData.append(key, value)
 		}

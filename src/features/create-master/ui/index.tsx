@@ -6,6 +6,7 @@ import {
 	Image,
 	Input,
 	Select,
+	Switch,
 	Text,
 } from "@mantine/core"
 import { DateInput } from "@mantine/dates"
@@ -25,7 +26,9 @@ import {
 // import { ReactComponent as IconArrow } from "@/shared/assets/images/icon-arrow-left-2.svg"
 import { ReactComponent as IconPen } from "@/shared/assets/images/icon-pencil.svg"
 import { AppPages } from "@/shared/constants/routes.ts"
+import { getValueFromGivenObjectByKey } from "@/shared/libs/utils.ts"
 import { useViewerStore } from "@/shared/stores/viewer"
+import { useServiceList } from "@/shared/stores/viewer/query.ts"
 
 const validationStr = (value: string) =>
 	value.toString().length ? null : "Это поле обязательное"
@@ -42,6 +45,8 @@ export const CreateMaster = () => {
 		},
 	})
 
+	const { data } = useServiceList()
+
 	const form = useForm<FormValues>({
 		initialValues,
 
@@ -52,7 +57,6 @@ export const CreateMaster = () => {
 			city: validationStr,
 			name: validationStr,
 			last_name: validationStr,
-			middle_name: validationStr,
 		},
 	})
 
@@ -113,16 +117,6 @@ export const CreateMaster = () => {
 			>
 				<Input placeholder={"Фамилия"} {...form.getInputProps("last_name")} />
 			</Input.Wrapper>
-			<Input.Wrapper
-				label={"Отчество"}
-				className={s.inputWrapper}
-				error={form.errors.middle_name}
-			>
-				<Input
-					placeholder={"Отчество"}
-					{...form.getInputProps("middle_name")}
-				/>
-			</Input.Wrapper>
 			<Input.Wrapper label={"Год рождения"} className={s.inputWrapper}>
 				<DateInput
 					valueFormat="DD/MM/YYYY"
@@ -138,7 +132,10 @@ export const CreateMaster = () => {
 			</Input.Wrapper>
 			<Input.Wrapper label={"Стаж"} className={s.inputWrapper}>
 				<Select
-					data={["1 лет", "2 лет"]}
+					data={Array.from({ length: 10 }, (_, i) => ({
+						value: `${i + 1}`,
+						label: `${i + 1} год`,
+					}))}
 					placeholder={"Выберите стаж:"}
 					{...form.getInputProps("work_experience")}
 				/>
@@ -166,10 +163,14 @@ export const CreateMaster = () => {
 						{...form.getInputProps("specialization")}
 					/>
 				</Input.Wrapper>
-				{/*<div className={s.item}>*/}
-				{/*	<Text component={"p"}>Депиляция лица</Text>*/}
-				{/*	<Switch className={s.switch} size={"md"} />*/}
-				{/*</div>*/}
+				{data?.map((item, index) => (
+					<div className={s.item} key={index}>
+						<Text component={"p"}>
+							{getValueFromGivenObjectByKey(item, "service_name")}
+						</Text>
+						<Switch className={s.switch} size={"md"} />
+					</div>
+				))}
 				{/*<div className={s.item}>*/}
 				{/*	<Text component={"p"}>Депиляция ног</Text>*/}
 				{/*	<Switch className={s.switch} size={"md"} />*/}

@@ -1,18 +1,19 @@
-import { useMutation } from "@tanstack/react-query"
-import { toast } from "react-toastify"
+import { useMutation, useQuery } from "@tanstack/react-query"
 
+import { apiKeys } from "../../constants/api-keys.ts"
 import { ViewerInfo } from "../../types/example-user.ts"
-import { webUserInfo } from "./api"
+import { getServiceList, webUserInfo } from "./api"
 import { useViewerStore } from "./index.ts"
 
 export const useUserInfoQuery = () => {
 	const [getUserInfo] = useViewerStore((s) => [s.getUserInfo])
 	return useMutation((id: number | undefined) => webUserInfo(id), {
-		onError: (error: any) => {
-			toast.error(error.message)
-		},
 		onSuccess: (data: ViewerInfo) => {
 			getUserInfo(data)
 		},
 	})
+}
+
+export const useServiceList = () => {
+	return useQuery([apiKeys.service_list], getServiceList, {})
 }

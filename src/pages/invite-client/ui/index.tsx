@@ -7,7 +7,7 @@ import { AppPages } from "@/shared/constants/routes.ts"
 
 import s from "./styles.module.scss"
 
-const InviteClient = () => {
+export const InviteClient = () => {
 	const navigate = useNavigate()
 	const link = "https://t.me/PepsGameBot/app?startapp=1460617279"
 	const handleShare = () => {
@@ -54,5 +54,3 @@ const InviteClient = () => {
 		</div>
 	)
 }
-
-export default InviteClient

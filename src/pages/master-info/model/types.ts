@@ -1,0 +1,66 @@
+export interface IMasterDetail {
+	address: null | string
+	description: null | string
+	is_active: boolean
+	lat: null | number
+	lon: null | number
+	name: string
+	photo_path: string
+	services: Service[]
+	subscription_duration: string
+	work_experience: null | number
+}
+
+interface Service {
+	id: number
+	price: number
+	service_name: string
+	time: number
+}
+
+export interface InitialState {
+	orderValues: {
+		order_date: string | null
+		start_time: string | null
+		end_time: string | null
+		service_id: number | null
+	}
+}
+
+export interface IMasterInfoStore extends InitialState {
+	updateOrderValues: <
+		Key extends keyof InitialState["orderValues"],
+		Value extends InitialState["orderValues"][Key],
+	>({
+		key,
+		value,
+	}: {
+		key: Key
+		value: Value
+	}) => void
+
+	clearOrderValues: () => void
+}
+
+export interface AvailableDateParams {
+	master_id: string | undefined
+	service_id: number | null
+	month: number
+	year: number
+}
+
+export interface AvailableTimesParams {
+	master_id: string | undefined
+	service_id: number | null
+	order_date: string | null
+}
+
+export interface OrderCreate {
+	master_id: number
+	user_id: number
+	order_date: string
+	service_id: number
+	start_time: string
+	end_time: string
+	accepted: boolean
+}

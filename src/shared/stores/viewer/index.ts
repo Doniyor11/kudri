@@ -23,7 +23,6 @@ export const useViewerStore = create<IViewerStore>()(
 			// tg.requestFullscreen()
 
 			const user = tg.initDataUnsafe?.user
-			console.log(tg.initDataUnsafe, "tg.initDataUnsafe")
 			if (user) {
 				mutate(user.id)
 			}
@@ -32,10 +31,7 @@ export const useViewerStore = create<IViewerStore>()(
 			})
 		},
 		backButtonEvents: ({ pathname }) => {
-			if (
-				pathname === AppPages.RootPage ||
-				pathname === AppPages.RecordsListPage
-			) {
+			if (pathname === AppPages.RootPage || pathname === AppPages.RecordsPage) {
 				tg.BackButton.hide()
 			} else {
 				tg.BackButton.show()
@@ -46,7 +42,7 @@ export const useViewerStore = create<IViewerStore>()(
 		},
 		getUserInfo: (data) => {
 			if (data.role === UserRoles.MASTER) {
-				routeHistory.push(AppPages.RecordsListPage)
+				routeHistory.push(AppPages.RecordsPage)
 			} else {
 				routeHistory.push(AppPages.RootPage)
 			}

@@ -14,7 +14,7 @@ import { InfoCard } from "@/shared/ui/info-card"
 
 import s from "./styles.module.scss"
 
-const Records = () => {
+export const Records = () => {
 	const navigate = useNavigate()
 	const [setCompleteDrawer] = useCompleteDrawerStore((s) => [
 		s.setCompleteDrawer,
@@ -99,7 +99,7 @@ const Records = () => {
 					<Flex gap={20}>
 						<Button
 							className={s.btnFilled}
-							onClick={() => navigate(AppPages.AddRecordPage)}
+							onClick={() => navigate(AppPages.RootPage)}
 						>
 							Назначить запись
 						</Button>
@@ -121,5 +121,3 @@ const Records = () => {
 		</>
 	)
 }
-
-export default Records

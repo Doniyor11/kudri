@@ -3,19 +3,20 @@ import cx from "clsx"
 import { Case, Switch, When } from "react-if"
 import { useNavigate } from "react-router-dom"
 
+import { useGetMasterListQuery } from "@/pages/home/model/query.ts"
+
 import { AppPages } from "@/shared/constants/routes.ts"
 import { getValueFromGivenObjectByKey } from "@/shared/libs/utils.ts"
+import { useViewerStore } from "@/shared/stores/viewer"
 import { Loader } from "@/shared/ui/loader"
 
-import { useUserGetOrderQuery } from "../api/query.ts"
 import s from "./styles.module.scss"
 
-const HomePage = () => {
+export const HomePage = () => {
 	const navigate = useNavigate()
+	const [userTgInfo] = useViewerStore((s) => [s.userTgInfo])
 
-	const { data, isLoading, isError } = useUserGetOrderQuery()
-
-	console.log(data, "data22")
+	const { data, isLoading, isError } = useGetMasterListQuery(userTgInfo?.id)
 
 	return (
 		<>
@@ -33,7 +34,7 @@ const HomePage = () => {
 								{data?.map((item, index) => (
 									<div className={s.card} key={index}>
 										<Image
-											src={item.photo}
+											src={item.photo_path}
 											withPlaceholder
 											alt={"ImageMaster"}
 											className={s.image}
@@ -43,14 +44,19 @@ const HomePage = () => {
 											fit={"cover"}
 										/>
 										<Text className={s.name} component={"p"}>
-											{getValueFromGivenObjectByKey(item, "name")}
+											{getValueFromGivenObjectByKey(item, "name")}{" "}
+											{getValueFromGivenObjectByKey(item, "last_name", "")}
 											<span className={s.point} />
 										</Text>
 										<Text className={s.infoText} component={"p"}>
-											{item.services?.map((i) => i.service_name).join(", ")}
+											{getValueFromGivenObjectByKey(item, "specialization")},{" "}
+											{getValueFromGivenObjectByKey(item, "date_of_birthday")}
 										</Text>
 
-										<Button onClick={() => navigate("/1")} className={s.btn}>
+										<Button
+											onClick={() => navigate(`/${item.id}`)}
+											className={s.btn}
+										>
 											Подробности
 										</Button>
 									</div>
@@ -97,5 +103,3 @@ const HomePage = () => {
 		</>
 	)
 }
-
-export default HomePage

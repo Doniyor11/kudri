@@ -1,19 +1,19 @@
-import { useLayoutEffect, useState } from "react"
+import { lazy, useLayoutEffect, useState } from "react"
 import { Navigate, Route, Router, Routes } from "react-router-dom"
 
-import { WrapperRoute } from "@/app/lib/wrapper-route.tsx"
-
-import { AddWorker } from "@/pages/add-worker/ui"
-import { DatePicker } from "@/pages/date-picker/ui"
-import HomePage from "@/pages/home/ui"
-import InviteClient from "@/pages/invite-client/ui"
-import MasterInfo from "@/pages/master-info/ui"
-import NotFoundPage from "@/pages/not-found"
-import Records from "@/pages/records/ui"
-import { ScheduleAppointment } from "@/pages/schedule-appointment/ui"
-import WorkersList from "@/pages/workers-list"
-
 import { AppPages, routeHistory } from "@/shared/constants/routes"
+
+import { WrapperRoute } from "./wrapper-route"
+
+const HomePage = lazy(() => import("@/pages/home"))
+const MasterInfo = lazy(() => import("@/pages/master-info/ui/detail"))
+const DatePicker = lazy(() => import("@/pages/master-info/ui/date-picker"))
+const AddWorker = lazy(() => import("@/pages/add-worker"))
+// const WorkersList = lazy(() => import("@/pages/workers-list"))
+const ScheduleAppointment = lazy(() => import("@/pages/schedule-appointment"))
+const Records = lazy(() => import("@/pages/records"))
+const NotFoundPage = lazy(() => import("@/pages/not-found"))
+const InviteClient = lazy(() => import("@/pages/invite-client"))
 
 const routesView = [
 	{
@@ -26,18 +26,18 @@ const routesView = [
 		element: <MasterInfo />,
 	},
 	{
-		path: AppPages.ChooseDatePage,
+		path: `${AppPages.ChooseDatePage}/:id`,
 		element: <DatePicker />,
-	},
-	{
-		index: true,
-		path: AppPages.RecordsListPage,
-		element: <WorkersList />,
 	},
 	{
 		path: AppPages.AddWorkerPage,
 		element: <AddWorker />,
 	},
+	// {
+	// 	index: true,
+	// 	path: AppPages.RecordsListPage,
+	// 	element: <WorkersList />,
+	// },
 	{
 		path: AppPages.RecordsPage,
 		element: <Records />,

@@ -6,7 +6,6 @@ export interface FormValues {
 	date_of_birthday: string
 	name: string
 	last_name: string
-	middle_name: string
 	photo: string
 }
 
@@ -22,6 +21,5 @@ export const initialValues: FormValues = {
 	date_of_birthday: "",
 	name: "",
 	last_name: "",
-	middle_name: "",
 	photo: "",
 }
