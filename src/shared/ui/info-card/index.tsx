@@ -19,6 +19,7 @@ export const InfoCard: FC<IInfoCardTYpe> = ({
 		<div className={s.card}>
 			<Image
 				src={image}
+				withPlaceholder
 				alt={"image-user"}
 				radius={"100%"}
 				className={s.image}

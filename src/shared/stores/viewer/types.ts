@@ -2,8 +2,8 @@ import { TelegramWebApps } from "@/shared/types/declarations"
 import { ViewerInfo } from "@/shared/types/example-user.ts"
 
 export interface InitialState {
-	userTgInfo: null | TelegramWebApps.WebAppUser
-	webAppUser: null | ViewerInfo
+	userTgInfo: TelegramWebApps.WebAppUser | null
+	webAppUser: ViewerInfo | null
 }
 
 export interface IViewerStore extends InitialState {

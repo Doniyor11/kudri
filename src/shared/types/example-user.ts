@@ -1,5 +1,5 @@
 export interface ViewerInfo {
-	master_id: null
+	master_id: number
 	role: UserRoles
 	tg_id: number
 }

@@ -1,21 +1,27 @@
-import { Anchor, Button, CopyButton, Flex } from "@mantine/core"
+import { Anchor, Button, CopyButton, Flex, Image } from "@mantine/core"
 import cx from "clsx"
-import { QRCodeCanvas } from "qrcode.react"
+import { When } from "react-if"
 import { useNavigate } from "react-router-dom"
 
+import { EnvKeys } from "@/shared/constants/env.ts"
 import { AppPages } from "@/shared/constants/routes.ts"
+import { useViewerStore } from "@/shared/stores/viewer"
 
+import { useGetMasterLinkQuery } from "../model/query"
 import s from "./styles.module.scss"
 
 export const InviteClient = () => {
 	const navigate = useNavigate()
-	const link = "https://t.me/PepsGameBot/app?startapp=1460617279"
+
+	const [webAppUser] = useViewerStore((s) => [s.webAppUser])
+	const { data: link } = useGetMasterLinkQuery(webAppUser?.master_id)
+
 	const handleShare = () => {
 		if (navigator.share) {
 			navigator
 				.share({
-					title: "Peps Game Bot",
-					text: "Check out this link!",
+					title: "",
+					text: "",
 					url: link,
 				})
 				.then(() => console.log("Link shared successfully!"))
@@ -27,20 +33,35 @@ export const InviteClient = () => {
 	return (
 		<div className={cx(s.sectionWrapper, "container")}>
 			<div className={s.content}>
-				<QRCodeCanvas value={link} size={256} />
-				<Anchor className={s.link} href={link}>
-					{link}
-				</Anchor>
+				<Image
+					withPlaceholder
+					src={`${EnvKeys.VITE_HOST}master/${webAppUser?.master_id}/qr`}
+					width={256}
+					height={256}
+				/>
+				<When condition={link}>
+					<Anchor className={s.link} href={link}>
+						{link}
+					</Anchor>
+				</When>
 				<Flex gap={12}>
-					<CopyButton value={link}>
+					<CopyButton value={link!}>
 						{({ copy }) => (
-							<Button className={cx(s.btnFilled, s.small)} onClick={copy}>
+							<Button
+								className={cx(s.btnFilled, s.small)}
+								onClick={copy}
+								disabled={!link}
+							>
 								Копировать
 							</Button>
 						)}
 					</CopyButton>
 
-					<Button className={cx(s.btnFilled, s.small)} onClick={handleShare}>
+					<Button
+						className={cx(s.btnFilled, s.small)}
+						onClick={handleShare}
+						disabled={!link}
+					>
 						Поделиться
 					</Button>
 				</Flex>

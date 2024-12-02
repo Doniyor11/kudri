@@ -10,7 +10,7 @@ export enum apiKeys {
 	master_payment_currency = "master_payment_currency",
 	master_edit = "master_edit",
 	service_create = "service_create",
-	masters_orders = "masters_orders",
+	masters_orders = "masters",
 	telegram_link_user = "telegram_link_user",
 	notes_master_id = "notes_master_id",
 	user_notes = "user-notes",
@@ -20,4 +20,6 @@ export enum apiKeys {
 	availableDays = "available-days",
 	availableTimes = "available-times",
 	service_list = "service_list",
+	master_qr = "qr",
+	master_link = "link",
 }

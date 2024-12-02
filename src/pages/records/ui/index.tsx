@@ -2,6 +2,8 @@ import { Box, Button, Flex, Text } from "@mantine/core"
 import cx from "clsx"
 import { useNavigate } from "react-router-dom"
 
+import { useGetMasterOrdersQuery } from "@/pages/records/model/query.ts"
+
 import { useAddNoteStore } from "@/features/add-note/model"
 import { AddNote } from "@/features/add-note/ui"
 import { useCompleteDrawerStore } from "@/features/complete-drawer/model"
@@ -10,6 +12,8 @@ import { CompleteDrawer } from "@/features/complete-drawer/ui"
 import { ReactComponent as IconPen } from "@/shared/assets/images/icon-pencil.svg"
 import ImageCat from "@/shared/assets/images/image-cat.png"
 import { AppPages } from "@/shared/constants/routes.ts"
+import { getValueFromGivenObjectByKey } from "@/shared/libs/utils.ts"
+// import { useViewerStore } from "@/shared/stores/viewer"
 import { InfoCard } from "@/shared/ui/info-card"
 
 import s from "./styles.module.scss"
@@ -20,6 +24,10 @@ export const Records = () => {
 		s.setCompleteDrawer,
 	])
 	const [setAddNote] = useAddNoteStore((s) => [s.setAddNote])
+	// const [webAppUser] = useViewerStore((s) => [s.webAppUser])
+
+	const { data } = useGetMasterOrdersQuery(6)
+
 	return (
 		<>
 			<div className={cx(s.sectionWrapper, "container")}>
@@ -70,29 +78,35 @@ export const Records = () => {
 					</div>
 					<div className={s.card}>
 						<Text className={s.label}>История</Text>
-						<InfoCard
-							date={"15.10, 8:00"}
-							name={"Дора Дуровна"}
-							price={"2400р"}
-							services={"депиляция ног"}
-							image={ImageCat}
-							tgLink={"#"}
-						/>
-						<Flex gap={14} mt={10}>
-							<Button
-								className={cx(s.cardBtn, s.acceptBtn)}
-								onClick={() => setCompleteDrawer(true)}
-							>
-								Завершить
-							</Button>
+						{data
+							?.filter((i) => i.status === "Completed")
+							.map((i, idx) => (
+								<div key={idx}>
+									<InfoCard
+										date={"15.10, 8:00"}
+										name={getValueFromGivenObjectByKey(i, "user_name")}
+										price={`${getValueFromGivenObjectByKey(i, "price")}р`}
+										services={getValueFromGivenObjectByKey(i, "service_name")}
+										image={i.image}
+										tgLink={"#"}
+									/>
+									<Flex gap={14} mt={10}>
+										<Button
+											className={cx(s.cardBtn, s.acceptBtn)}
+											onClick={() => setCompleteDrawer(true)}
+										>
+											Завершить
+										</Button>
 
-							<Button
-								className={cx(s.cardBtn, s.addBtn)}
-								onClick={() => setAddNote(true)}
-							>
-								Добавить заметку
-							</Button>
-						</Flex>
+										<Button
+											className={cx(s.cardBtn, s.addBtn)}
+											onClick={() => setAddNote(true)}
+										>
+											Добавить заметку
+										</Button>
+									</Flex>
+								</div>
+							))}
 					</div>
 				</div>
 				<Box mt={12}>
