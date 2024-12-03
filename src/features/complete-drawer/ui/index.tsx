@@ -53,7 +53,7 @@ export const CompleteDrawer = () => {
 				</Flex>
 				<Button
 					onClick={onSubmit}
-					disabled={!!orderId}
+					disabled={!orderId}
 					loading={isLoading}
 					className={s.btnFilled}
 				>

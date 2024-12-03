@@ -3,6 +3,7 @@ export interface IInfoCardTYpe {
 	name: string
 	services: string
 	price: string
-	date: string
-	tgLink: string
+	tgId?: number
+	day?: string
+	start_time?: string
 }

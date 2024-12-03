@@ -1,4 +1,5 @@
 .card {
+	margin-top: 10px;
 	width: 100%;
 	padding: 20px 25px;
 	background: #fbf6fa;
@@ -63,6 +64,9 @@
 			line-height: 126%;
 			text-align: center;
 			color: #b086a4;
+			display: flex;
+			align-items: center;
+			justify-content: center;
 		}
 
 		.tgLink {

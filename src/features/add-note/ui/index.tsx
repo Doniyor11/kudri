@@ -67,26 +67,13 @@ export const AddNote = () => {
 							Добавить заметку о:
 						</Text>
 						<InfoCard
-							date={`${
-								orderInfo?.date ? dayjs(orderInfo?.date).format("DD-MM") : ""
-							}, ${
-								orderInfo?.start_time
-									? `${orderInfo?.start_time.split(
-											":",
-									  )[0]}:${orderInfo?.start_time.split(":")[1]}`
-									: ""
-							}, ${
-								orderInfo?.end_time
-									? `${orderInfo?.end_time.split(
-											":",
-									  )[0]}:${orderInfo?.end_time.split(":")[1]}`
-									: ""
-							}`}
+							day={orderInfo?.date}
+							start_time={orderInfo?.start_time}
 							name={getValueFromGivenObjectByKey(orderInfo, "user_name")}
 							price={`${getValueFromGivenObjectByKey(orderInfo, "price")}р`}
 							services={getValueFromGivenObjectByKey(orderInfo, "service_name")}
 							image={orderInfo?.image || ""}
-							tgLink={"#"}
+							tgId={orderInfo?.tg_id}
 						/>
 					</div>
 					<div className={s.inputsWrapper}>

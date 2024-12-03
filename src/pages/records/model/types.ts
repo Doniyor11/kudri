@@ -8,4 +8,5 @@ export interface MastersOrders {
 	end_time: string
 	image: string
 	status: string
+	tg_id: number
 }
