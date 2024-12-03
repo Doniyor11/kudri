@@ -22,4 +22,5 @@ export enum apiKeys {
 	service_list = "service_list",
 	master_qr = "qr",
 	master_link = "link",
+	complete = "complete",
 }

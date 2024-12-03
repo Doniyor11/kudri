@@ -15,5 +15,12 @@ export const useUserInfoQuery = () => {
 }
 
 export const useServiceList = () => {
-	return useQuery([apiKeys.service_list], getServiceList, {})
+	const [userTgInfo] = useViewerStore((s) => [s.userTgInfo])
+	return useQuery(
+		[apiKeys.service_list],
+		() => getServiceList(userTgInfo?.id),
+		{
+			enabled: !!userTgInfo?.id,
+		},
+	)
 }

@@ -1,5 +1,6 @@
 import { Box, Button, Flex, Text } from "@mantine/core"
 import cx from "clsx"
+import dayjs from "dayjs"
 import { useNavigate } from "react-router-dom"
 
 import { useGetMasterOrdersQuery } from "@/pages/records/model/query.ts"
@@ -23,7 +24,10 @@ export const Records = () => {
 	const [setCompleteDrawer] = useCompleteDrawerStore((s) => [
 		s.setCompleteDrawer,
 	])
-	const [setAddNote] = useAddNoteStore((s) => [s.setAddNote])
+	const [setAddNote, setOrderInfo] = useAddNoteStore((s) => [
+		s.setAddNote,
+		s.setOrderInfo,
+	])
 	// const [webAppUser] = useViewerStore((s) => [s.webAppUser])
 
 	const { data } = useGetMasterOrdersQuery(6)
@@ -83,7 +87,19 @@ export const Records = () => {
 							.map((i, idx) => (
 								<div key={idx}>
 									<InfoCard
-										date={"15.10, 8:00"}
+										date={`${i.date ? dayjs(i.date).format("DD-MM") : ""}, ${
+											i.start_time
+												? `${i.start_time.split(":")[0]}:${
+														i.start_time.split(":")[1]
+												  }`
+												: ""
+										}, ${
+											i.end_time
+												? `${i.end_time.split(":")[0]}:${
+														i.end_time.split(":")[1]
+												  }`
+												: ""
+										}`}
 										name={getValueFromGivenObjectByKey(i, "user_name")}
 										price={`${getValueFromGivenObjectByKey(i, "price")}р`}
 										services={getValueFromGivenObjectByKey(i, "service_name")}
@@ -100,7 +116,10 @@ export const Records = () => {
 
 										<Button
 											className={cx(s.cardBtn, s.addBtn)}
-											onClick={() => setAddNote(true)}
+											onClick={() => {
+												setOrderInfo(i)
+												setAddNote(true)
+											}}
 										>
 											Добавить заметку
 										</Button>

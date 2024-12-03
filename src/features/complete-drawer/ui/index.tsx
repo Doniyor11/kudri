@@ -1,22 +1,36 @@
 import { Button, Drawer, Flex, Image, Text } from "@mantine/core"
 
 import { useCompleteDrawerStore } from "@/features/complete-drawer/model"
+import { useCompleteOrderQuery } from "@/features/complete-drawer/model/query.ts"
 
 import Logo from "@/shared/assets/images/logo-small.png"
 
 import s from "./stryles.module.scss"
 
 export const CompleteDrawer = () => {
-	const [completeDrawer, setCompleteDrawer] = useCompleteDrawerStore((s) => [
-		s.completeDrawer,
-		s.setCompleteDrawer,
-	])
+	const [completeDrawer, setCompleteDrawer, orderId] = useCompleteDrawerStore(
+		(s) => [s.completeDrawer, s.setCompleteDrawer, s.orderId],
+	)
+
+	const onClose = () => {
+		setCompleteDrawer(false, null)
+	}
+
+	const { mutate, isLoading } = useCompleteOrderQuery({
+		onSuccess: onClose,
+	})
+
+	const onSubmit = () => {
+		if (!orderId) return
+		mutate(orderId)
+	}
+
 	return (
 		<Drawer
 			opened={completeDrawer}
 			padding={"20px 20px 30px"}
 			size={"70%"}
-			onClose={() => setCompleteDrawer(false)}
+			onClose={onClose}
 			position={"bottom"}
 			classNames={{
 				content: s.drawerRoot,
@@ -38,7 +52,9 @@ export const CompleteDrawer = () => {
 					</Text>
 				</Flex>
 				<Button
-					onClick={() => setCompleteDrawer(false)}
+					onClick={onSubmit}
+					disabled={!!orderId}
+					loading={isLoading}
 					className={s.btnFilled}
 				>
 					Уверен(а), завершить

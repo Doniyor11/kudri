@@ -33,6 +33,7 @@ export const useGetAvailableDays = (params: AvailableDateParams) => {
 		() => getAvailableDays(params),
 		{
 			enabled: !!params.master_id && !!params.service_id,
+			select: (data) => data || [],
 		},
 	)
 }

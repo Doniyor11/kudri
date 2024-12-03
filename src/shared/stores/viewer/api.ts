@@ -10,7 +10,9 @@ export const webUserInfo = async (tg_id: number | undefined) => {
 	return response.data
 }
 
-export const getServiceList = async () => {
-	const response = await clientApi.get<Service[]>(`${apiKeys.service_list}/5`)
+export const getServiceList = async (tg_id: number | undefined) => {
+	const response = await clientApi.get<Service[]>(
+		`${apiKeys.service_list}/${tg_id}`,
+	)
 	return response.data
 }

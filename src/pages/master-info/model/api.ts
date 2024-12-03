@@ -16,7 +16,7 @@ export const getGetMasterDetail = async (master_id: string | undefined) => {
 }
 
 export const getAvailableDays = async (params: AvailableDateParams) => {
-	const response = await clientApi.get<IMasterDetail>(
+	const response = await clientApi.get<number[]>(
 		`master/${params.master_id}/service/${params.service_id}/${apiKeys.availableDays}?month=${params.month}&year=${params.year}`,
 	)
 	return response.data

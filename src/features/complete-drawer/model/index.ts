@@ -5,13 +5,14 @@ import { ICompleteDrawerStore, IInitialState } from "./types"
 
 const initialState: IInitialState = {
 	completeDrawer: false,
+	orderId: null,
 }
 
 export const useCompleteDrawerStore = create<ICompleteDrawerStore>()(
 	devtools((set) => ({
 		...initialState,
-		setCompleteDrawer: (e) => {
-			set({ completeDrawer: e })
+		setCompleteDrawer: (e, id) => {
+			set({ completeDrawer: e, orderId: id })
 		},
 	})),
 )

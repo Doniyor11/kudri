@@ -27,6 +27,7 @@ import { ReactComponent as IconPin } from "@/shared/assets/images/icon-pin.svg"
 import { ReactComponent as IconStar } from "@/shared/assets/images/icon-star.svg"
 import { AppPages } from "@/shared/constants/routes.ts"
 import { getValueFromGivenObjectByKey } from "@/shared/libs/utils.ts"
+import { useViewerStore } from "@/shared/stores/viewer"
 import { Loader } from "@/shared/ui/loader"
 
 import {
@@ -53,6 +54,7 @@ const MasterInfoPage = () => {
 	const [updateOrderValues, clearOrderValues, orderValues] = useMasterInfoStore(
 		(s) => [s.updateOrderValues, s.clearOrderValues, s.orderValues],
 	)
+	const [userTgInfo] = useViewerStore((s) => [s.userTgInfo])
 
 	const validDates = useMemo(() => {
 		return (
@@ -72,8 +74,8 @@ const MasterInfoPage = () => {
 			order_date: orderValues.order_date!,
 			start_time: orderValues.start_time!,
 			end_time: orderValues.end_time!,
-			accepted: false,
-			user_id: 1,
+			accepted: true,
+			user_id: userTgInfo?.id!,
 		})
 	}
 
