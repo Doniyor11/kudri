@@ -1,17 +1,16 @@
 import {
-	ActionIcon,
+	ActionIcon, Box,
 	Button,
-	Center,
-	FileInput,
+	Center, Collapse,
+	FileInput, Flex,
 	Image,
 	Input,
 	Select,
-	Switch,
-	Text,
+	Text
 } from "@mantine/core"
 import { DateInput } from "@mantine/dates"
 import { useForm } from "@mantine/form"
-import { useRef } from "react"
+import { useRef, useState } from "react"
 import { When } from "react-if"
 import { useNavigate } from "react-router-dom"
 
@@ -20,15 +19,17 @@ import s from "@/pages/add-worker/ui/styles.module.scss"
 import { useCreateMasterQuery } from "@/features/create-master/model/query.ts"
 import {
 	FormValues,
-	initialValues,
+	initialValues
 } from "@/features/create-master/model/types.ts"
 
-// import { ReactComponent as IconArrow } from "@/shared/assets/images/icon-arrow-left-2.svg"
+import { ReactComponent as IconArrow } from "@/shared/assets/images/icon-arrow-left-2.svg"
 import { ReactComponent as IconPen } from "@/shared/assets/images/icon-pencil.svg"
+import { ReactComponent as IconTresh } from "@/shared/assets/images/icon-trash.svg"
 import { AppPages } from "@/shared/constants/routes.ts"
 import { getValueFromGivenObjectByKey } from "@/shared/libs/utils.ts"
 import { useViewerStore } from "@/shared/stores/viewer"
 import { useServiceList } from "@/shared/stores/viewer/query.ts"
+import cx from "clsx"
 
 const validationStr = (value: string) =>
 	value.toString().length ? null : "Это поле обязательное"
@@ -36,13 +37,13 @@ const validationStr = (value: string) =>
 export const CreateMaster = () => {
 	const navigate = useNavigate()
 	const photoRef = useRef<any>(null)
-
+	const [addService, setAddService] = useState(false)
 	const [userTgInfo] = useViewerStore((s) => [s.userTgInfo])
 
 	const { mutate } = useCreateMasterQuery({
 		onSuccess: () => {
 			navigate(AppPages.RecordsPage)
-		},
+		}
 	})
 
 	const { data } = useServiceList()
@@ -56,8 +57,8 @@ export const CreateMaster = () => {
 			date_of_birthday: validationStr,
 			city: validationStr,
 			name: validationStr,
-			last_name: validationStr,
-		},
+			last_name: validationStr
+		}
 	})
 
 	function handleSubmit(values: FormValues) {
@@ -90,7 +91,7 @@ export const CreateMaster = () => {
 							src={
 								form.getInputProps("photo").value &&
 								(window.URL || window.webkitURL).createObjectURL(
-									form.getInputProps("photo").value,
+									form.getInputProps("photo").value
 								)
 							}
 						/>
@@ -125,7 +126,7 @@ export const CreateMaster = () => {
 						day: s.calendarDay,
 						weekday: s.calendarWeekday,
 						calendarHeader: s.calendarHeader,
-						calendarHeaderLevel: s.calendarHeaderLevel,
+						calendarHeaderLevel: s.calendarHeaderLevel
 					}}
 					{...form.getInputProps("date_of_birthday")}
 				/>
@@ -134,7 +135,7 @@ export const CreateMaster = () => {
 				<Select
 					data={Array.from({ length: 10 }, (_, i) => ({
 						value: `${i + 1}`,
-						label: `${i + 1} год`,
+						label: `${i + 1} год`
 					}))}
 					placeholder={"Выберите стаж:"}
 					{...form.getInputProps("work_experience")}
@@ -147,6 +148,7 @@ export const CreateMaster = () => {
 			>
 				<Input placeholder={"Город"} {...form.getInputProps("city")} />
 			</Input.Wrapper>
+
 			<Input.Wrapper label={"Адрес"} className={s.inputWrapper}>
 				<Input placeholder={"Адрес"} {...form.getInputProps("address")} />
 			</Input.Wrapper>
@@ -163,34 +165,43 @@ export const CreateMaster = () => {
 						{...form.getInputProps("specialization")}
 					/>
 				</Input.Wrapper>
+
 				{data?.map((item, index) => (
 					<div className={s.item} key={index}>
 						<Text component={"p"}>
 							{getValueFromGivenObjectByKey(item, "service_name")}
 						</Text>
-						<Switch className={s.switch} size={"md"} />
+						<ActionIcon variant={"transparent"} className={s.deleteBtn}>
+							<IconTresh />
+						</ActionIcon>
 					</div>
 				))}
-				{/*<div className={s.item}>*/}
-				{/*	<Text component={"p"}>Депиляция ног</Text>*/}
-				{/*	<Switch className={s.switch} size={"md"} />*/}
-				{/*</div>*/}
-				{/*<div className={s.item}>*/}
-				{/*	<Text component={"p"}>Депиляция лица</Text>*/}
-				{/*	<Switch className={s.switch} size={"md"} />*/}
-				{/*</div>*/}
-				{/*<div className={s.item}>*/}
-				{/*	<Text component={"p"}>Депиляция подмышек</Text>*/}
-				{/*	<Switch className={s.switch} size={"md"} />*/}
-				{/*</div>*/}
-				{/*<div className={s.item}>*/}
-				{/*	<Text component={"p"}>Депиляция бикини</Text>*/}
-				{/*	<Switch className={s.switch} size={"md"} />*/}
-				{/*</div>*/}
-				{/*<div className={s.item}>*/}
-				{/*	<Text component={"p"}>Добавить услугу</Text>*/}
-				{/*	<IconArrow />*/}
-				{/*</div>*/}
+
+				<div className={s.item}>
+					<Text component={"p"}>Депиляция ног</Text>
+					<ActionIcon variant={"transparent"} className={s.deleteBtn}>
+						<IconTresh />
+					</ActionIcon>
+				</div>
+
+				<Box mb={8} onClick={() => setAddService(!addService)}
+					 className={cx(s.addBtn, { [s.active]: addService })}
+				>
+					<Text component={"p"}>Добавить услугу</Text>
+					<IconArrow />
+				</Box>
+
+				<Collapse in={addService}>
+					<form className={s.addService}>
+						<Input placeholder={"Название услуги"} className={s.input} />
+						<Flex gap={8} mt={8} w={"100%"}>
+							<Input placeholder={"Цена"} className={s.input} w={"70%"} />
+							<Button w={"30%"} className={s.formAddBtn}>
+								Добавлять
+							</Button>
+						</Flex>
+					</form>
+				</Collapse>
 			</div>
 
 			<Button className={s.btn} type={"submit"}>
