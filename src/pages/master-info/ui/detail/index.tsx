@@ -11,7 +11,7 @@ import {
 import cx from "clsx"
 import dayjs from "dayjs"
 import { Map } from "leaflet"
-import { Ref, useMemo, useRef, useState } from "react"
+import { Ref, useMemo, useRef } from "react"
 import { Case, Else, If, Switch as SwitchIf, Then, When } from "react-if"
 import { Marker } from "react-leaflet"
 import { useNavigate, useParams } from "react-router-dom"
@@ -31,6 +31,8 @@ import { useViewerStore } from "@/shared/stores/viewer"
 import { Loader } from "@/shared/ui/loader"
 
 import {
+	useFavoritesCreateMutation,
+	useFavoritesDeleteMutation,
 	useGetMasterDetailQuery,
 	useOrdersCreateMutation,
 } from "../../model/query.ts"
@@ -41,9 +43,12 @@ const MasterInfoPage = () => {
 	const navigate = useNavigate()
 	const ref = useRef<Map>()
 
-	const [like, setLike] = useState(false)
+	const [userTgInfo] = useViewerStore((s) => [s.userTgInfo])
 
-	const { data, isLoading, isError } = useGetMasterDetailQuery(params.id)
+	const { data, isLoading, isError } = useGetMasterDetailQuery({
+		master_id: params.id,
+		tg_id: userTgInfo?.id?.toString(),
+	})
 	const { mutate, isLoading: isOrderCreateLoading } = useOrdersCreateMutation({
 		onSuccess: () => {
 			navigate(AppPages.RootPage)
@@ -51,16 +56,16 @@ const MasterInfoPage = () => {
 		},
 	})
 
+	const { mutate: createFavorite } = useFavoritesCreateMutation()
+	const { mutate: deleteFavorite } = useFavoritesDeleteMutation()
+
 	const [updateOrderValues, clearOrderValues, orderValues] = useMasterInfoStore(
 		(s) => [s.updateOrderValues, s.clearOrderValues, s.orderValues],
 	)
-	const [userTgInfo] = useViewerStore((s) => [s.userTgInfo])
 
 	const validDates = useMemo(() => {
-		return (
-			orderValues.order_date && orderValues.start_time && orderValues.end_time
-		)
-	}, [orderValues.order_date, orderValues.start_time, orderValues.end_time])
+		return orderValues.order_date && orderValues.start_time
+	}, [orderValues.order_date, orderValues.start_time])
 
 	const validOrderValues = useMemo(() => {
 		return orderValues.service_id && validDates
@@ -73,8 +78,7 @@ const MasterInfoPage = () => {
 			service_id: orderValues.service_id!,
 			order_date: orderValues.order_date!,
 			start_time: orderValues.start_time!,
-			end_time: orderValues.end_time!,
-			accepted: true,
+			accepted: false,
 			user_id: userTgInfo?.id!,
 		})
 	}
@@ -95,10 +99,23 @@ const MasterInfoPage = () => {
 					<Box className={s.sectionWrapper}>
 						<div className={s.imageWrapper}>
 							<ActionIcon
-								className={cx(s.likeBtn, { [s.active]: like })}
+								className={cx(s.likeBtn, { [s.active]: data?.is_favorite })}
 								variant={"transparent"}
 								size={"xl"}
-								onClick={() => setLike(!like)}
+								onClick={() => {
+									if (!params.id || !userTgInfo?.id) return
+									if (data?.is_favorite) {
+										deleteFavorite({
+											master_id: params.id,
+											tg_id: userTgInfo?.id?.toString(),
+										})
+									} else {
+										createFavorite({
+											master_id: params.id,
+											user_id: userTgInfo?.id?.toString(),
+										})
+									}
+								}}
 							>
 								<IconHeart />
 							</ActionIcon>
@@ -150,11 +167,6 @@ const MasterInfoPage = () => {
 													{getValueFromGivenObjectByKey(
 														orderValues,
 														"start_time",
-														"",
-													)}{" "}
-													{getValueFromGivenObjectByKey(
-														orderValues,
-														"end_time",
 														"",
 													)}
 												</Then>
@@ -236,10 +248,6 @@ const MasterInfoPage = () => {
 								)}, ${getValueFromGivenObjectByKey(
 									orderValues,
 									"start_time",
-									"",
-								)}, ${getValueFromGivenObjectByKey(
-									orderValues,
-									"end_time",
 									"",
 								)}`}
 						</Button>

@@ -2,6 +2,7 @@ export interface IMasterDetail {
 	address: null | string
 	description: null | string
 	is_active: boolean
+	is_favorite: boolean
 	lat: null | number
 	lon: null | number
 	name: string
@@ -22,7 +23,6 @@ export interface InitialState {
 	orderValues: {
 		order_date: string | null
 		start_time: string | null
-		end_time: string | null
 		service_id: number | null
 	}
 }
@@ -61,6 +61,10 @@ export interface OrderCreate {
 	order_date: string
 	service_id: number
 	start_time: string
-	end_time: string
 	accepted: boolean
+}
+
+export interface IFavoritesCreate {
+	master_id: string
+	user_id: string
 }

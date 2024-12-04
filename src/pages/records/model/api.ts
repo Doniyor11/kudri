@@ -9,3 +9,13 @@ export const getMasterOrders = async (id: number | undefined) => {
 	)
 	return response.data
 }
+
+export const acceptOrder = async (order_id: number) => {
+	const response = await clientApi.put(`order/${order_id}/accept`)
+	return response.data
+}
+
+export const declineOrder = async (order_id: number) => {
+	const response = await clientApi.put(`order/${order_id}/decline`)
+	return response.data
+}

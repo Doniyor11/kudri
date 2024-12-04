@@ -2,7 +2,11 @@ import { Box, Button, Flex, Text } from "@mantine/core"
 import cx from "clsx"
 import { useNavigate } from "react-router-dom"
 
-import { useGetMasterOrdersQuery } from "@/pages/records/model/query.ts"
+import {
+	useAcceptOrderQuery,
+	useDeclineOrderQuery,
+	useGetMasterOrdersQuery,
+} from "@/pages/records/model/query.ts"
 
 import { useAddNoteStore } from "@/features/add-note/model"
 import { AddNote } from "@/features/add-note/ui"
@@ -12,6 +16,7 @@ import { CompleteDrawer } from "@/features/complete-drawer/ui"
 import { ReactComponent as IconPen } from "@/shared/assets/images/icon-pencil.svg"
 import { AppPages } from "@/shared/constants/routes.ts"
 import { getValueFromGivenObjectByKey } from "@/shared/libs/utils.ts"
+import { useViewerStore } from "@/shared/stores/viewer"
 import { InfoCard } from "@/shared/ui/info-card"
 
 import s from "./styles.module.scss"
@@ -25,9 +30,13 @@ export const Records = () => {
 		s.setAddNote,
 		s.setOrderInfo,
 	])
-	// const [webAppUser] = useViewerStore((s) => [s.webAppUser])
+	const [webAppUser] = useViewerStore((s) => [s.webAppUser])
 
-	const { data } = useGetMasterOrdersQuery(6)
+	const { data } = useGetMasterOrdersQuery(webAppUser?.master_id)
+	const { mutate: acceptOrderMutate, isLoading: isAcceptOrderLoading } =
+		useAcceptOrderQuery()
+	const { mutate: declineOrderMutate, isLoading: isDeclineOrderLoading } =
+		useDeclineOrderQuery()
 
 	return (
 		<>
@@ -35,52 +44,46 @@ export const Records = () => {
 				<div className={s.cards}>
 					<div className={s.card}>
 						<Text className={s.label}>Заявки</Text>
-						{/*<InfoCard*/}
-						{/*	date={"15.10, 13:00"}*/}
-						{/*	name={"Анастасия Ваенга"}*/}
-						{/*	price={"2000р"}*/}
-						{/*	services={"депиляция ног, подмышек"}*/}
-						{/*	image={ImageCat}*/}
-						{/*	tgLink={"#"}*/}
-						{/*/>*/}
-						{/*<Flex gap={14} mt={10}>*/}
-						{/*	<Button className={cx(s.cardBtn, s.acceptBtn)}>Принять</Button>*/}
-						{/*	<Button className={cx(s.cardBtn, s.cancelBtn)}>Отменить</Button>*/}
-						{/*<Button className={cx(s.cardBtn,s.addBtn)}>*/}
-						{/*    Добавить заметку*/}
-						{/*</Button>*/}
-						{/*</Flex>*/}
+						{data
+							?.filter((i) => i.status === "Active")
+							.map((i, idx) => (
+								<div key={idx}>
+									<InfoCard
+										day={i.date}
+										start_time={i.start_time}
+										name={getValueFromGivenObjectByKey(i, "user_name")}
+										price={`${getValueFromGivenObjectByKey(i, "price")}р`}
+										services={getValueFromGivenObjectByKey(i, "service_name")}
+										image={i.image}
+										tgId={i.tg_id}
+									/>
+									<Flex gap={14} mt={10}>
+										<Button
+											className={cx(s.cardBtn, s.acceptBtn)}
+											disabled={isAcceptOrderLoading}
+											onClick={() => {
+												acceptOrderMutate(i.order_id)
+											}}
+										>
+											Принять
+										</Button>
+										<Button
+											className={cx(s.cardBtn, s.cancelBtn)}
+											disabled={isDeclineOrderLoading}
+											onClick={() => {
+												declineOrderMutate(i.order_id)
+											}}
+										>
+											Отменить
+										</Button>
+									</Flex>
+								</div>
+							))}
 					</div>
 					<div className={s.card}>
 						<Text className={s.label}>Активные записи</Text>
-						{/*<InfoCard*/}
-						{/*	date={"15.10, 12:00"}*/}
-						{/*	name={"Лолита Дмитриевна"}*/}
-						{/*	price={"1400р"}*/}
-						{/*	services={"депиляция ног"}*/}
-						{/*	image={ImageCat}*/}
-						{/*	tgLink={"#"}*/}
-						{/*/>*/}
-						{/*<Flex gap={14} mt={10}>*/}
-						{/*	<Button*/}
-						{/*		className={cx(s.cardBtn, s.acceptBtn)}*/}
-						{/*		onClick={() => setCompleteDrawer(true, null)}*/}
-						{/*	>*/}
-						{/*		Завершить*/}
-						{/*	</Button>*/}
-
-						{/*	<Button*/}
-						{/*		className={cx(s.cardBtn, s.addBtn)}*/}
-						{/*		onClick={() => setAddNote(true)}*/}
-						{/*	>*/}
-						{/*		Добавить заметку*/}
-						{/*	</Button>*/}
-						{/*</Flex>*/}
-					</div>
-					<div className={s.card}>
-						<Text className={s.label}>История</Text>
 						{data
-							?.filter((i) => i.status === "Completed")
+							?.filter((i) => i.status === "Active")
 							.map((i, idx) => (
 								<div key={idx}>
 									<InfoCard
@@ -113,12 +116,49 @@ export const Records = () => {
 								</div>
 							))}
 					</div>
+					<div className={s.card}>
+						<Text className={s.label}>История</Text>
+						{data
+							?.filter((i) => i.status === "Completed")
+							.map((i, idx) => (
+								<div key={idx}>
+									<InfoCard
+										day={i.date}
+										start_time={i.start_time}
+										name={getValueFromGivenObjectByKey(i, "user_name")}
+										price={`${getValueFromGivenObjectByKey(i, "price")}р`}
+										services={getValueFromGivenObjectByKey(i, "service_name")}
+										image={i.image}
+										tgId={i.tg_id}
+									/>
+									<Flex gap={14} mt={10}>
+										<Button
+											className={cx(s.cardBtn, s.acceptBtn)}
+											onClick={() => setCompleteDrawer(true, i.order_id)}
+											disabled
+										>
+											Завершить
+										</Button>
+
+										<Button
+											className={cx(s.cardBtn, s.addBtn)}
+											onClick={() => {
+												setOrderInfo(i)
+												setAddNote(true)
+											}}
+										>
+											Добавить заметку
+										</Button>
+									</Flex>
+								</div>
+							))}
+					</div>
 				</div>
 				<Box mt={12}>
 					<Flex gap={20}>
 						<Button
 							className={s.btnFilled}
-							onClick={() => navigate(AppPages.RootPage)}
+							onClick={() => navigate(AppPages.AddRecordPage)}
 						>
 							Назначить запись
 						</Button>

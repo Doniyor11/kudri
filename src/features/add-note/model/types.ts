@@ -12,7 +12,7 @@ export interface IAddNoteStore extends IInitialState {
 
 export interface NoteValues {
 	note_text: string
-	photo_id: string
+	photo: string
 }
 
 export interface FormValues extends NoteValues {

@@ -19,7 +19,7 @@ dayjs.locale("ru")
 
 const initialVal = {
 	note_text: "",
-	photo_id: "",
+	photo: "",
 }
 export const AddNote = () => {
 	const [formValues, setFormValues] = useState<NoteValues>(initialVal)
@@ -95,7 +95,7 @@ export const AddNote = () => {
 							onChange={(e) => {
 								setFormValues({
 									...formValues,
-									photo_id: e as any,
+									photo: e as any,
 								})
 							}}
 							placeholder="Attach file"

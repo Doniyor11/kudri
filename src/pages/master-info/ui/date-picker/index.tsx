@@ -55,10 +55,8 @@ const DatePicker = () => {
 	}
 
 	const validDates = useMemo(() => {
-		return (
-			orderValues.order_date && orderValues.start_time && orderValues.end_time
-		)
-	}, [orderValues.order_date, orderValues.start_time, orderValues.end_time])
+		return orderValues.order_date && orderValues.start_time
+	}, [orderValues.order_date, orderValues.start_time])
 
 	return (
 		<>
@@ -107,10 +105,10 @@ const DatePicker = () => {
 				{/*			key: "start_time",*/}
 				{/*			value: "08:00:39.698Z",*/}
 				{/*		})*/}
-				{/*		updateOrderValues({*/}
-				{/*			key: "end_time",*/}
-				{/*			value: "12:00:39.698Z",*/}
-				{/*		})*/}
+				{/*		// updateOrderValues({*/}
+				{/*		// 	key: "end_time",*/}
+				{/*		// 	value: "12:00:39.698Z",*/}
+				{/*		// })*/}
 				{/*	}}*/}
 				{/*>*/}
 				{/*	8:00*/}
@@ -128,13 +126,9 @@ const DatePicker = () => {
 								key: "start_time",
 								value: time,
 							})
-							updateOrderValues({
-								key: "end_time",
-								value: time,
-							})
 						}}
 					>
-						12:00
+						{time.toString()}
 					</Text>
 				))}
 
@@ -150,8 +144,7 @@ const DatePicker = () => {
 				<When condition={orderValues.order_date}>
 					<Text component={"p"} className={cx(s.time, s.value)}>
 						{dayjs(orderValues.order_date).format("DD MMMM")}{" "}
-						{getValueFromGivenObjectByKey(orderValues, "start_time", "")}{" "}
-						{getValueFromGivenObjectByKey(orderValues, "end_time", "")}
+						{getValueFromGivenObjectByKey(orderValues, "start_time", "")}
 					</Text>
 				</When>
 			</div>

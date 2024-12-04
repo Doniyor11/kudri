@@ -1,4 +1,4 @@
-import { useMutation, useQuery } from "@tanstack/react-query"
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { toast } from "react-toastify"
 
 import {
@@ -9,16 +9,23 @@ import {
 import { apiKeys } from "@/shared/constants/api-keys"
 
 import {
+	deleteFavorite,
+	favoritesCreate,
 	getAvailableDays,
 	getAvailableTimes,
 	getGetMasterDetail,
+	IGetMastersParams,
 	ordersCreate,
 } from "./api.ts"
 
-export const useGetMasterDetailQuery = (id: string | undefined) => {
-	return useQuery([apiKeys.master_detail, id], () => getGetMasterDetail(id), {
-		enabled: !!id,
-	})
+export const useGetMasterDetailQuery = (params: IGetMastersParams) => {
+	return useQuery(
+		[apiKeys.master_detail, params.master_id, params.tg_id],
+		() => getGetMasterDetail(params),
+		{
+			enabled: !!params.master_id && !!params.tg_id,
+		},
+	)
 }
 
 export const useGetAvailableDays = (params: AvailableDateParams) => {
@@ -62,6 +69,32 @@ export const useOrdersCreateMutation = ({
 		mutationFn: ordersCreate,
 		onSuccess: (data) => {
 			onSuccess()
+			toast.success(data.status)
+		},
+	})
+}
+
+export const useFavoritesCreateMutation = () => {
+	const queryClient = useQueryClient()
+	return useMutation({
+		mutationFn: favoritesCreate,
+		onSuccess: (data) => {
+			queryClient.invalidateQueries({
+				queryKey: [apiKeys.master_detail],
+			})
+			toast.success(data.status)
+		},
+	})
+}
+
+export const useFavoritesDeleteMutation = () => {
+	const queryClient = useQueryClient()
+	return useMutation({
+		mutationFn: deleteFavorite,
+		onSuccess: (data) => {
+			queryClient.invalidateQueries({
+				queryKey: [apiKeys.master_detail],
+			})
 			toast.success(data.status)
 		},
 	})

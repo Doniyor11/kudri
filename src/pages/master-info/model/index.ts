@@ -6,7 +6,6 @@ import { IMasterInfoStore, InitialState } from "./types.ts"
 const initialState: InitialState = {
 	orderValues: {
 		order_date: null,
-		end_time: null,
 		service_id: null,
 		start_time: null,
 	},

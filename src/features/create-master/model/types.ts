@@ -23,3 +23,10 @@ export const initialValues: FormValues = {
 	last_name: "",
 	photo: "",
 }
+
+export interface IServiceCreate {
+	master_id: number
+	service_name: string
+	price: number
+	time: number
+}

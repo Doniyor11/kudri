@@ -1,25 +1,34 @@
 import {
-	ActionIcon, Box,
+	ActionIcon,
+	Box,
 	Button,
-	Center, Collapse,
-	FileInput, Flex,
+	Center,
+	Collapse,
+	FileInput,
+	Flex,
 	Image,
 	Input,
+	NumberInput,
 	Select,
-	Text
+	Text,
 } from "@mantine/core"
 import { DateInput } from "@mantine/dates"
 import { useForm } from "@mantine/form"
+import cx from "clsx"
 import { useRef, useState } from "react"
 import { When } from "react-if"
 import { useNavigate } from "react-router-dom"
 
 import s from "@/pages/add-worker/ui/styles.module.scss"
 
-import { useCreateMasterQuery } from "@/features/create-master/model/query.ts"
+import {
+	useCreateMasterQuery,
+	useCreateServiceQuery,
+	useDeleteServiceQuery,
+} from "@/features/create-master/model/query.ts"
 import {
 	FormValues,
-	initialValues
+	initialValues,
 } from "@/features/create-master/model/types.ts"
 
 import { ReactComponent as IconArrow } from "@/shared/assets/images/icon-arrow-left-2.svg"
@@ -29,7 +38,6 @@ import { AppPages } from "@/shared/constants/routes.ts"
 import { getValueFromGivenObjectByKey } from "@/shared/libs/utils.ts"
 import { useViewerStore } from "@/shared/stores/viewer"
 import { useServiceList } from "@/shared/stores/viewer/query.ts"
-import cx from "clsx"
 
 const validationStr = (value: string) =>
 	value.toString().length ? null : "Это поле обязательное"
@@ -38,13 +46,35 @@ export const CreateMaster = () => {
 	const navigate = useNavigate()
 	const photoRef = useRef<any>(null)
 	const [addService, setAddService] = useState(false)
-	const [userTgInfo] = useViewerStore((s) => [s.userTgInfo])
+	const [servicesValues, setServicesValues] = useState<{
+		service_name: string
+		price: "" | number
+	}>({
+		price: "",
+		service_name: "",
+	})
+	const [userTgInfo, webAppUser] = useViewerStore((s) => [
+		s.userTgInfo,
+		s.webAppUser,
+	])
 
 	const { mutate } = useCreateMasterQuery({
 		onSuccess: () => {
 			navigate(AppPages.RecordsPage)
-		}
+		},
 	})
+
+	const { mutate: createServiceMutate, isLoading: isLoadingCreateService } =
+		useCreateServiceQuery({
+			onSuccess: () => {
+				setServicesValues({
+					price: "",
+					service_name: "",
+				})
+			},
+		})
+	const { mutate: deleteServiceMutate, isLoading: isLoadingCeleteService } =
+		useDeleteServiceQuery()
 
 	const { data } = useServiceList()
 
@@ -57,8 +87,8 @@ export const CreateMaster = () => {
 			date_of_birthday: validationStr,
 			city: validationStr,
 			name: validationStr,
-			last_name: validationStr
-		}
+			last_name: validationStr,
+		},
 	})
 
 	function handleSubmit(values: FormValues) {
@@ -91,7 +121,7 @@ export const CreateMaster = () => {
 							src={
 								form.getInputProps("photo").value &&
 								(window.URL || window.webkitURL).createObjectURL(
-									form.getInputProps("photo").value
+									form.getInputProps("photo").value,
 								)
 							}
 						/>
@@ -126,7 +156,7 @@ export const CreateMaster = () => {
 						day: s.calendarDay,
 						weekday: s.calendarWeekday,
 						calendarHeader: s.calendarHeader,
-						calendarHeaderLevel: s.calendarHeaderLevel
+						calendarHeaderLevel: s.calendarHeaderLevel,
 					}}
 					{...form.getInputProps("date_of_birthday")}
 				/>
@@ -135,7 +165,7 @@ export const CreateMaster = () => {
 				<Select
 					data={Array.from({ length: 10 }, (_, i) => ({
 						value: `${i + 1}`,
-						label: `${i + 1} год`
+						label: `${i + 1} год`,
 					}))}
 					placeholder={"Выберите стаж:"}
 					{...form.getInputProps("work_experience")}
@@ -153,54 +183,97 @@ export const CreateMaster = () => {
 				<Input placeholder={"Адрес"} {...form.getInputProps("address")} />
 			</Input.Wrapper>
 
+			<Input.Wrapper
+				label={"Специализация"}
+				className={s.inputWrapper}
+				error={form.errors.name}
+			>
+				<Input
+					placeholder={"Специализация"}
+					{...form.getInputProps("specialization")}
+				/>
+			</Input.Wrapper>
+
 			<div className={s.services}>
-				{/*<Text className={s.label}>Услуги</Text>*/}
-				<Input.Wrapper
-					label={"Услугу"}
-					className={s.inputWrapper}
-					error={form.errors.specialization}
-				>
-					<Input
-						placeholder={"Услугу"}
-						{...form.getInputProps("specialization")}
-					/>
-				</Input.Wrapper>
+				<Text className={s.label}>Услуги</Text>
 
 				{data?.map((item, index) => (
 					<div className={s.item} key={index}>
 						<Text component={"p"}>
 							{getValueFromGivenObjectByKey(item, "service_name")}
 						</Text>
-						<ActionIcon variant={"transparent"} className={s.deleteBtn}>
+						<ActionIcon
+							loading={isLoadingCeleteService}
+							variant={"transparent"}
+							className={s.deleteBtn}
+							onClick={() => {
+								if (!item.id) return
+								deleteServiceMutate(item.id)
+							}}
+						>
 							<IconTresh />
 						</ActionIcon>
 					</div>
 				))}
 
-				<div className={s.item}>
-					<Text component={"p"}>Депиляция ног</Text>
-					<ActionIcon variant={"transparent"} className={s.deleteBtn}>
-						<IconTresh />
-					</ActionIcon>
-				</div>
-
-				<Box mb={8} onClick={() => setAddService(!addService)}
-					 className={cx(s.addBtn, { [s.active]: addService })}
+				<Box
+					mb={8}
+					onClick={() => setAddService(!addService)}
+					className={cx(s.addBtn, { [s.active]: addService })}
 				>
 					<Text component={"p"}>Добавить услугу</Text>
 					<IconArrow />
 				</Box>
 
 				<Collapse in={addService}>
-					<form className={s.addService}>
-						<Input placeholder={"Название услуги"} className={s.input} />
+					<div className={s.addService}>
+						<Input
+							placeholder={"Название услуги"}
+							className={s.input}
+							value={servicesValues.service_name}
+							onChange={(e) =>
+								setServicesValues({
+									...servicesValues,
+									service_name: e.target.value,
+								})
+							}
+						/>
 						<Flex gap={8} mt={8} w={"100%"}>
-							<Input placeholder={"Цена"} className={s.input} w={"70%"} />
-							<Button w={"30%"} className={s.formAddBtn}>
+							<NumberInput
+								placeholder={"Цена"}
+								className={s.input}
+								w={"70%"}
+								value={servicesValues.price}
+								onChange={(value) =>
+									setServicesValues({
+										...servicesValues,
+										price: value,
+									})
+								}
+							/>
+							<Button
+								w={"30%"}
+								className={s.formAddBtn}
+								loading={isLoadingCreateService}
+								disabled={
+									!servicesValues.service_name ||
+									!servicesValues.price ||
+									!webAppUser?.master_id
+								}
+								onClick={() => {
+									if (!webAppUser?.master_id) return
+									createServiceMutate({
+										service_name: servicesValues.service_name,
+										price: Number(servicesValues.price),
+										time: 60,
+										master_id: webAppUser?.master_id,
+									})
+								}}
+							>
 								Добавлять
 							</Button>
 						</Flex>
-					</form>
+					</div>
 				</Collapse>
 			</div>
 
