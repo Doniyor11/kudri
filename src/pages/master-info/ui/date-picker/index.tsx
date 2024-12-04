@@ -19,7 +19,7 @@ import s from "./styles.module.scss"
 
 dayjs.locale("ru")
 
-const DatePicker = () => {
+const SelectDateForNewRecordPage = () => {
 	const navigate = useNavigate()
 	const params = useParams()
 	const [calendarPeriod, setCalendarPeriod] = useState({
@@ -119,7 +119,7 @@ const DatePicker = () => {
 				{dataTimes?.map((time, index) => (
 					<Text
 						component={"p"}
-						className={cx(s.time, orderValues.order_date === time && s.active)}
+						className={cx(s.time, orderValues.start_time === time && s.active)}
 						key={index}
 						onClick={() => {
 							updateOrderValues({
@@ -155,4 +155,4 @@ const DatePicker = () => {
 	)
 }
 
-export default DatePicker
+export default SelectDateForNewRecordPage

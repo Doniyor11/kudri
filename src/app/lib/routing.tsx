@@ -11,6 +11,9 @@ const DatePicker = lazy(() => import("@/pages/master-info/ui/date-picker"))
 const AddWorker = lazy(() => import("@/pages/add-worker"))
 // const WorkersList = lazy(() => import("@/pages/workers-list"))
 const ScheduleAppointment = lazy(() => import("@/pages/schedule-appointment"))
+const SelectDateForNewRecordPage = lazy(
+	() => import("@/pages/schedule-appointment/ui/date-picker"),
+)
 const Records = lazy(() => import("@/pages/records"))
 const NotFoundPage = lazy(() => import("@/pages/not-found"))
 const InviteClient = lazy(() => import("@/pages/invite-client"))
@@ -45,6 +48,10 @@ const routesView = [
 	{
 		path: AppPages.AddRecordPage,
 		element: <ScheduleAppointment />,
+	},
+	{
+		path: AppPages.SelectDateForNewRecordPage,
+		element: <SelectDateForNewRecordPage />,
 	},
 	{
 		path: AppPages.InviteClientPage,

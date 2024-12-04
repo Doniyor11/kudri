@@ -1,12 +1,15 @@
 export interface IMasterDetail {
 	address: null | string
 	description: null | string
+	city: null | string
 	is_active: boolean
 	is_favorite: boolean
 	lat: null | number
 	lon: null | number
 	name: string
-	photo_path: string
+	image: string
+	date_of_birthday: string
+	specialization: string
 	services: Service[]
 	subscription_duration: string
 	work_experience: null | number

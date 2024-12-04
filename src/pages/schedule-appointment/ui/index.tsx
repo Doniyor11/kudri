@@ -1,69 +1,223 @@
-import { ActionIcon, Button, Center, Input, Switch, Text } from "@mantine/core"
+import {
+	ActionIcon,
+	Box,
+	Button,
+	Collapse,
+	Flex,
+	Input,
+	NumberInput,
+	Switch,
+	Text,
+} from "@mantine/core"
+import { useForm } from "@mantine/form"
 import cx from "clsx"
-import { IMaskInput } from "react-imask"
+import { useState } from "react"
+import { useNavigate } from "react-router-dom"
+
+import { useScheduleAppointmentStore } from "@/pages/schedule-appointment/model"
+
+import {
+	useCreateServiceQuery,
+	useDeleteServiceQuery,
+} from "@/features/create-master/model/query.ts"
 
 import { ReactComponent as IconArrow } from "@/shared/assets/images/icon-arrow-left-2.svg"
-import { ReactComponent as IconPen } from "@/shared/assets/images/icon-pencil.svg"
+import { ReactComponent as IconTrash } from "@/shared/assets/images/icon-trash.svg"
+import { AppPages } from "@/shared/constants/routes.ts"
+import { getValueFromGivenObjectByKey } from "@/shared/libs/utils.ts"
+import { useViewerStore } from "@/shared/stores/viewer"
+import { useServiceList } from "@/shared/stores/viewer/query.ts"
 
+import { FormValues, initialValues } from "../model/types.ts"
 import s from "./styles.module.scss"
 
+const validationStr = (value: string) =>
+	value?.toString()?.length ? null : "Это поле обязательное"
+
 export const ScheduleAppointment = () => {
+	const navigate = useNavigate()
+
+	const { data: serviceList } = useServiceList()
+
+	const [addService, setAddService] = useState(false)
+	const [servicesValues, setServicesValues] = useState<{
+		service_name: string
+		price: "" | number
+	}>({
+		price: "",
+		service_name: "",
+	})
+	const { mutate: createServiceMutate, isLoading: isLoadingCreateService } =
+		useCreateServiceQuery({
+			onSuccess: () => {
+				setServicesValues({
+					price: "",
+					service_name: "",
+				})
+			},
+		})
+	const { mutate: deleteServiceMutate, isLoading: isLoadingDeleteService } =
+		useDeleteServiceQuery()
+
+	const [webAppUser] = useViewerStore((s) => [s.webAppUser])
+	const [setFirstStepValues] = useScheduleAppointmentStore((s) => [
+		s.setFirstStepValues,
+	])
+
+	const form = useForm<FormValues>({
+		initialValues,
+
+		validate: {
+			phone_number: validationStr,
+			name: validationStr,
+			last_name: validationStr,
+			service_id: (value) => {
+				if (value === null) {
+					return "Выберите услугу"
+				}
+				return null
+			},
+		},
+	})
+
+	const handleSubmit = (values: FormValues) => {
+		setFirstStepValues(values)
+		navigate(AppPages.SelectDateForNewRecordPage)
+	}
+
 	return (
 		<>
-			<div className={cx(s.sectionWrapper, "container")}>
-				<Center mb={20}>
-					<div className={s.imageWrapper}>
-						<Text component={"p"}>Выберите фотографию</Text>
-						<ActionIcon className={s.editBtn}>
-							<IconPen />
-						</ActionIcon>
-					</div>
-				</Center>
-				<Input.Wrapper label={"Имя"} className={s.inputWrapper}>
-					<Input placeholder={"Имя"} />
+			<form
+				onSubmit={form.onSubmit(handleSubmit)}
+				className={cx(s.sectionWrapper, "container")}
+			>
+				<Input.Wrapper
+					label={"Имя"}
+					className={s.inputWrapper}
+					error={form.errors.name}
+				>
+					<Input placeholder={"Имя"} {...form.getInputProps("name")} />
 				</Input.Wrapper>
-				<Input.Wrapper label={"Фамилия"} className={s.inputWrapper}>
-					<Input placeholder={"Фамилия"} />
+				<Input.Wrapper
+					label={"Фамилия"}
+					className={s.inputWrapper}
+					error={form.errors.last_name}
+				>
+					<Input placeholder={"Фамилия"} {...form.getInputProps("last_name")} />
 				</Input.Wrapper>
 
-				<Input.Wrapper label={"Номер телефона"} className={s.inputWrapper}>
+				<Input.Wrapper
+					label={"Номер телефона"}
+					className={s.inputWrapper}
+					error={form.errors.phone_number}
+				>
 					<Input
 						placeholder={"Номер телефона"}
-						component={IMaskInput}
-						mask="+998 (00) 000-00-00"
+						{...form.getInputProps("phone_number")}
 					/>
 				</Input.Wrapper>
 
 				<div className={s.services}>
 					<Text className={s.label}>Услуги</Text>
-					<div className={s.item}>
-						<Text component={"p"}>Депиляция лица</Text>
-						<Switch className={s.switch} size={"md"} />
-					</div>
-					<div className={s.item}>
-						<Text component={"p"}>Депиляция ног</Text>
-						<Switch className={s.switch} size={"md"} />
-					</div>
-					<div className={s.item}>
-						<Text component={"p"}>Депиляция лица</Text>
-						<Switch className={s.switch} size={"md"} />
-					</div>
-					<div className={s.item}>
-						<Text component={"p"}>Депиляция подмышек</Text>
-						<Switch className={s.switch} size={"md"} />
-					</div>
-					<div className={s.item}>
-						<Text component={"p"}>Депиляция бикини</Text>
-						<Switch className={s.switch} size={"md"} />
-					</div>
-					<div className={s.item}>
+
+					{form.errors.service_id && (
+						<Text color={"red"}>{form.errors.service_id}</Text>
+					)}
+
+					{serviceList?.map((item, index) => (
+						<div className={s.item} key={index}>
+							<Text component={"p"}>
+								{getValueFromGivenObjectByKey(item, "service_name")}
+							</Text>
+							<Flex align={"center"} gap={3}>
+								<Switch
+									className={s.switch}
+									size={"md"}
+									checked={form.values.service_id === item.id}
+									onChange={() => {
+										form.setFieldValue("service_id", item.id)
+									}}
+								/>
+								<ActionIcon
+									loading={isLoadingDeleteService}
+									variant={"transparent"}
+									className={s.deleteBtn}
+									onClick={() => {
+										if (!item.id) return
+										deleteServiceMutate(item.id)
+									}}
+								>
+									<IconTrash />
+								</ActionIcon>
+							</Flex>
+						</div>
+					))}
+
+					<Box
+						mb={8}
+						onClick={() => setAddService(!addService)}
+						className={cx(s.addBtn, { [s.active]: addService })}
+					>
 						<Text component={"p"}>Добавить услугу</Text>
 						<IconArrow />
-					</div>
+					</Box>
+
+					<Collapse in={addService}>
+						<div className={s.addService}>
+							<Input
+								placeholder={"Название услуги"}
+								className={s.input}
+								value={servicesValues.service_name}
+								onChange={(e) =>
+									setServicesValues({
+										...servicesValues,
+										service_name: e.target.value,
+									})
+								}
+							/>
+							<Flex gap={8} mt={8} w={"100%"}>
+								<NumberInput
+									placeholder={"Цена"}
+									className={s.input}
+									w={"70%"}
+									value={servicesValues.price}
+									onChange={(value) =>
+										setServicesValues({
+											...servicesValues,
+											price: value,
+										})
+									}
+								/>
+								<Button
+									w={"30%"}
+									className={s.formAddBtn}
+									loading={isLoadingCreateService}
+									disabled={
+										!servicesValues.service_name ||
+										!servicesValues.price ||
+										!webAppUser?.master_id
+									}
+									onClick={() => {
+										if (!webAppUser?.master_id) return
+										createServiceMutate({
+											service_name: servicesValues.service_name,
+											price: Number(servicesValues.price),
+											time: 60,
+											master_id: webAppUser?.master_id,
+										})
+									}}
+								>
+									Добавлять
+								</Button>
+							</Flex>
+						</div>
+					</Collapse>
 				</div>
 
-				<Button className={s.btn}>Оплатить подписку</Button>
-			</div>
+				<Button className={s.btn} type={"submit"}>
+					Выбрать дату
+				</Button>
+			</form>
 		</>
 	)
 }

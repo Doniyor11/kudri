@@ -15,11 +15,12 @@ import {
 import { DateInput } from "@mantine/dates"
 import { useForm } from "@mantine/form"
 import cx from "clsx"
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { When } from "react-if"
 import { useNavigate } from "react-router-dom"
 
 import s from "@/pages/add-worker/ui/styles.module.scss"
+import { useGetMasterDetailQuery } from "@/pages/master-info/model/query.ts"
 
 import {
 	useCreateMasterQuery,
@@ -33,14 +34,14 @@ import {
 
 import { ReactComponent as IconArrow } from "@/shared/assets/images/icon-arrow-left-2.svg"
 import { ReactComponent as IconPen } from "@/shared/assets/images/icon-pencil.svg"
-import { ReactComponent as IconTresh } from "@/shared/assets/images/icon-trash.svg"
+import { ReactComponent as IconTrash } from "@/shared/assets/images/icon-trash.svg"
 import { AppPages } from "@/shared/constants/routes.ts"
 import { getValueFromGivenObjectByKey } from "@/shared/libs/utils.ts"
 import { useViewerStore } from "@/shared/stores/viewer"
 import { useServiceList } from "@/shared/stores/viewer/query.ts"
 
 const validationStr = (value: string) =>
-	value.toString().length ? null : "Это поле обязательное"
+	value?.toString()?.length ? null : "Это поле обязательное"
 
 export const CreateMaster = () => {
 	const navigate = useNavigate()
@@ -58,6 +59,11 @@ export const CreateMaster = () => {
 		s.webAppUser,
 	])
 
+	const { data } = useGetMasterDetailQuery({
+		master_id: webAppUser?.master_id?.toString(),
+		tg_id: userTgInfo?.id?.toString(),
+	})
+
 	const { mutate } = useCreateMasterQuery({
 		onSuccess: () => {
 			navigate(AppPages.RecordsPage)
@@ -73,10 +79,10 @@ export const CreateMaster = () => {
 				})
 			},
 		})
-	const { mutate: deleteServiceMutate, isLoading: isLoadingCeleteService } =
+	const { mutate: deleteServiceMutate, isLoading: isLoadingDeleteService } =
 		useDeleteServiceQuery()
 
-	const { data } = useServiceList()
+	const { data: serviceList } = useServiceList()
 
 	const form = useForm<FormValues>({
 		initialValues,
@@ -91,9 +97,32 @@ export const CreateMaster = () => {
 		},
 	})
 
+	useEffect(() => {
+		if (!data) return
+		form.setValues({
+			work_experience: data.work_experience
+				? data?.work_experience?.toString()
+				: "",
+			specialization: data.specialization || "",
+			date_of_birthday: data.date_of_birthday || "",
+			city: data.city || "",
+			address: data.address || "",
+			name: data.name ? data.name.split(" ")[0] : "",
+			last_name: data.name ? data.name.split(" ")[1] : "",
+			photo: data.image || "",
+		})
+	}, [data])
+
 	function handleSubmit(values: FormValues) {
 		if (!userTgInfo) return
-		mutate({ ...values, user_id: userTgInfo.id! })
+		const payload = webAppUser?.master_id
+			? {
+					...values,
+					master_id: webAppUser.master_id!,
+					photo: typeof values.photo === "string" ? "" : values.photo,
+			  }
+			: { ...values, user_id: userTgInfo.id! }
+		mutate(payload)
 	}
 
 	return (
@@ -119,10 +148,12 @@ export const CreateMaster = () => {
 							radius={100}
 							withPlaceholder
 							src={
-								form.getInputProps("photo").value &&
-								(window.URL || window.webkitURL).createObjectURL(
-									form.getInputProps("photo").value,
-								)
+								typeof form.getInputProps("photo").value === "string"
+									? form.getInputProps("photo").value
+									: form.getInputProps("photo").value &&
+									  (window.URL || window.webkitURL).createObjectURL(
+											form.getInputProps("photo").value,
+									  )
 							}
 						/>
 						<FileInput
@@ -186,7 +217,7 @@ export const CreateMaster = () => {
 			<Input.Wrapper
 				label={"Специализация"}
 				className={s.inputWrapper}
-				error={form.errors.name}
+				error={form.errors.specialization}
 			>
 				<Input
 					placeholder={"Специализация"}
@@ -197,13 +228,13 @@ export const CreateMaster = () => {
 			<div className={s.services}>
 				<Text className={s.label}>Услуги</Text>
 
-				{data?.map((item, index) => (
+				{serviceList?.map((item, index) => (
 					<div className={s.item} key={index}>
 						<Text component={"p"}>
 							{getValueFromGivenObjectByKey(item, "service_name")}
 						</Text>
 						<ActionIcon
-							loading={isLoadingCeleteService}
+							loading={isLoadingDeleteService}
 							variant={"transparent"}
 							className={s.deleteBtn}
 							onClick={() => {
@@ -211,7 +242,7 @@ export const CreateMaster = () => {
 								deleteServiceMutate(item.id)
 							}}
 						>
-							<IconTresh />
+							<IconTrash />
 						</ActionIcon>
 					</div>
 				))}
@@ -278,7 +309,7 @@ export const CreateMaster = () => {
 			</div>
 
 			<Button className={s.btn} type={"submit"}>
-				Оплатить подписку
+				{webAppUser?.master_id ? "Обновить данные" : "Оплатить подписку"}
 			</Button>
 		</form>
 	)

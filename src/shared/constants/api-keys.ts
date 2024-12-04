@@ -2,6 +2,7 @@ export enum apiKeys {
 	user_reg = "user_reg",
 	user_edit = "user_edit",
 	reg_master = "reg_master",
+	update_master = "update_master",
 	user_get_orders = "user_get_orders",
 	orders_create = "orders_create",
 	check_if_weekend = "check_if_weekend",
@@ -25,4 +26,5 @@ export enum apiKeys {
 	master_link = "link",
 	complete = "complete",
 	favorites = "favorites",
+	order_create_master = "order_create_master",
 }

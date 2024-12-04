@@ -122,7 +122,7 @@ const MasterInfoPage = () => {
 							<Image
 								radius={"0 0 18px 18px"}
 								className={s.image}
-								src={data?.photo_path}
+								src={data?.image}
 								withPlaceholder
 								alt={"image-master"}
 								width={"100%"}

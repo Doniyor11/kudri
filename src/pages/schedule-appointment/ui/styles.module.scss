@@ -19,6 +19,7 @@
 		}
 
 		.editBtn {
+			z-index: 2;
 			position: absolute;
 			top: 3px;
 			right: 3px;
@@ -103,34 +104,111 @@
 				color: #b086a4;
 			}
 
-			.switch {
-				user-select: none;
-
-				div:nth-child(3) {
-					height: fit-content !important;
-				}
-
-				div:nth-child(1) {
-					align-items: center;
-					border: none;
-				}
-
-				input:checked + label {
-					background: #ff90e0;
-					border: none;
-				}
-
-				label {
-					font-weight: 600;
-					font-size: 18px;
-					line-height: 111%;
-					color: #d4bacc;
-
-					&:nth-child(2) {
-						background: #efd9e9;
-						border: none;
+			.deleteBtn {
+				svg {
+					path {
+						fill: #b086a4;
 					}
 				}
+			}
+
+			.switch {
+			  user-select: none;
+
+			  div:nth-child(3) {
+			    height: fit-content !important;
+			  }
+
+			  div:nth-child(1) {
+			    align-items: center;
+			    border: none;
+			  }
+
+			  input:checked + label {
+			    background: #ff90e0;
+			    border: none;
+			  }
+
+			  label {
+			    font-weight: 600;
+			    font-size: 18px;
+			    line-height: 111%;
+			    color: #d4bacc;
+
+			    &:nth-child(2) {
+			      background: #efd9e9;
+			      border: none;
+			    }
+			  }
+			}
+		}
+
+		.addBtn {
+			margin-top: 10px;
+			width: 100%;
+			backdrop-filter: blur(13px);
+			border-radius: 12px;
+			padding: 20px 15px;
+			background: rgba(218, 173, 205, 0.17);
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			user-select: none;
+			transition: .2s ease-in-out;
+
+			p {
+				font-weight: 600;
+				font-size: 20px;
+				line-height: 100%;
+				color: #b086a4;
+			}
+
+			&.active {
+				background: #ff90e0;
+				transition: .2s ease-in-out;
+
+				p {
+					color: #ffffff;
+				}
+
+				svg {
+					transform: rotate(90deg);
+					transition: .2s ease-in-out;
+
+					path {
+						stroke: #ffffff;
+					}
+				}
+			}
+
+			svg {
+				transition: .2s ease-in-out;
+			}
+		}
+
+		.addService {
+			width: 100%;
+
+			.input {
+				height: 42px;
+
+				input {
+					backdrop-filter: blur(13px);
+					border-radius: 8px;
+					background: rgba(218, 173, 205, 0.17);
+					border: none;
+					height: 42px;
+
+					&::placeholder {
+						color: #b086a4;
+					}
+				}
+			}
+
+			.formAddBtn {
+				border-radius: 8px;
+				height: 42px;
+				background: #ff90e0;
 			}
 		}
 	}

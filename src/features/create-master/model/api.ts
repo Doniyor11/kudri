@@ -3,9 +3,9 @@ import dayjs from "dayjs"
 import clientApi from "@/shared/api/base-api.ts"
 import { apiKeys } from "@/shared/constants/api-keys.ts"
 
-import { FormValues, IServiceCreate, UserId } from "./types.ts"
+import { IServiceCreate } from "./types.ts"
 
-export async function createMaster(body: UserId & FormValues) {
+const setFormData = (body: any) => {
 	const formData = new FormData()
 
 	Object.entries(body).forEach(([key, value]) => {
@@ -13,11 +13,25 @@ export async function createMaster(body: UserId & FormValues) {
 		if (value instanceof Date) {
 			formData.append(key, dayjs(value).format("YYYY-MM-DD"))
 		} else {
-			formData.append(key, value)
+			formData.append(key, value as string)
 		}
 	})
 
-	const response = await clientApi.post(`${apiKeys.reg_master}`, formData)
+	return formData
+}
+
+export async function createMaster(body: any) {
+	const response = await clientApi.post(
+		`${apiKeys.reg_master}`,
+		setFormData(body),
+	)
+	return response.data
+}
+export async function updateMaster(body: any) {
+	const response = await clientApi.put(
+		`${apiKeys.update_master}`,
+		setFormData(body),
+	)
 	return response.data
 }
 

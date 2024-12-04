@@ -162,7 +162,10 @@ export const Records = () => {
 						>
 							Назначить запись
 						</Button>
-						<Button className={cx(s.btnFilled, s.pen)}>
+						<Button
+							className={cx(s.btnFilled, s.pen)}
+							onClick={() => navigate(AppPages.AddWorkerPage)}
+						>
 							<IconPen />
 						</Button>
 					</Flex>
