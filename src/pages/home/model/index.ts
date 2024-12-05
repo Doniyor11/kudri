@@ -14,3 +14,13 @@ export const getMasterList = async (tg_id: number | undefined) => {
 	)
 	return response.data
 }
+
+export const createInvoice = async (user_id: number) => {
+	const response = await clientApi.post<{
+		payment_link: string
+		invoice_id: string
+	}>(apiKeys.create_invoice, {
+		user_id,
+	})
+	return response.data
+}
