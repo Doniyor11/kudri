@@ -1,5 +1,5 @@
 export const getValueFromGivenObjectByKey = (
-	object: unknown,
+	object: any,
 	key: string | ((object: Record<string, any>) => any),
 	onNotFoundValueMsg = "—",
 ) => {
