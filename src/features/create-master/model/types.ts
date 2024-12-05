@@ -30,3 +30,12 @@ export interface IServiceCreate {
 	price: number
 	time: number
 }
+
+export interface IInitialState {
+	isModalOpen: boolean
+	paymentLink: string
+}
+
+export interface ICreateMasterStore extends IInitialState {
+	setIsModalOpen: (isOpen: boolean, url: string) => void
+}

@@ -12,7 +12,7 @@ export enum apiKeys {
 	master_edit = "master_edit",
 	service_create = "service_create",
 	service_delete = "service_delete",
-	masters_orders = "masters",
+	masters_orders = "masters_orders",
 	telegram_link_user = "telegram_link_user",
 	notes_master_id = "notes_master_id",
 	user_notes = "user-notes",

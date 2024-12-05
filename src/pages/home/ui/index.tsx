@@ -42,7 +42,7 @@ export const HomePage = () => {
 								{data?.map((item, index) => (
 									<div className={s.card} key={index}>
 										<Image
-											src={item.photo_path}
+											src={item.photo_url}
 											withPlaceholder
 											alt={"ImageMaster"}
 											className={s.image}

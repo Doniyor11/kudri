@@ -5,7 +5,7 @@ import { MastersOrders } from "./types.ts"
 
 export const getMasterOrders = async (id: number | undefined) => {
 	const response = await clientApi.get<MastersOrders[]>(
-		`${apiKeys.masters_orders}/${id}/orders`,
+		`${apiKeys.masters_orders}?master_id=${id}`,
 	)
 	return response.data
 }
