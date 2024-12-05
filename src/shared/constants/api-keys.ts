@@ -27,4 +27,5 @@ export enum apiKeys {
 	complete = "complete",
 	favorites = "favorites",
 	order_create_master = "order_create_master",
+	create_invoice = "create-invoice",
 }
