@@ -28,4 +28,5 @@ export enum apiKeys {
 	favorites = "favorites",
 	order_create_master = "order_create_master",
 	create_invoice = "create-invoice",
+	get_master_currency = "get_master_currency",
 }

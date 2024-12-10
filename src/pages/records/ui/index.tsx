@@ -90,7 +90,7 @@ export const Records = () => {
 										day={i.date}
 										start_time={i.start_time}
 										name={getValueFromGivenObjectByKey(i, "user_name")}
-										price={`${getValueFromGivenObjectByKey(i, "price")}р`}
+										price={getValueFromGivenObjectByKey(i, "price")}
 										services={getValueFromGivenObjectByKey(i, "service_name")}
 										image={i.image}
 										tgId={i.tg_id}
@@ -126,7 +126,7 @@ export const Records = () => {
 										day={i.date}
 										start_time={i.start_time}
 										name={getValueFromGivenObjectByKey(i, "user_name")}
-										price={`${getValueFromGivenObjectByKey(i, "price")}р`}
+										price={getValueFromGivenObjectByKey(i, "price")}
 										services={getValueFromGivenObjectByKey(i, "service_name")}
 										image={i.image}
 										tgId={i.tg_id}
@@ -158,6 +158,7 @@ export const Records = () => {
 					<Flex gap={20}>
 						<Button
 							className={s.btnFilled}
+							// onClick={() => navigate(AppPages.RootPage)} // user pagega otish uchun
 							onClick={() => navigate(AppPages.AddRecordPage)}
 						>
 							Назначить запись

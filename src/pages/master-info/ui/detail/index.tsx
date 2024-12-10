@@ -28,6 +28,7 @@ import { ReactComponent as IconStar } from "@/shared/assets/images/icon-star.svg
 import { AppPages } from "@/shared/constants/routes.ts"
 import { getValueFromGivenObjectByKey } from "@/shared/libs/utils.ts"
 import { useViewerStore } from "@/shared/stores/viewer"
+import { useMasterCurrency } from "@/shared/stores/viewer/query.ts"
 import { Loader } from "@/shared/ui/loader"
 
 import {
@@ -43,7 +44,10 @@ const MasterInfoPage = () => {
 	const navigate = useNavigate()
 	const ref = useRef<Map>()
 
-	const [userTgInfo] = useViewerStore((s) => [s.userTgInfo])
+	const [userTgInfo, webAppUser] = useViewerStore((s) => [
+		s.userTgInfo,
+		s.webAppUser,
+	])
 
 	const { data, isLoading, isError } = useGetMasterDetailQuery({
 		master_id: Number(params.id),
@@ -58,6 +62,7 @@ const MasterInfoPage = () => {
 
 	const { mutate: createFavorite } = useFavoritesCreateMutation()
 	const { mutate: deleteFavorite } = useFavoritesDeleteMutation()
+	const { data: currency } = useMasterCurrency(webAppUser?.master_id)
 
 	const [updateOrderValues, clearOrderValues, orderValues] = useMasterInfoStore(
 		(s) => [s.updateOrderValues, s.clearOrderValues, s.orderValues],
@@ -224,7 +229,10 @@ const MasterInfoPage = () => {
 												})
 											}}
 											className={s.switch}
-											label={`${getValueFromGivenObjectByKey(item, "price")}₽`}
+											label={`${getValueFromGivenObjectByKey(
+												item,
+												"price",
+											)}${currency}`}
 											labelPosition={"left"}
 											size={"md"}
 										/>

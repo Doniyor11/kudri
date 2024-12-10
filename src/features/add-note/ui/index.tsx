@@ -70,7 +70,7 @@ export const AddNote = () => {
 							day={orderInfo?.date}
 							start_time={orderInfo?.start_time}
 							name={getValueFromGivenObjectByKey(orderInfo, "user_name")}
-							price={`${getValueFromGivenObjectByKey(orderInfo, "price")}р`}
+							price={getValueFromGivenObjectByKey(orderInfo, "price")}
 							services={getValueFromGivenObjectByKey(orderInfo, "service_name")}
 							image={orderInfo?.image || ""}
 							tgId={orderInfo?.tg_id}
