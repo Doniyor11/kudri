@@ -358,12 +358,9 @@ export const CreateMaster = () => {
 			>
 				<div className={cx(s.sectionWrapperModal, "container")}>
 					<div className={s.content}>
-						<QRCodeCanvas value={paymentLink} size={256} />
-						<When condition={paymentLink}>
-							<Anchor className={s.link} href={paymentLink}>
-								{paymentLink}
-							</Anchor>
-						</When>
+						<Anchor className={s.link} href={paymentLink}>
+							{paymentLink}
+						</Anchor>
 					</div>
 					<Button
 						className={s.btnFilled}
