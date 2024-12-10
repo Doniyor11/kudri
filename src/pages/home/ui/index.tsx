@@ -1,4 +1,4 @@
-import { Box, Button, Center, Image, Text } from "@mantine/core"
+import { Box, Button, Center, Grid, Image, Text } from "@mantine/core"
 import cx from "clsx"
 import { Case, Switch, When } from "react-if"
 import { useNavigate } from "react-router-dom"
@@ -38,28 +38,29 @@ export const HomePage = () => {
 					</Text>
 					<Switch>
 						<Case condition={!isError && data?.length}>
-							<div className={s.cards}>
+							<Grid className={s.cards}>
 								{data?.map((item, index) => (
-									<div className={s.card} key={index}>
-										<Image
-											src={item.photo_url}
-											withPlaceholder
-											alt={"ImageMaster"}
-											className={s.image}
-											radius={18}
-											width={"100%"}
-											height={196}
-											fit={"cover"}
-										/>
-										<Text className={s.name} component={"p"}>
-											{getValueFromGivenObjectByKey(item, "name")}{" "}
-											{getValueFromGivenObjectByKey(item, "last_name", "")}
-											<span className={s.point} />
-										</Text>
-										<Text className={s.infoText} component={"p"}>
-											{getValueFromGivenObjectByKey(item, "specialization")},{" "}
-											{getValueFromGivenObjectByKey(item, "date_of_birthday")}
-										</Text>
+									<Grid.Col span={6} className={s.card} key={index}>
+										<Box>
+											<Image
+												src={item.photo_url}
+												withPlaceholder
+												alt={"ImageMaster"}
+												radius={18}
+												width={"100%"}
+												height={196}
+												fit={"cover"}
+											/>
+											<Text className={s.name} component={"p"}>
+												{getValueFromGivenObjectByKey(item, "name")}{" "}
+												{getValueFromGivenObjectByKey(item, "last_name", "")}
+												<span className={s.point} />
+											</Text>
+											<Text className={s.infoText} component={"p"}>
+												{getValueFromGivenObjectByKey(item, "specialization")},{" "}
+												{getValueFromGivenObjectByKey(item, "date_of_birthday")}
+											</Text>
+										</Box>
 
 										<Button
 											onClick={() => navigate(`/${item.id}`)}
@@ -67,7 +68,7 @@ export const HomePage = () => {
 										>
 											Подробности
 										</Button>
-									</div>
+									</Grid.Col>
 								))}
 								{/*<div className={cx(s.card, s.disabled)}>*/}
 								{/*	<Image*/}
@@ -87,7 +88,7 @@ export const HomePage = () => {
 								{/*	</Text>*/}
 								{/*	<Button className={s.btn}>Подробности</Button>*/}
 								{/*</div>*/}
-							</div>
+							</Grid>
 						</Case>
 						<Case condition={isError}>
 							<Center>

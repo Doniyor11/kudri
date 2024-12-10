@@ -68,6 +68,6 @@ export interface OrderCreate {
 }
 
 export interface IFavoritesCreate {
-	master_id: string
-	user_id: string
+	master_id: number
+	user_id: number
 }

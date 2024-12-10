@@ -34,7 +34,8 @@
 		.name {
 			font-weight: 600;
 			font-size: 28px;
-			line-height: 58%;
+			overflow-wrap: break-word;
+			line-height: 100%;
 			text-align: center;
 			color: #151515;
 			display: flex;

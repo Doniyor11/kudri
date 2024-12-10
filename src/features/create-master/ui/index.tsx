@@ -68,8 +68,8 @@ export const CreateMaster = () => {
 	)
 
 	const { data } = useGetMasterDetailQuery({
-		master_id: webAppUser?.master_id?.toString(),
-		tg_id: userTgInfo?.id?.toString(),
+		master_id: webAppUser?.master_id,
+		tg_id: userTgInfo?.id,
 	})
 
 	const { mutate } = useCreateMasterQuery({
@@ -203,10 +203,11 @@ export const CreateMaster = () => {
 				</Input.Wrapper>
 				<Input.Wrapper label={"Стаж"} className={s.inputWrapper}>
 					<Select
-						data={Array.from({ length: 10 }, (_, i) => ({
-							value: `${i + 1}`,
-							label: `${i + 1} год`,
-						}))}
+						data={[
+							{ value: "1", label: "1 год" },
+							{ value: "2", label: "2-4 года" },
+							{ value: "5", label: "5+ лет" },
+						]}
 						placeholder={"Выберите стаж:"}
 						{...form.getInputProps("work_experience")}
 					/>
@@ -298,15 +299,15 @@ export const CreateMaster = () => {
 									disabled={
 										!servicesValues.service_name ||
 										!servicesValues.price ||
-										!webAppUser?.master_id
+										!userTgInfo?.id
 									}
 									onClick={() => {
-										if (!webAppUser?.master_id) return
+										if (!userTgInfo?.id) return
 										createServiceMutate({
 											service_name: servicesValues.service_name,
 											price: Number(servicesValues.price),
 											time: 60,
-											master_id: webAppUser?.master_id,
+											tg_id: userTgInfo?.id,
 										})
 									}}
 								>

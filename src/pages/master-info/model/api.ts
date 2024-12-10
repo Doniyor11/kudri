@@ -10,8 +10,8 @@ import {
 } from "./types.ts"
 
 export interface IGetMastersParams {
-	master_id: string | undefined
-	tg_id: string | undefined
+	master_id: number | undefined
+	tg_id: number | undefined
 }
 
 export const getGetMasterDetail = async (params: IGetMastersParams) => {

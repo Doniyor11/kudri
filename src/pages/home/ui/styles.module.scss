@@ -16,15 +16,12 @@
 		.cards {
 			height: calc(100vh - 100px);
 			overflow: auto;
-			display: grid;
-			grid-template-columns: repeat(2, 1fr);
-			grid-template-rows: auto;
-			grid-column-gap: 10px;
-			grid-row-gap: 16px;
-
 			.card {
 				width: 100%;
-
+				overflow-wrap: break-word;
+				display: flex;
+				flex-direction: column;
+				justify-content: space-between;
 				&.disabled {
 					opacity: 0.3;
 				}

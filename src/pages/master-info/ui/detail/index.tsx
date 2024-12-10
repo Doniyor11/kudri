@@ -46,8 +46,8 @@ const MasterInfoPage = () => {
 	const [userTgInfo] = useViewerStore((s) => [s.userTgInfo])
 
 	const { data, isLoading, isError } = useGetMasterDetailQuery({
-		master_id: params.id,
-		tg_id: userTgInfo?.id?.toString(),
+		master_id: Number(params.id),
+		tg_id: userTgInfo?.id,
 	})
 	const { mutate, isLoading: isOrderCreateLoading } = useOrdersCreateMutation({
 		onSuccess: () => {
@@ -106,13 +106,13 @@ const MasterInfoPage = () => {
 									if (!params.id || !userTgInfo?.id) return
 									if (data?.is_favorite) {
 										deleteFavorite({
-											master_id: params.id,
-											tg_id: userTgInfo?.id?.toString(),
+											master_id: Number(params.id),
+											tg_id: userTgInfo?.id,
 										})
 									} else {
 										createFavorite({
-											master_id: params.id,
-											user_id: userTgInfo?.id?.toString(),
+											master_id: Number(params.id),
+											user_id: userTgInfo?.id,
 										})
 									}
 								}}

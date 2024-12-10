@@ -25,7 +25,7 @@ export const initialValues: FormValues = {
 }
 
 export interface IServiceCreate {
-	master_id: number
+	tg_id: number
 	service_name: string
 	price: number
 	time: number
