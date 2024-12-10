@@ -126,7 +126,7 @@ export const ScheduleAppointment = () => {
 					{form.errors.service_id && (
 						<Text color={"red"}>{form.errors.service_id}</Text>
 					)}
-					sads
+
 					{serviceList?.map((item, index) => (
 						<div className={s.item} key={index}>
 							<Text component={"p"}>

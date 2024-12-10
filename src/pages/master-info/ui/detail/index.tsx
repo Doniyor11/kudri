@@ -159,22 +159,19 @@ const MasterInfoPage = () => {
 							>
 								<Text component={"p"}>
 									<IconCalendar />
-									<If condition={orderValues.service_id}>
-										<Then>
-											<If condition={validDates}>
-												<Then>
-													{dayjs(orderValues.order_date).format("DD MMMM")}{" "}
-													{getValueFromGivenObjectByKey(
-														orderValues,
-														"start_time",
-														"",
-													)}
-												</Then>
-												<Else>Выберите время</Else>
-											</If>
-										</Then>
-										<Else>Выберите услугу</Else>
-									</If>
+									<Then>
+										<If condition={validDates}>
+											<Then>
+												{dayjs(orderValues.order_date).format("DD MMMM")}{" "}
+												{getValueFromGivenObjectByKey(
+													orderValues,
+													"start_time",
+													"",
+												)}
+											</Then>
+											<Else>Выберите время</Else>
+										</If>
+									</Then>
 								</Text>
 								<IconArrow />
 							</div>

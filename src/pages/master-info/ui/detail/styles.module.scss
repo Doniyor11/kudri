@@ -224,5 +224,11 @@
 		font-weight: 700;
 		font-size: 20px;
 		line-height: 82%;
+
+		&:disabled {
+			cursor: not-allowed;
+			color: #fff;
+			background-color: #e9ecef;
+		}
 	}
 }
