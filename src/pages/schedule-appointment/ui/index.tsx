@@ -195,6 +195,7 @@ export const ScheduleAppointment = () => {
 							/>
 							<Flex gap={8} mt={8} w={"100%"}>
 								<NumberInput
+									hideControls
 									placeholder={"Цена"}
 									className={s.input}
 									w={"70%"}
