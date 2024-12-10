@@ -20,6 +20,7 @@ import {
 	useCreateServiceQuery,
 	useDeleteServiceQuery,
 } from "@/features/create-master/model/query.ts"
+import { IServiceCreate } from "@/features/create-master/model/types.ts"
 
 import { ReactComponent as IconArrow } from "@/shared/assets/images/icon-arrow-left-2.svg"
 import { ReactComponent as IconTrash } from "@/shared/assets/images/icon-trash.svg"
@@ -59,7 +60,7 @@ export const ScheduleAppointment = () => {
 	const { mutate: deleteServiceMutate, isLoading: isLoadingDeleteService } =
 		useDeleteServiceQuery()
 
-	const [webAppUser] = useViewerStore((s) => [s.webAppUser])
+	const [userTgInfo] = useViewerStore((s) => [s.userTgInfo])
 	const [setFirstStepValues] = useScheduleAppointmentStore((s) => [
 		s.setFirstStepValues,
 	])
@@ -195,16 +196,17 @@ export const ScheduleAppointment = () => {
 									disabled={
 										!servicesValues.service_name ||
 										!servicesValues.price ||
-										!webAppUser?.master_id
+										!userTgInfo?.id
 									}
 									onClick={() => {
-										if (!webAppUser?.master_id) return
-										createServiceMutate({
+										if (!userTgInfo?.id) return
+										const payload: IServiceCreate = {
 											service_name: servicesValues.service_name,
 											price: Number(servicesValues.price),
 											time: 60,
-											master_id: webAppUser?.master_id,
-										})
+											tg_id: userTgInfo?.id,
+										}
+										createServiceMutate(payload)
 									}}
 								>
 									Добавлять
