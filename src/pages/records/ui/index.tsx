@@ -33,53 +33,53 @@ export const Records = () => {
 	const [webAppUser] = useViewerStore((s) => [s.webAppUser])
 
 	const { data } = useGetMasterOrdersQuery(webAppUser?.master_id)
-	const { mutate: acceptOrderMutate, isLoading: isAcceptOrderLoading } =
-		useAcceptOrderQuery()
-	const { mutate: declineOrderMutate, isLoading: isDeclineOrderLoading } =
-		useDeclineOrderQuery()
+	// const { mutate: acceptOrderMutate, isLoading: isAcceptOrderLoading } =
+	// 	useAcceptOrderQuery()
+	// const { mutate: declineOrderMutate, isLoading: isDeclineOrderLoading } =
+	// 	useDeclineOrderQuery()
 
 	return (
 		<>
 			<div className={cx(s.sectionWrapper, "container")}>
 				<div className={s.cards}>
-					<div className={s.card}>
-						<Text className={s.label}>Заявки</Text>
-						{data
-							?.filter((i) => i.status === "Active")
-							.map((i, idx) => (
-								<div key={idx}>
-									<InfoCard
-										day={i.date}
-										start_time={i.start_time}
-										name={getValueFromGivenObjectByKey(i, "user_name")}
-										price={`${getValueFromGivenObjectByKey(i, "price")}р`}
-										services={getValueFromGivenObjectByKey(i, "service_name")}
-										image={i.image}
-										tgId={i.tg_id}
-									/>
-									<Flex gap={14} mt={10}>
-										<Button
-											className={cx(s.cardBtn, s.acceptBtn)}
-											disabled={isAcceptOrderLoading}
-											onClick={() => {
-												acceptOrderMutate(i.order_id)
-											}}
-										>
-											Принять
-										</Button>
-										<Button
-											className={cx(s.cardBtn, s.cancelBtn)}
-											disabled={isDeclineOrderLoading}
-											onClick={() => {
-												declineOrderMutate(i.order_id)
-											}}
-										>
-											Отменить
-										</Button>
-									</Flex>
-								</div>
-							))}
-					</div>
+					{/*<div className={s.card}>*/}
+					{/*	<Text className={s.label}>Заявки</Text>*/}
+					{/*	{data*/}
+					{/*		?.filter((i) => i.status === "Active")*/}
+					{/*		.map((i, idx) => (*/}
+					{/*			<div key={idx}>*/}
+					{/*				<InfoCard*/}
+					{/*					day={i.date}*/}
+					{/*					start_time={i.start_time}*/}
+					{/*					name={getValueFromGivenObjectByKey(i, "user_name")}*/}
+					{/*					price={`${getValueFromGivenObjectByKey(i, "price")}р`}*/}
+					{/*					services={getValueFromGivenObjectByKey(i, "service_name")}*/}
+					{/*					image={i.image}*/}
+					{/*					tgId={i.tg_id}*/}
+					{/*				/>*/}
+					{/*				<Flex gap={14} mt={10}>*/}
+					{/*					<Button*/}
+					{/*						className={cx(s.cardBtn, s.acceptBtn)}*/}
+					{/*						disabled={isAcceptOrderLoading}*/}
+					{/*						onClick={() => {*/}
+					{/*							acceptOrderMutate(i.order_id)*/}
+					{/*						}}*/}
+					{/*					>*/}
+					{/*						Принять*/}
+					{/*					</Button>*/}
+					{/*					<Button*/}
+					{/*						className={cx(s.cardBtn, s.cancelBtn)}*/}
+					{/*						disabled={isDeclineOrderLoading}*/}
+					{/*						onClick={() => {*/}
+					{/*							declineOrderMutate(i.order_id)*/}
+					{/*						}}*/}
+					{/*					>*/}
+					{/*						Отменить*/}
+					{/*					</Button>*/}
+					{/*				</Flex>*/}
+					{/*			</div>*/}
+					{/*		))}*/}
+					{/*</div>*/}
 					<div className={s.card}>
 						<Text className={s.label}>Активные записи</Text>
 						{data
