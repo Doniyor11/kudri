@@ -3,8 +3,8 @@ import cx from "clsx"
 import { useNavigate } from "react-router-dom"
 
 import {
-	useAcceptOrderQuery,
-	useDeclineOrderQuery,
+	// useAcceptOrderQuery,
+	// useDeclineOrderQuery,
 	useGetMasterOrdersQuery,
 } from "@/pages/records/model/query.ts"
 
