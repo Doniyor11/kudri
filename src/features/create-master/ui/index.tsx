@@ -17,7 +17,6 @@ import {
 import { DateInput } from "@mantine/dates"
 import { useForm } from "@mantine/form"
 import cx from "clsx"
-import { QRCodeCanvas } from "qrcode.react"
 import { useEffect, useRef, useState } from "react"
 import { When } from "react-if"
 import { useNavigate } from "react-router-dom"
