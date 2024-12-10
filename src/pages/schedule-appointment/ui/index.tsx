@@ -123,11 +123,10 @@ export const ScheduleAppointment = () => {
 
 				<div className={s.services}>
 					<Text className={s.label}>Услуги</Text>
-
 					{form.errors.service_id && (
 						<Text color={"red"}>{form.errors.service_id}</Text>
 					)}
-
+					sads
 					{serviceList?.map((item, index) => (
 						<div className={s.item} key={index}>
 							<Text component={"p"}>
@@ -139,7 +138,10 @@ export const ScheduleAppointment = () => {
 									size={"md"}
 									checked={form.values.service_id === item.id}
 									onChange={() => {
-										form.setFieldValue("service_id", item.id)
+										form.setFieldValue(
+											"service_id",
+											form.values.service_id === item.id ? null : item.id,
+										)
 									}}
 								/>
 								<ActionIcon
@@ -156,7 +158,6 @@ export const ScheduleAppointment = () => {
 							</Flex>
 						</div>
 					))}
-
 					<Box
 						mb={8}
 						onClick={() => setAddService(!addService)}
@@ -165,7 +166,6 @@ export const ScheduleAppointment = () => {
 						<Text component={"p"}>Добавить услугу</Text>
 						<IconArrow />
 					</Box>
-
 					<Collapse in={addService}>
 						<div className={s.addService}>
 							<Input
@@ -227,7 +227,7 @@ export const ScheduleAppointment = () => {
 										createServiceMutate(payload)
 									}}
 								>
-									Добавлять
+									Добавить
 								</Button>
 							</Flex>
 						</div>
