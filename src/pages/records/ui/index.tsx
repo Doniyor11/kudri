@@ -158,7 +158,7 @@ export const Records = () => {
 					<Flex gap={20}>
 						<Button
 							className={s.btnFilled}
-							onClick={() => navigate(AppPages.RootPage)}
+							onClick={() => navigate(AppPages.AddRecordPage)}
 						>
 							Назначить запись
 						</Button>

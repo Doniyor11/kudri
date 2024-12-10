@@ -140,6 +140,12 @@
 					font-size: 14px;
 					line-height: 126%;
 					letter-spacing: 0.01em;
+
+					&:disabled {
+						cursor: not-allowed;
+						color: #fff;
+						background-color: #e9ecef;
+					}
 				}
 			}
 		}

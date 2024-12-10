@@ -40,6 +40,12 @@
 					background: #f9f1f7;
 					color: #b086a4;
 				}
+
+				&:disabled {
+					cursor: not-allowed;
+					color: #fff;
+					background-color: #e9ecef;
+				}
 			}
 		}
 	}

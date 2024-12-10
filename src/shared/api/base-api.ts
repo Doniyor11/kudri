@@ -26,11 +26,11 @@ clientApi.interceptors.response.use(
 	(err) => {
 		if (err instanceof AxiosError) {
 			const errors = err.response?.data as ResponseError
-			if (Array.isArray(errors.detail)) {
+			if (errors && Array.isArray(errors.detail)) {
 				errors.detail.forEach((error) => {
 					toast.error(error.msg)
 				})
-			} else if (!Array.isArray(errors.detail)) {
+			} else if (errors && !Array.isArray(errors.detail)) {
 				toast.error(errors.detail as string)
 			} else {
 				toast.error(err.message)

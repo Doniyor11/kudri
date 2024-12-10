@@ -16,6 +16,11 @@
 		padding: 0;
 		border-radius: 100%;
 	}
+	&:disabled {
+		cursor: not-allowed;
+		color: #fff;
+		background-color: #e9ecef;
+	}
 }
 
 .drawerRoot {

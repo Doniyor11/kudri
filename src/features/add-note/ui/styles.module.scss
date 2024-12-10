@@ -80,4 +80,10 @@
 	&:hover {
 		background: #ff90e0;
 	}
+
+	&:disabled {
+		cursor: not-allowed;
+		color: #fff;
+		background-color: #e9ecef;
+	}
 }
