@@ -44,8 +44,10 @@ export const ScheduleAppointment = () => {
 	const [servicesValues, setServicesValues] = useState<{
 		service_name: string
 		price: "" | number
+		time: "" | number
 	}>({
 		price: "",
+		time: "",
 		service_name: "",
 	})
 	const { mutate: createServiceMutate, isLoading: isLoadingCreateService } =
@@ -54,6 +56,7 @@ export const ScheduleAppointment = () => {
 				setServicesValues({
 					price: "",
 					service_name: "",
+					time: "",
 				})
 			},
 		})
@@ -176,6 +179,20 @@ export const ScheduleAppointment = () => {
 									})
 								}
 							/>
+							<NumberInput
+								hideControls
+								mt={8}
+								placeholder={"Время выполнения (в минутах)"}
+								className={s.input}
+								w={"100%"}
+								value={servicesValues.time}
+								onChange={(value) =>
+									setServicesValues({
+										...servicesValues,
+										time: value,
+									})
+								}
+							/>
 							<Flex gap={8} mt={8} w={"100%"}>
 								<NumberInput
 									placeholder={"Цена"}
@@ -203,7 +220,7 @@ export const ScheduleAppointment = () => {
 										const payload: IServiceCreate = {
 											service_name: servicesValues.service_name,
 											price: Number(servicesValues.price),
-											time: 60,
+											time: Number(servicesValues.time),
 											tg_id: userTgInfo?.id,
 										}
 										createServiceMutate(payload)
