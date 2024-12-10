@@ -44,10 +44,7 @@ const MasterInfoPage = () => {
 	const navigate = useNavigate()
 	const ref = useRef<Map>()
 
-	const [userTgInfo, webAppUser] = useViewerStore((s) => [
-		s.userTgInfo,
-		s.webAppUser,
-	])
+	const [userTgInfo] = useViewerStore((s) => [s.userTgInfo])
 
 	const { data, isLoading, isError } = useGetMasterDetailQuery({
 		master_id: Number(params.id),
