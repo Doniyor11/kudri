@@ -62,7 +62,7 @@ const MasterInfoPage = () => {
 
 	const { mutate: createFavorite } = useFavoritesCreateMutation()
 	const { mutate: deleteFavorite } = useFavoritesDeleteMutation()
-	const { data: currency } = useMasterCurrency(webAppUser?.master_id)
+	const { data: currency } = useMasterCurrency(Number(params.id))
 
 	const [updateOrderValues, clearOrderValues, orderValues] = useMasterInfoStore(
 		(s) => [s.updateOrderValues, s.clearOrderValues, s.orderValues],
