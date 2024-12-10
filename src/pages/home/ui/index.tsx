@@ -108,7 +108,7 @@ export const HomePage = () => {
 						if (!userTgInfo?.id) return
 						mutate(userTgInfo?.id)
 					}}
-					loading={createInvoiceLoading}
+					disabled={createInvoiceLoading}
 				>
 					Стать мастером
 				</Button>
