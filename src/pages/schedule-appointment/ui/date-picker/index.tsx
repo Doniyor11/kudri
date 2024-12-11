@@ -84,10 +84,8 @@ const DatePicker = () => {
 				excludeDate={(date) => {
 					const day = dayjs(date).format("DD").toString()
 					return busyDays
-						? Boolean(
-								busyDays?.find((i) =>
-									String(i)?.length === 1 ? `0${i}` === day : String(i) === day,
-								),
+						? !busyDays?.find((i) =>
+								String(i)?.length === 1 ? `0${i}` === day : String(i) === day,
 						  )
 						: false
 				}}
@@ -103,6 +101,10 @@ const DatePicker = () => {
 				className={s.calendar}
 				minDate={new Date()}
 				renderDay={(date) => {
+					const sameDay = dayjs(date).isSame(
+						dayjs(formValues.chosen_day),
+						"day",
+					)
 					const day = dayjs(date).format("DD").toString()
 					const isBusy = Boolean(
 						busyDays?.find((i) =>
@@ -110,7 +112,9 @@ const DatePicker = () => {
 						),
 					)
 					return (
-						<div className={cx([isBusy && s.busyDay])}>{date.getDate()}</div>
+						<div className={cx([!sameDay && isBusy && s.busyDay])}>
+							{date.getDate()}
+						</div>
 					)
 				}}
 				classNames={{

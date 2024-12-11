@@ -71,10 +71,8 @@ const SelectDateForNewRecordPage = () => {
 				excludeDate={(date) => {
 					const day = dayjs(date).format("DD").toString()
 					return busyDays
-						? Boolean(
-								busyDays?.find((i) =>
-									String(i)?.length === 1 ? `0${i}` === day : String(i) === day,
-								),
+						? !busyDays?.find((i) =>
+								String(i)?.length === 1 ? `0${i}` === day : String(i) === day,
 						  )
 						: false
 				}}
@@ -96,6 +94,10 @@ const SelectDateForNewRecordPage = () => {
 					calendarHeaderLevel: s.calendarHeaderLevel,
 				}}
 				renderDay={(date) => {
+					const sameDay = dayjs(date).isSame(
+						dayjs(orderValues.order_date),
+						"day",
+					)
 					const day = dayjs(date).format("DD").toString()
 					const isBusy = Boolean(
 						busyDays?.find((i) =>
@@ -103,7 +105,9 @@ const SelectDateForNewRecordPage = () => {
 						),
 					)
 					return (
-						<div className={cx([isBusy && s.busyDay])}>{date.getDate()}</div>
+						<div className={cx([!sameDay && isBusy && s.busyDay])}>
+							{date.getDate()}
+						</div>
 					)
 				}}
 			/>
