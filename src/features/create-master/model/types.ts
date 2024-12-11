@@ -1,7 +1,6 @@
 export interface FormValues {
 	work_experience: string
 	specialization: string
-	city: string
 	address: string
 	date_of_birthday: string
 	name: string
@@ -16,7 +15,6 @@ export interface UserId {
 export const initialValues: FormValues = {
 	work_experience: "",
 	specialization: "",
-	city: "",
 	address: "",
 	date_of_birthday: "",
 	name: "",

@@ -114,7 +114,6 @@ export const CreateMaster = () => {
 			work_experience: validationStr,
 			specialization: validationStr,
 			date_of_birthday: validationStr,
-			city: validationStr,
 			name: validationStr,
 			last_name: validationStr,
 		},
@@ -128,7 +127,6 @@ export const CreateMaster = () => {
 				: "",
 			specialization: data.specialization || "",
 			date_of_birthday: data.date_of_birthday || "",
-			city: data.city || "",
 			address: data.address || "",
 			name: data.name ? data.name.split(" ")[0] : "",
 			last_name: data.name ? data.name.split(" ")[1] : "",
@@ -222,13 +220,6 @@ export const CreateMaster = () => {
 						placeholder={"Выберите стаж:"}
 						{...form.getInputProps("work_experience")}
 					/>
-				</Input.Wrapper>
-				<Input.Wrapper
-					label={"Город"}
-					className={s.inputWrapper}
-					error={form.errors.city}
-				>
-					<Input placeholder={"Город"} {...form.getInputProps("city")} />
 				</Input.Wrapper>
 
 				<Input.Wrapper label={"Адрес"} className={s.inputWrapper}>
