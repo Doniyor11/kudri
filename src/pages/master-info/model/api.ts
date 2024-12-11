@@ -29,7 +29,12 @@ export const getAvailableDays = async (params: AvailableDateParams) => {
 }
 
 export const getAvailableTimes = async (params: AvailableTimesParams) => {
-	const response = await clientApi.get<string[]>(
+	const response = await clientApi.get<
+		| string[]
+		| {
+				detail: string
+		  }
+	>(
 		`master/${params.master_id}/service/${params.service_id}/${apiKeys.availableTimes}?order_date=${params.order_date}`,
 	)
 	return response.data

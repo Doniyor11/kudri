@@ -56,6 +56,12 @@ export const useGetAvailableTimes = (params: AvailableTimesParams) => {
 		() => getAvailableTimes(params),
 		{
 			enabled: !!params.master_id && !!params.service_id && !!params.order_date,
+			onSuccess: (data) => {
+				if (!Array.isArray(data) && data?.detail) {
+					toast.success(data.detail)
+				}
+			},
+			// select: (data) => (Array.isArray(data) ? data : []),
 		},
 	)
 }

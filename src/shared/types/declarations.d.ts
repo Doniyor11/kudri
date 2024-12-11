@@ -76,6 +76,9 @@ export declare namespace TelegramWebApps {
 		 * A method that closes the Web App.
 		 */
 		close(): void
+
+		openTelegramLink(link: string): void
+		openLink(link: string): void
 	}
 
 	interface ThemeParams {

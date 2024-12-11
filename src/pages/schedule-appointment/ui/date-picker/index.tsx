@@ -84,10 +84,8 @@ const DatePicker = () => {
 				excludeDate={(date) => {
 					const day = dayjs(date).format("DD").toString()
 					return busyDays
-						? Boolean(
-								busyDays?.find((i) =>
-									String(i)?.length === 1 ? `0${i}` === day : String(i) === day,
-								),
+						? !busyDays?.find((i) =>
+								String(i)?.length === 1 ? `0${i}` === day : String(i) === day,
 						  )
 						: false
 				}}
@@ -101,6 +99,24 @@ const DatePicker = () => {
 				size={"lg"}
 				locale={"ru"}
 				className={s.calendar}
+				minDate={new Date()}
+				renderDay={(date) => {
+					const sameDay = dayjs(date).isSame(
+						dayjs(formValues.chosen_day),
+						"day",
+					)
+					const day = dayjs(date).format("DD").toString()
+					const isBusy = Boolean(
+						busyDays?.find((i) =>
+							String(i)?.length === 1 ? `0${i}` === day : String(i) === day,
+						),
+					)
+					return (
+						<div className={cx([!sameDay && isBusy && s.busyDay])}>
+							{date.getDate()}
+						</div>
+					)
+				}}
 				classNames={{
 					day: s.calendarDay,
 					weekday: s.calendarWeekday,
@@ -122,21 +138,22 @@ const DatePicker = () => {
 				{/*>*/}
 				{/*	8:00*/}
 				{/*</Text>*/}
-				{dataTimes?.map((time, index) => (
-					<Text
-						component={"p"}
-						className={cx(s.time, formValues.start_time === time && s.active)}
-						key={index}
-						onClick={() => {
-							updateOrderValues({
-								key: "start_time",
-								value: time,
-							})
-						}}
-					>
-						{time.toString()}
-					</Text>
-				))}
+				{Array.isArray(dataTimes) &&
+					dataTimes?.map((time, index) => (
+						<Text
+							component={"p"}
+							className={cx(s.time, formValues.start_time === time && s.active)}
+							key={index}
+							onClick={() => {
+								updateOrderValues({
+									key: "start_time",
+									value: time,
+								})
+							}}
+						>
+							{time.toString()}
+						</Text>
+					))}
 
 				{/*<Text component={"p"} className={s.time}>*/}
 				{/*	15:00*/}
