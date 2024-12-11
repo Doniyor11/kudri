@@ -87,6 +87,7 @@ const SelectDateForNewRecordPage = () => {
 				allowDeselect
 				size={"lg"}
 				locale={"ru"}
+				minDate={new Date()}
 				className={s.calendar}
 				classNames={{
 					day: s.calendarDay,

@@ -101,6 +101,7 @@ const DatePicker = () => {
 				size={"lg"}
 				locale={"ru"}
 				className={s.calendar}
+				minDate={new Date()}
 				classNames={{
 					day: s.calendarDay,
 					weekday: s.calendarWeekday,
