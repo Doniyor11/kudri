@@ -127,7 +127,9 @@ export const CreateMaster = () => {
 				? data?.work_experience?.toString()
 				: "",
 			specialization: data.specialization || "",
-			date_of_birthday: data.date_of_birthday || "",
+			date_of_birthday: data.date_of_birthday
+				? new Date(data.date_of_birthday)
+				: (undefined as any),
 			city: data.city || "",
 			address: data.address || "",
 			name: data.name ? data.name.split(" ")[0] : "",

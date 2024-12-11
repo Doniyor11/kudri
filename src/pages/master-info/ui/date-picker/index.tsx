@@ -98,50 +98,25 @@ const SelectDateForNewRecordPage = () => {
 			/>
 
 			<div className={s.times}>
-				{/*<Text*/}
-				{/*	component={"p"}*/}
-				{/*	className={s.time}*/}
-				{/*	onClick={() => {*/}
-				{/*		updateOrderValues({*/}
-				{/*			key: "start_time",*/}
-				{/*			value: "08:00:39.698Z",*/}
-				{/*		})*/}
-				{/*		// updateOrderValues({*/}
-				{/*		// 	key: "end_time",*/}
-				{/*		// 	value: "12:00:39.698Z",*/}
-				{/*		// })*/}
-				{/*	}}*/}
-				{/*>*/}
-				{/*	8:00*/}
-				{/*</Text>*/}
-				{/*	<Text component={"p"} className={cx(s.time, s.disable)}>*/}
-				{/*		12:00*/}
-				{/*	</Text>*/}
-				{dataTimes?.map((time, index) => (
-					<Text
-						component={"p"}
-						className={cx(s.time, orderValues.start_time === time && s.active)}
-						key={index}
-						onClick={() => {
-							updateOrderValues({
-								key: "start_time",
-								value: time,
-							})
-						}}
-					>
-						{time.toString()}
-					</Text>
-				))}
-
-				{/*<Text component={"p"} className={s.time}>*/}
-				{/*	15:00*/}
-				{/*</Text>*/}
-				{/*<Text component={"p"} className={cx(s.time, s.active)}>*/}
-				{/*	16:00*/}
-				{/*</Text>*/}
-				{/*<Text component={"p"} className={s.time}>*/}
-				{/*	17:30*/}
-				{/*</Text>*/}
+				{Array.isArray(dataTimes) &&
+					dataTimes?.map((time, index) => (
+						<Text
+							component={"p"}
+							className={cx(
+								s.time,
+								orderValues.start_time === time && s.active,
+							)}
+							key={index}
+							onClick={() => {
+								updateOrderValues({
+									key: "start_time",
+									value: time,
+								})
+							}}
+						>
+							{time.toString()}
+						</Text>
+					))}
 				<When condition={orderValues.order_date}>
 					<Text component={"p"} className={cx(s.time, s.value)}>
 						{dayjs(orderValues.order_date).format("DD MMMM")}{" "}

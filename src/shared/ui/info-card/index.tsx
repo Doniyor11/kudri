@@ -44,7 +44,7 @@ export const InfoCard: FC<IInfoCardTYpe> = ({
 					</Text>
 					<Flex w={"100%"} gap={12} mt={8}>
 						<Text className={s.badge}>
-							{price ? `${price}${currency}` : "-"}
+							{price ? `${price} ${currency}` : "-"}
 						</Text>
 						<Text className={s.badge}>
 							{`${day ? dayjs(day).format("DD-MM") : ""}, ${

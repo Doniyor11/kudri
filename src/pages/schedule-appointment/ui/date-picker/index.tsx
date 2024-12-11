@@ -123,21 +123,22 @@ const DatePicker = () => {
 				{/*>*/}
 				{/*	8:00*/}
 				{/*</Text>*/}
-				{dataTimes?.map((time, index) => (
-					<Text
-						component={"p"}
-						className={cx(s.time, formValues.start_time === time && s.active)}
-						key={index}
-						onClick={() => {
-							updateOrderValues({
-								key: "start_time",
-								value: time,
-							})
-						}}
-					>
-						{time.toString()}
-					</Text>
-				))}
+				{Array.isArray(dataTimes) &&
+					dataTimes?.map((time, index) => (
+						<Text
+							component={"p"}
+							className={cx(s.time, formValues.start_time === time && s.active)}
+							key={index}
+							onClick={() => {
+								updateOrderValues({
+									key: "start_time",
+									value: time,
+								})
+							}}
+						>
+							{time.toString()}
+						</Text>
+					))}
 
 				{/*<Text component={"p"} className={s.time}>*/}
 				{/*	15:00*/}

@@ -229,7 +229,7 @@ const MasterInfoPage = () => {
 											label={`${getValueFromGivenObjectByKey(
 												item,
 												"price",
-											)}${currency}`}
+											)} ${currency}`}
 											labelPosition={"left"}
 											size={"md"}
 										/>

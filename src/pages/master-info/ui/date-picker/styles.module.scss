@@ -11,6 +11,7 @@
 	font-size: 27px;
 	line-height: 65%;
 	color: #4a5660;
+	margin-bottom: 12px;
 
 	&[data-selected="true"] {
 		background: #ff90e0;
@@ -20,6 +21,14 @@
 			background: #ff90e0;
 		}
 	}
+	&[data-disabled="true"] {
+		background: #DBCCD9;
+		color: #ffffff;
+		&:hover {
+			background:  #DBCCD9;
+		}
+	}
+
 }
 
 .calendarWeekday {
