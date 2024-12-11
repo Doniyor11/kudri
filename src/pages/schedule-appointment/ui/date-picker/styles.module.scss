@@ -3,6 +3,19 @@
 	margin: 0 auto;
 	display: flex;
 	justify-content: center;
+	.busyDay {
+		background: #DBCCD9;
+		color: #ffffff;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 3rem;
+		height: 3rem;
+		border-radius: 100%;
+		&:hover {
+			background:  #DBCCD9;
+		}
+	}
 }
 
 .calendarDay {
@@ -21,13 +34,7 @@
 			background: #ff90e0;
 		}
 	}
-	&[data-disabled="true"] {
-		background: #DBCCD9;
-		color: #ffffff;
-		&:hover {
-			background:  #DBCCD9;
-		}
-	}
+
 }
 
 .calendarWeekday {

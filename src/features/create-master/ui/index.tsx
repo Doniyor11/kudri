@@ -1,6 +1,5 @@
 import {
 	ActionIcon,
-	Anchor,
 	Box,
 	Button,
 	Center,
@@ -46,7 +45,7 @@ import { useServiceList } from "@/shared/stores/viewer/query.ts"
 const validationStr = (value: string) =>
 	value?.toString()?.length ? null : "Это поле обязательное"
 
-const expereince = [
+const experience = [
 	{ value: "1", label: "1 год" },
 	{ value: "2", label: "2 года" },
 	{ value: "3", label: "3 года" },
@@ -58,6 +57,8 @@ const expereince = [
 	{ value: "9", label: "9 лет" },
 	{ value: "10", label: "10 лет" },
 ]
+
+const tg = Telegram.WebApp
 
 export const CreateMaster = () => {
 	const navigate = useNavigate()
@@ -220,7 +221,7 @@ export const CreateMaster = () => {
 				</Input.Wrapper>
 				<Input.Wrapper label={"Стаж"} className={s.inputWrapper}>
 					<Select
-						data={expereince}
+						data={experience}
 						placeholder={"Выберите стаж:"}
 						{...form.getInputProps("work_experience")}
 					/>
@@ -359,9 +360,17 @@ export const CreateMaster = () => {
 			>
 				<div className={cx(s.sectionWrapperModal, "container")}>
 					<div className={s.content}>
-						<Anchor className={s.link} href={paymentLink}>
+						{/*<Anchor className={s.link} href={paymentLink}>*/}
+						{/*	{paymentLink}*/}
+						{/*</Anchor>*/}
+						<Text
+							className={s.link}
+							onClick={() => {
+								tg.openLink(paymentLink)
+							}}
+						>
 							{paymentLink}
-						</Anchor>
+						</Text>
 					</div>
 					<Button
 						className={s.btnFilled}

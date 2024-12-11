@@ -95,6 +95,17 @@ const SelectDateForNewRecordPage = () => {
 					calendarHeader: s.calendarHeader,
 					calendarHeaderLevel: s.calendarHeaderLevel,
 				}}
+				renderDay={(date) => {
+					const day = dayjs(date).format("DD").toString()
+					const isBusy = Boolean(
+						busyDays?.find((i) =>
+							String(i)?.length === 1 ? `0${i}` === day : String(i) === day,
+						),
+					)
+					return (
+						<div className={cx([isBusy && s.busyDay])}>{date.getDate()}</div>
+					)
+				}}
 			/>
 
 			<div className={s.times}>

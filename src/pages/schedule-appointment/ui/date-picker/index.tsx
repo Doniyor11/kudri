@@ -102,6 +102,17 @@ const DatePicker = () => {
 				locale={"ru"}
 				className={s.calendar}
 				minDate={new Date()}
+				renderDay={(date) => {
+					const day = dayjs(date).format("DD").toString()
+					const isBusy = Boolean(
+						busyDays?.find((i) =>
+							String(i)?.length === 1 ? `0${i}` === day : String(i) === day,
+						),
+					)
+					return (
+						<div className={cx([isBusy && s.busyDay])}>{date.getDate()}</div>
+					)
+				}}
 				classNames={{
 					day: s.calendarDay,
 					weekday: s.calendarWeekday,
