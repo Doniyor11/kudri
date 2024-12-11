@@ -40,7 +40,10 @@ import { ReactComponent as IconTrash } from "@/shared/assets/images/icon-trash.s
 import { AppPages } from "@/shared/constants/routes.ts"
 import { getValueFromGivenObjectByKey } from "@/shared/libs/utils.ts"
 import { useViewerStore } from "@/shared/stores/viewer"
-import { useServiceList } from "@/shared/stores/viewer/query.ts"
+import {
+	useMasterCurrency,
+	useServiceList,
+} from "@/shared/stores/viewer/query.ts"
 
 const validationStr = (value: string) =>
 	value?.toString()?.length ? null : "Это поле обязательное"
@@ -64,6 +67,7 @@ export const CreateMaster = () => {
 	const navigate = useNavigate()
 	const photoRef = useRef<any>(null)
 	const [addService, setAddService] = useState(false)
+	const [serviceId, setServiceId] = useState<number | string>("")
 	const [servicesValues, setServicesValues] = useState<{
 		service_name: string
 		price: "" | number
@@ -107,6 +111,7 @@ export const CreateMaster = () => {
 		useDeleteServiceQuery()
 
 	const { data: serviceList } = useServiceList()
+	const { data: currency } = useMasterCurrency(userTgInfo?.id)
 
 	const form = useForm<FormValues>({
 		initialValues,
@@ -244,22 +249,54 @@ export const CreateMaster = () => {
 					<Text className={s.label}>Услуги</Text>
 
 					{serviceList?.map((item, index) => (
-						<div className={s.item} key={index}>
-							<Text component={"p"}>
-								{getValueFromGivenObjectByKey(item, "service_name")}
-							</Text>
-							<ActionIcon
-								loading={isLoadingDeleteService}
-								variant={"transparent"}
-								className={s.deleteBtn}
-								onClick={() => {
-									if (!item.id) return
-									deleteServiceMutate(item.id)
-								}}
-							>
-								<IconTrash />
-							</ActionIcon>
-						</div>
+						<Box key={index}>
+							<div className={s.item}>
+								<Text component={"p"}>
+									{getValueFromGivenObjectByKey(item, "service_name")}
+								</Text>
+								<Flex align={"center"} gap={15}>
+									<IconArrow
+										onClick={() => {
+											setServiceId(serviceId === item.id ? "" : item.id)
+										}}
+										className={cx(s.iconArrow, {
+											[s.active]: serviceId === item.id,
+										})}
+									/>
+									<ActionIcon
+										loading={isLoadingDeleteService}
+										variant={"transparent"}
+										className={s.deleteBtn}
+										onClick={() => {
+											if (!item.id) return
+											deleteServiceMutate(item.id)
+										}}
+									>
+										<IconTrash />
+									</ActionIcon>
+								</Flex>
+							</div>
+							<Collapse in={serviceId === item.id}>
+								<Flex gap={8} w={"100%"}>
+									<Input
+										disabled
+										mt={8}
+										placeholder={"Время выполнения (в минутах)"}
+										className={s.input}
+										w={"100%"}
+										value={`${item.time} минут`}
+									/>
+									<Input
+										disabled
+										mt={8}
+										placeholder={"Время выполнения (в минутах)"}
+										className={s.input}
+										w={"100%"}
+										value={`${item.price} ${currency}`}
+									/>
+								</Flex>
+							</Collapse>
+						</Box>
 					))}
 
 					<Box

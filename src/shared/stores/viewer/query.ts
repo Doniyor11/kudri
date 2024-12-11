@@ -21,13 +21,18 @@ export const useServiceList = () => {
 		() => getServiceList(userTgInfo?.id),
 		{
 			enabled: !!userTgInfo?.id,
+			select: (data) => data || [],
 		},
 	)
 }
 
-export const useMasterCurrency = (master_id: number | undefined) => {
-	return useQuery([apiKeys.service_list], () => getMasterCurrency(master_id), {
-		enabled: !!master_id,
-		select: (data) => data.data,
-	})
+export const useMasterCurrency = (tg_id: number | undefined) => {
+	return useQuery(
+		[apiKeys.get_master_currency, tg_id],
+		() => getMasterCurrency(tg_id),
+		{
+			enabled: !!tg_id,
+			select: (data) => data.data,
+		},
+	)
 }

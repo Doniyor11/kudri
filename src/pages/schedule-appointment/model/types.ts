@@ -38,4 +38,5 @@ export interface IScheduleAppointmentStore extends InitialState {
 		key: Key
 		value: Value
 	}) => void
+	clearOrderValues: () => void
 }

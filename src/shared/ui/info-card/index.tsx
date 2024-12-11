@@ -4,7 +4,6 @@ import { FC } from "react"
 
 import { ReactComponent as IconArrow } from "@/shared/assets/images/icon-arrow-left.svg"
 import { ReactComponent as IconTg } from "@/shared/assets/images/icon-tg.svg"
-import { useViewerStore } from "@/shared/stores/viewer"
 import { useMasterCurrency } from "@/shared/stores/viewer/query.ts"
 import { useGetTelegramUserLink } from "@/shared/ui/info-card/query.ts"
 
@@ -20,10 +19,8 @@ export const InfoCard: FC<IInfoCardTYpe> = ({
 	start_time,
 	day,
 }) => {
-	const [webAppUser] = useViewerStore((s) => [s.webAppUser])
-
 	const { data } = useGetTelegramUserLink(tgId)
-	const { data: currency } = useMasterCurrency(webAppUser?.master_id)
+	const { data: currency } = useMasterCurrency(tgId)
 
 	return (
 		<div className={s.card}>

@@ -25,14 +25,17 @@ dayjs.locale("ru")
 const DatePicker = () => {
 	const navigate = useNavigate()
 	const [calendarPeriod, setCalendarPeriod] = useState({
+		day: new Date(),
 		month: dayjs().month() + 1,
 		year: dayjs().year(),
 	})
 
-	const [updateOrderValues, formValues] = useScheduleAppointmentStore((s) => [
-		s.updateOrderValues,
-		s.formValues,
-	])
+	const [updateOrderValues, formValues, clearOrderValues] =
+		useScheduleAppointmentStore((s) => [
+			s.updateOrderValues,
+			s.formValues,
+			s.clearOrderValues,
+		])
 	const [webAppUser] = useViewerStore((s) => [s.webAppUser])
 
 	const { data: busyDays } = useGetAvailableDays({
@@ -50,12 +53,13 @@ const DatePicker = () => {
 	const handleCalendarPeriod = (date: Date) => {
 		const month = dayjs(date).month() + 1
 		const year = dayjs(date).year()
-		setCalendarPeriod({ month, year })
+		setCalendarPeriod({ month, year, day: date })
 	}
 
 	const { mutate, isLoading } = useCreateOrderMutation({
 		onSuccess: () => {
 			navigate(AppPages.RecordsPage)
+			clearOrderValues()
 		},
 	})
 
@@ -80,6 +84,10 @@ const DatePicker = () => {
 						key: "chosen_day",
 						value: date ? dayjs(date).format("YYYY-MM-DD") : "",
 					})
+					updateOrderValues({
+						key: "start_time",
+						value: "",
+					})
 				}}
 				excludeDate={(date) => {
 					const day = dayjs(date).format("DD").toString()
@@ -101,20 +109,13 @@ const DatePicker = () => {
 				className={s.calendar}
 				minDate={new Date()}
 				renderDay={(date) => {
-					const sameDay = dayjs(date).isSame(
-						dayjs(formValues.chosen_day),
-						"day",
-					)
 					const day = dayjs(date).format("DD").toString()
-					const isBusy = Boolean(
-						busyDays?.find((i) =>
+					const isBusy =
+						!busyDays?.find((i) =>
 							String(i)?.length === 1 ? `0${i}` === day : String(i) === day,
-						),
-					)
+						) && dayjs(calendarPeriod.day).isSame(date, "month")
 					return (
-						<div className={cx([!sameDay && isBusy && s.busyDay])}>
-							{date.getDate()}
-						</div>
+						<div className={cx([isBusy && s.busyDay])}>{date.getDate()}</div>
 					)
 				}}
 				classNames={{
@@ -126,18 +127,6 @@ const DatePicker = () => {
 			/>
 
 			<div className={s.times}>
-				{/*<Text*/}
-				{/*	component={"p"}*/}
-				{/*	className={s.time}*/}
-				{/*	onClick={() => {*/}
-				{/*		updateOrderValues({*/}
-				{/*			key: "start_time",*/}
-				{/*			value: "08:00:39.698Z",*/}
-				{/*		})*/}
-				{/*	}}*/}
-				{/*>*/}
-				{/*	8:00*/}
-				{/*</Text>*/}
 				{Array.isArray(dataTimes) &&
 					dataTimes?.map((time, index) => (
 						<Text
@@ -154,16 +143,6 @@ const DatePicker = () => {
 							{time.toString()}
 						</Text>
 					))}
-
-				{/*<Text component={"p"} className={s.time}>*/}
-				{/*	15:00*/}
-				{/*</Text>*/}
-				{/*<Text component={"p"} className={cx(s.time, s.active)}>*/}
-				{/*	16:00*/}
-				{/*</Text>*/}
-				{/*<Text component={"p"} className={s.time}>*/}
-				{/*	17:30*/}
-				{/*</Text>*/}
 				<When condition={formValues.chosen_day}>
 					<Text component={"p"} className={cx(s.time, s.value)}>
 						{dayjs(formValues.chosen_day).format("DD MMMM")}{" "}

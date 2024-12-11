@@ -33,5 +33,8 @@ export const useScheduleAppointmentStore = create<IScheduleAppointmentStore>()(
 				},
 			}))
 		},
+		clearOrderValues: () => {
+			set({ formValues: initialState.formValues })
+		},
 	})),
 )

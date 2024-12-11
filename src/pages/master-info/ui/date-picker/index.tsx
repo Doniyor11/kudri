@@ -23,6 +23,7 @@ const SelectDateForNewRecordPage = () => {
 	const navigate = useNavigate()
 	const params = useParams()
 	const [calendarPeriod, setCalendarPeriod] = useState({
+		day: new Date(),
 		month: dayjs().month() + 1,
 		year: dayjs().year(),
 	})
@@ -47,7 +48,7 @@ const SelectDateForNewRecordPage = () => {
 	const handleCalendarPeriod = (date: Date) => {
 		const month = dayjs(date).month() + 1
 		const year = dayjs(date).year()
-		setCalendarPeriod({ month, year })
+		setCalendarPeriod({ month, year, day: date })
 	}
 
 	const onClose = () => {
@@ -61,11 +62,17 @@ const SelectDateForNewRecordPage = () => {
 	return (
 		<>
 			<DatePickerComponent
-				// value={value}
+				value={
+					orderValues.order_date ? new Date(orderValues.order_date) : undefined
+				}
 				onChange={(date) => {
 					updateOrderValues({
 						key: "order_date",
 						value: date ? dayjs(date).format("YYYY-MM-DD") : null,
+					})
+					updateOrderValues({
+						key: "start_time",
+						value: "",
 					})
 				}}
 				excludeDate={(date) => {
@@ -94,20 +101,13 @@ const SelectDateForNewRecordPage = () => {
 					calendarHeaderLevel: s.calendarHeaderLevel,
 				}}
 				renderDay={(date) => {
-					const sameDay = dayjs(date).isSame(
-						dayjs(orderValues.order_date),
-						"day",
-					)
 					const day = dayjs(date).format("DD").toString()
-					const isBusy = Boolean(
-						busyDays?.find((i) =>
+					const isBusy =
+						!busyDays?.find((i) =>
 							String(i)?.length === 1 ? `0${i}` === day : String(i) === day,
-						),
-					)
+						) && dayjs(calendarPeriod.day).isSame(date, "month")
 					return (
-						<div className={cx([!sameDay && isBusy && s.busyDay])}>
-							{date.getDate()}
-						</div>
+						<div className={cx([isBusy && s.busyDay])}>{date.getDate()}</div>
 					)
 				}}
 			/>

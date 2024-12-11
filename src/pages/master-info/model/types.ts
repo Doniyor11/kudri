@@ -6,6 +6,7 @@ export interface IMasterDetail {
 	is_favorite: boolean
 	lat: null | number
 	lon: null | number
+	tg_id: number
 	name: string
 	image: string
 	date_of_birthday: string

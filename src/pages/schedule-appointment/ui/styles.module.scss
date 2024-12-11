@@ -77,6 +77,27 @@
 	.services {
 		margin-top: 20px;
 
+		.input {
+			height: 42px;
+
+			input {
+				backdrop-filter: blur(13px);
+				border-radius: 8px;
+				background: rgba(218, 173, 205, 0.17);
+				border: none;
+				height: 42px;
+
+				&::placeholder {
+					color: #b086a4;
+				}
+
+				&[data-disabled="true"] {
+					color: #000;
+					font-weight: bold;
+				}
+			}
+		}
+
 		.label {
 			font-weight: 700;
 			font-size: 22px;
@@ -96,6 +117,18 @@
 			align-items: center;
 			justify-content: space-between;
 			user-select: none;
+
+			.iconArrow{
+				width: 25px;
+				transition: .2s ease-in-out;
+				transform: rotate(90deg);
+
+				&.active {
+					transform: rotate(0deg);
+					transition: .2s ease-in-out;
+				}
+
+			}
 
 			p {
 				font-weight: 600;
@@ -189,21 +222,7 @@
 		.addService {
 			width: 100%;
 
-			.input {
-				height: 42px;
 
-				input {
-					backdrop-filter: blur(13px);
-					border-radius: 8px;
-					background: rgba(218, 173, 205, 0.17);
-					border: none;
-					height: 42px;
-
-					&::placeholder {
-						color: #b086a4;
-					}
-				}
-			}
 
 			.formAddBtn {
 				border-radius: 8px;

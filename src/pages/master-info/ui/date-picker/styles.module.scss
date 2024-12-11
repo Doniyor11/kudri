@@ -28,11 +28,16 @@
 
 	&[data-selected="true"] {
 		background: #ff90e0;
-		color: #ffffff;
+		color: #ffffff !important;
 
 		&:hover {
 			background: #ff90e0;
 		}
+	}
+
+
+	&[data-weekend="true"] {
+		color: #4a5660;
 	}
 
 }

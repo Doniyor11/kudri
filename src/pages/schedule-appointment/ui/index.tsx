@@ -27,7 +27,10 @@ import { ReactComponent as IconTrash } from "@/shared/assets/images/icon-trash.s
 import { AppPages } from "@/shared/constants/routes.ts"
 import { getValueFromGivenObjectByKey } from "@/shared/libs/utils.ts"
 import { useViewerStore } from "@/shared/stores/viewer"
-import { useServiceList } from "@/shared/stores/viewer/query.ts"
+import {
+	useMasterCurrency,
+	useServiceList,
+} from "@/shared/stores/viewer/query.ts"
 
 import { FormValues, initialValues } from "../model/types.ts"
 import s from "./styles.module.scss"
@@ -37,10 +40,8 @@ const validationStr = (value: string) =>
 
 export const ScheduleAppointment = () => {
 	const navigate = useNavigate()
-
-	const { data: serviceList } = useServiceList()
-
 	const [addService, setAddService] = useState(false)
+	const [serviceId, setServiceId] = useState<number | string>("")
 	const [servicesValues, setServicesValues] = useState<{
 		service_name: string
 		price: "" | number
@@ -50,6 +51,15 @@ export const ScheduleAppointment = () => {
 		time: "",
 		service_name: "",
 	})
+
+	const [userTgInfo] = useViewerStore((s) => [s.userTgInfo])
+	const [setFirstStepValues] = useScheduleAppointmentStore((s) => [
+		s.setFirstStepValues,
+	])
+
+	const { data: serviceList } = useServiceList()
+	const { data: currency } = useMasterCurrency(userTgInfo?.id)
+
 	const { mutate: createServiceMutate, isLoading: isLoadingCreateService } =
 		useCreateServiceQuery({
 			onSuccess: () => {
@@ -62,11 +72,6 @@ export const ScheduleAppointment = () => {
 		})
 	const { mutate: deleteServiceMutate, isLoading: isLoadingDeleteService } =
 		useDeleteServiceQuery()
-
-	const [userTgInfo] = useViewerStore((s) => [s.userTgInfo])
-	const [setFirstStepValues] = useScheduleAppointmentStore((s) => [
-		s.setFirstStepValues,
-	])
 
 	const form = useForm<FormValues>({
 		initialValues,
@@ -128,35 +133,65 @@ export const ScheduleAppointment = () => {
 					)}
 
 					{serviceList?.map((item, index) => (
-						<div className={s.item} key={index}>
-							<Text component={"p"}>
-								{getValueFromGivenObjectByKey(item, "service_name")}
-							</Text>
-							<Flex align={"center"} gap={3}>
-								<Switch
-									className={s.switch}
-									size={"md"}
-									checked={form.values.service_id === item.id}
-									onChange={() => {
-										form.setFieldValue(
-											"service_id",
-											form.values.service_id === item.id ? null : item.id,
-										)
-									}}
-								/>
-								<ActionIcon
-									loading={isLoadingDeleteService}
-									variant={"transparent"}
-									className={s.deleteBtn}
-									onClick={() => {
-										if (!item.id) return
-										deleteServiceMutate(item.id)
-									}}
-								>
-									<IconTrash />
-								</ActionIcon>
-							</Flex>
-						</div>
+						<Box key={index}>
+							<div className={s.item}>
+								<Text component={"p"}>
+									{getValueFromGivenObjectByKey(item, "service_name")}
+								</Text>
+								<Flex align={"center"} gap={3}>
+									<IconArrow
+										onClick={() => {
+											setServiceId(serviceId === item.id ? "" : item.id)
+										}}
+										className={cx(s.iconArrow, {
+											[s.active]: serviceId === item.id,
+										})}
+									/>
+									<Switch
+										className={s.switch}
+										size={"md"}
+										checked={form.values.service_id === item.id}
+										onChange={() => {
+											form.setFieldValue(
+												"service_id",
+												form.values.service_id === item.id ? null : item.id,
+											)
+										}}
+									/>
+									<ActionIcon
+										loading={isLoadingDeleteService}
+										variant={"transparent"}
+										className={s.deleteBtn}
+										onClick={() => {
+											if (!item.id) return
+											deleteServiceMutate(item.id)
+										}}
+									>
+										<IconTrash />
+									</ActionIcon>
+								</Flex>
+							</div>
+							<Collapse in={serviceId === item.id}>
+								<Flex gap={8} w={"100%"}>
+									<Input
+										disabled
+										mt={8}
+										placeholder={"Время выполнения (в минутах)"}
+										className={s.input}
+										w={"100%"}
+										value={`${item.time} минут`}
+									/>
+									<Input
+										disabled
+										mt={8}
+										placeholder={"Время выполнения (в минутах)"}
+										className={s.input}
+										w={"100%"}
+										value={`${item.price} ${currency}`}
+									/>
+								</Flex>
+							</Collapse>
+						</Box>
 					))}
 					<Box
 						mb={8}

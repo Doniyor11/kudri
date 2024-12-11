@@ -17,9 +17,9 @@ export const getServiceList = async (tg_id: number | undefined) => {
 	return response.data
 }
 
-export const getMasterCurrency = async (master_id: number | undefined) => {
+export const getMasterCurrency = async (tg_id: number | undefined) => {
 	const response = await clientApi.get<{
 		data: string
-	}>(`${apiKeys.get_master_currency}/${master_id}`)
+	}>(`${apiKeys.get_master_currency}/${tg_id}`)
 	return response.data
 }
