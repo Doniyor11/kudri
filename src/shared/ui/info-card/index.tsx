@@ -56,12 +56,12 @@ export const InfoCard: FC<IInfoCardTYpe> = ({
 									: ""
 							}`}
 						</Text>
+						<Anchor href={data?.telegram_link || ""} className={s.tgLink}>
+							<IconTg />
+							<IconArrow />
+						</Anchor>
 					</Flex>
 				</Box>
-				<Anchor href={data?.telegram_link || ""} className={s.tgLink}>
-					<IconTg />
-					<IconArrow />
-				</Anchor>
 			</Box>
 		</div>
 	)
