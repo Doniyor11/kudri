@@ -83,7 +83,7 @@ export const Records = () => {
 					<div className={s.card}>
 						<Text className={s.label}>Активные записи</Text>
 						{data
-							?.filter((i) => i.status === "On moderation")
+							?.filter((i) => i.status !== "Completed")
 							.map((i, idx) => (
 								<div key={idx}>
 									<InfoCard
