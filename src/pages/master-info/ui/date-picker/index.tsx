@@ -132,13 +132,13 @@ const SelectDateForNewRecordPage = () => {
 							{time.toString()}
 						</Text>
 					))}
-				<When condition={orderValues.order_date}>
-					<Text component={"p"} className={cx(s.time, s.value)}>
-						{dayjs(orderValues.order_date).format("DD MMMM")}{" "}
-						{getValueFromGivenObjectByKey(orderValues, "start_time", "")}
-					</Text>
-				</When>
 			</div>
+			<When condition={orderValues.order_date}>
+				<Text component={"p"} className={cx(s.time, s.timeBottom)}>
+					{dayjs(orderValues.order_date).format("DD MMMM")}{" "}
+					{getValueFromGivenObjectByKey(orderValues, "start_time", "")}
+				</Text>
+			</When>
 			<Button className={s.btn} onClick={onClose} disabled={!validDates}>
 				Выбрать эту дату и время
 			</Button>

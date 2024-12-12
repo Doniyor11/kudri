@@ -143,13 +143,13 @@ const DatePicker = () => {
 							{time.toString()}
 						</Text>
 					))}
-				<When condition={formValues.chosen_day}>
-					<Text component={"p"} className={cx(s.time, s.value)}>
-						{dayjs(formValues.chosen_day).format("DD MMMM")}{" "}
-						{getValueFromGivenObjectByKey(formValues, "start_time", "")}
-					</Text>
-				</When>
 			</div>
+			<When condition={formValues.chosen_day}>
+				<Text component={"p"} className={cx(s.time, s.timeBottom)}>
+					{dayjs(formValues.chosen_day).format("DD MMMM")}{" "}
+					{getValueFromGivenObjectByKey(formValues, "start_time", "")}
+				</Text>
+			</When>
 			<Button
 				className={s.btn}
 				onClick={handleSubmit}
