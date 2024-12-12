@@ -3,10 +3,7 @@ import cx from "clsx"
 import { Case, Switch, When } from "react-if"
 import { useNavigate } from "react-router-dom"
 
-import {
-	useCreateInvoiceQuery,
-	useGetMasterListQuery,
-} from "@/pages/home/model/query.ts"
+import { useGetMasterListQuery } from "@/pages/home/model/query.ts"
 
 import { AppPages } from "@/shared/constants/routes.ts"
 import { getValueFromGivenObjectByKey } from "@/shared/libs/utils.ts"
@@ -20,11 +17,6 @@ export const HomePage = () => {
 	const [userTgInfo] = useViewerStore((s) => [s.userTgInfo])
 
 	const { data, isLoading, isError } = useGetMasterListQuery(userTgInfo?.id)
-	const { mutate, isLoading: createInvoiceLoading } = useCreateInvoiceQuery({
-		onSuccess: () => {
-			navigate(AppPages.AddWorkerPage)
-		},
-	})
 
 	return (
 		<>
@@ -105,10 +97,8 @@ export const HomePage = () => {
 				<Button
 					className={s.bottomBtn}
 					onClick={() => {
-						if (!userTgInfo?.id) return
-						mutate(userTgInfo?.id)
+						navigate(AppPages.AddWorkerPage)
 					}}
-					disabled={createInvoiceLoading}
 				>
 					Стать мастером
 				</Button>

@@ -102,10 +102,13 @@ const SelectDateForNewRecordPage = () => {
 				}}
 				renderDay={(date) => {
 					const day = dayjs(date).format("DD").toString()
+					const isAfter = dayjs(date).isAfter(new Date())
 					const isBusy =
 						!busyDays?.find((i) =>
 							String(i)?.length === 1 ? `0${i}` === day : String(i) === day,
-						) && dayjs(calendarPeriod.day).isSame(date, "month")
+						) &&
+						dayjs(calendarPeriod.day).isSame(date, "month") &&
+						isAfter
 					return (
 						<div className={cx([isBusy && s.busyDay])}>{date.getDate()}</div>
 					)
