@@ -32,7 +32,7 @@ export const useMasterCurrency = (tg_id: number | undefined) => {
 		() => getMasterCurrency(tg_id),
 		{
 			enabled: !!tg_id,
-			select: (data) => data.data,
+			select: (data) => data.data || "",
 		},
 	)
 }
