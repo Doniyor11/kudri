@@ -28,7 +28,7 @@ export const useServiceList = () => {
 
 export const useMasterCurrency = (tg_id: number | undefined) => {
 	return useQuery(
-		[apiKeys.get_master_currency, tg_id],
+		[apiKeys.get_master_currency],
 		() => getMasterCurrency(tg_id),
 		{
 			enabled: !!tg_id,
