@@ -29,7 +29,13 @@ export const InfoCard: FC<IInfoCardTYpe> = ({
 				withPlaceholder
 				alt={"image-user"}
 				radius={"100%"}
+				width={80}
+				height={80}
+				fit={"cover"}
 				className={s.image}
+				classNames={{
+					placeholder: s.placeholder,
+				}}
 			/>
 			<Box className={s.content}>
 				<Box w={"100%"}>
