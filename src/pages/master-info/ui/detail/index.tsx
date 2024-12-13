@@ -85,12 +85,6 @@ const MasterInfoPage = () => {
 		})
 	}
 
-	// useEffect(() => {
-	// 	return () => {
-	// 		clearOrderValues()
-	// 	}
-	// }, [])
-
 	return (
 		<>
 			<When condition={isLoading}>
@@ -150,33 +144,7 @@ const MasterInfoPage = () => {
 							<Text className={s.description} component={"p"}>
 								{getValueFromGivenObjectByKey(data, "description")}
 							</Text>
-							<div
-								className={cx(s.datePicker, [
-									!orderValues.service_id && s.disable,
-								])}
-								onClick={() => {
-									orderValues.service_id &&
-										navigate(`${AppPages.ChooseDatePage}/${params.id}`)
-								}}
-							>
-								<Text component={"p"}>
-									<IconCalendar />
-									<Then>
-										<If condition={validDates}>
-											<Then>
-												{dayjs(orderValues.order_date).format("DD MMMM")}{" "}
-												{getValueFromGivenObjectByKey(
-													orderValues,
-													"start_time",
-													"",
-												)}
-											</Then>
-											<Else>Выберите время</Else>
-										</If>
-									</Then>
-								</Text>
-								<IconArrow />
-							</div>
+
 							<div className={s.mapWrapper}>
 								<Text className={s.address}>
 									{getValueFromGivenObjectByKey(data, "address")}
@@ -235,6 +203,34 @@ const MasterInfoPage = () => {
 										/>
 									</div>
 								))}
+							</div>
+
+							<div
+								className={cx(s.datePicker, [
+									!orderValues.service_id && s.disable,
+								])}
+								onClick={() => {
+									orderValues.service_id &&
+										navigate(`${AppPages.ChooseDatePage}/${params.id}`)
+								}}
+							>
+								<Text component={"p"}>
+									<IconCalendar />
+									<Then>
+										<If condition={validDates}>
+											<Then>
+												{dayjs(orderValues.order_date).format("DD MMMM")}{" "}
+												{getValueFromGivenObjectByKey(
+													orderValues,
+													"start_time",
+													"",
+												)}
+											</Then>
+											<Else>Выберите время</Else>
+										</If>
+									</Then>
+								</Text>
+								<IconArrow />
 							</div>
 						</Box>
 						<Button

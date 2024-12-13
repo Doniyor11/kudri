@@ -4,6 +4,7 @@ export enum AppPages {
 	RootPage = "/",
 	RecordsListPage = "/records-list",
 	AddWorkerPage = "/add-worker",
+	EditWorkerPage = "/edit-worker",
 	RecordsPage = "/records",
 	AddRecordPage = "/add-records",
 	SelectDateForNewRecordPage = "/select-date-for-new-record",

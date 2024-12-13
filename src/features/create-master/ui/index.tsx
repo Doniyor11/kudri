@@ -21,17 +21,6 @@ import { useNavigate } from "react-router-dom"
 
 import s from "@/pages/add-worker/ui/styles.module.scss"
 import { useCreateInvoiceQuery } from "@/pages/home/model/query.ts"
-import { useGetMasterDetailQuery } from "@/pages/master-info/model/query.ts"
-
-import {
-	useCreateMasterQuery,
-	useCreateServiceQuery,
-	useDeleteServiceQuery,
-} from "@/features/create-master/model/query.ts"
-import {
-	FormValues,
-	initialValues,
-} from "@/features/create-master/model/types.ts"
 
 import { ReactComponent as IconArrow } from "@/shared/assets/images/icon-arrow-left-2.svg"
 import { ReactComponent as IconPen } from "@/shared/assets/images/icon-pencil.svg"
@@ -39,51 +28,41 @@ import { ReactComponent as IconTrash } from "@/shared/assets/images/icon-trash.s
 import { AppPages } from "@/shared/constants/routes.ts"
 import { getValueFromGivenObjectByKey } from "@/shared/libs/utils.ts"
 import { useViewerStore } from "@/shared/stores/viewer"
-import {
-	useMasterCurrency,
-	useServiceList,
-} from "@/shared/stores/viewer/query.ts"
+import { useMasterCurrency } from "@/shared/stores/viewer/query.ts"
 
-const validationStr = (value: string) =>
-	value?.toString()?.length ? null : "Это поле обязательное"
+import { experience, useCreateMasterStore, validationStr } from "../model"
+import { FormValues, initialValues, IServiceCreate } from "../model/types.ts"
 
-const experience = [
-	{ value: "1", label: "1 год" },
-	{ value: "2", label: "2 года" },
-	{ value: "3", label: "3 года" },
-	{ value: "4", label: "4 года" },
-	{ value: "5", label: "5 лет" },
-	{ value: "6", label: "6 лет" },
-	{ value: "7", label: "7 лет" },
-	{ value: "8", label: "8 лет" },
-	{ value: "9", label: "9 лет" },
-	{ value: "10", label: "10 лет" },
-]
+const initialServiceValues: IServiceCreate = {
+	price: "",
+	time: "",
+	service_name: "",
+	tg_id: "",
+}
 
 export const CreateMaster = () => {
 	const navigate = useNavigate()
 	const photoRef = useRef<any>(null)
 	const [addService, setAddService] = useState(false)
-	const [serviceId, setServiceId] = useState<number | string>("")
-	const [servicesValues, setServicesValues] = useState<{
-		service_name: string
-		price: "" | number
-		time: "" | number
-	}>({
-		price: "",
-		time: "",
-		service_name: "",
-	})
-	const [userTgInfo, webAppUser] = useViewerStore((s) => [
-		s.userTgInfo,
-		s.webAppUser,
+	const [serviceName, setServiceName] = useState<number | string>("")
+	const [servicesValues, setServicesValues] = useState(initialServiceValues)
+
+	const [userTgInfo] = useViewerStore((s) => [s.userTgInfo])
+	const [
+		formValues,
+		serviceList,
+		setFormValues,
+		setServiceList,
+		removeService,
+	] = useCreateMasterStore((s) => [
+		s.formValues,
+		s.serviceList,
+		s.setFormValues,
+		s.setServiceList,
+		s.removeService,
 	])
 
-	const { data } = useGetMasterDetailQuery({
-		master_id: webAppUser?.master_id,
-		tg_id: userTgInfo?.id,
-	})
-
+	const { data: currency } = useMasterCurrency(userTgInfo?.id)
 	const { mutate: createInvoice, isLoading: createInvoiceLoading } =
 		useCreateInvoiceQuery({
 			onSuccess: () => {
@@ -91,32 +70,16 @@ export const CreateMaster = () => {
 			},
 		})
 
-	const { mutate } = useCreateMasterQuery({
-		onSuccess: () => {
-			if (webAppUser?.master_id) {
-				navigate(-1)
-			} else {
-				if (!userTgInfo?.id || webAppUser?.master_id) return
-				createInvoice(userTgInfo?.id)
-			}
-		},
-	})
-
-	const { mutate: createServiceMutate, isLoading: isLoadingCreateService } =
-		useCreateServiceQuery({
-			onSuccess: () => {
-				setServicesValues({
-					price: "",
-					service_name: "",
-					time: "",
-				})
-			},
-		})
-	const { mutate: deleteServiceMutate, isLoading: isLoadingDeleteService } =
-		useDeleteServiceQuery()
-
-	const { data: serviceList } = useServiceList()
-	const { data: currency } = useMasterCurrency(userTgInfo?.id)
+	// const { mutate } = useCreateMasterQuery({
+	// 	onSuccess: () => {
+	// 		if (webAppUser?.master_id) {
+	// 			navigate(-1)
+	// 		} else {
+	// 			if (!userTgInfo?.id || webAppUser?.master_id) return
+	// 			createInvoice(userTgInfo?.id)
+	// 		}
+	// 	},
+	// })
 
 	const form = useForm<FormValues>({
 		initialValues,
@@ -131,32 +94,15 @@ export const CreateMaster = () => {
 	})
 
 	useEffect(() => {
-		if (!data) return
-		form.setValues({
-			work_experience: data.work_experience
-				? data?.work_experience?.toString()
-				: "",
-			specialization: data.specialization || "",
-			date_of_birthday: data.date_of_birthday
-				? new Date(data.date_of_birthday)
-				: (undefined as any),
-			address: data.address || "",
-			name: data.name ? data.name.split(" ")[0] : "",
-			last_name: data.name ? data.name.split(" ")[1] : "",
-			photo: data.image || "",
-		})
-	}, [data])
+		if (!Object.keys(formValues).length) return
+		form.setValues(formValues)
+	}, [formValues])
 
 	function handleSubmit(values: FormValues) {
 		if (!userTgInfo) return
-		const payload = webAppUser?.master_id
-			? {
-					...values,
-					master_id: webAppUser.master_id!,
-					photo: typeof values.photo === "string" ? "" : values.photo,
-			  }
-			: { ...values, user_id: userTgInfo.id! }
-		mutate(payload)
+		const payload = { ...values, user_id: userTgInfo.id }
+		setFormValues(payload)
+		createInvoice(userTgInfo.id!)
 	}
 
 	return (
@@ -261,26 +207,28 @@ export const CreateMaster = () => {
 							<Flex align={"center"} gap={15}>
 								<IconArrow
 									onClick={() => {
-										setServiceId(serviceId === item.id ? "" : item.id)
+										setServiceName(
+											serviceName === item.service_name
+												? ""
+												: item.service_name,
+										)
 									}}
 									className={cx(s.iconArrow, {
-										[s.active]: serviceId === item.id,
+										[s.active]: serviceName === item.service_name,
 									})}
 								/>
 								<ActionIcon
-									loading={isLoadingDeleteService}
 									variant={"transparent"}
 									className={s.deleteBtn}
 									onClick={() => {
-										if (!item.id) return
-										deleteServiceMutate(item.id)
+										removeService(item.service_name)
 									}}
 								>
 									<IconTrash />
 								</ActionIcon>
 							</Flex>
 						</div>
-						<Collapse in={serviceId === item.id}>
+						<Collapse in={serviceName === item.service_name}>
 							<Flex gap={8} w={"100%"}>
 								<Input
 									disabled
@@ -296,7 +244,7 @@ export const CreateMaster = () => {
 									placeholder={"Время выполнения (в минутах)"}
 									className={s.input}
 									w={"100%"}
-									value={`${item.price} ${currency}`}
+									value={`${item.price} ${currency || ""}`}
 								/>
 							</Flex>
 						</Collapse>
@@ -356,21 +304,24 @@ export const CreateMaster = () => {
 							<Button
 								w={"30%"}
 								className={s.formAddBtn}
-								loading={isLoadingCreateService}
 								disabled={
 									!servicesValues.service_name ||
 									!servicesValues.price ||
 									!servicesValues.time ||
-									!userTgInfo?.id
+									!userTgInfo?.id ||
+									serviceList?.some(
+										(item) => item.service_name === servicesValues.service_name,
+									)
 								}
 								onClick={() => {
 									if (!userTgInfo?.id) return
-									createServiceMutate({
+									setServiceList({
 										service_name: servicesValues.service_name,
 										price: Number(servicesValues.price),
 										time: Number(servicesValues.time),
 										tg_id: userTgInfo?.id,
 									})
+									setServicesValues(initialServiceValues)
 								}}
 							>
 								Добавить
@@ -381,7 +332,7 @@ export const CreateMaster = () => {
 			</div>
 
 			<Button className={s.btn} type={"submit"} loading={createInvoiceLoading}>
-				{webAppUser?.master_id ? "Обновить данные" : "Оплатить подписку"}
+				Оплатить подписку
 			</Button>
 		</form>
 	)

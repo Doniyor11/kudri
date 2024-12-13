@@ -36,7 +36,7 @@
 			font-size: 28px;
 			overflow-wrap: break-word;
 			line-height: 100%;
-			text-align: center;
+			text-align: left;
 			color: #151515;
 			display: flex;
 			align-items: center;
@@ -72,7 +72,7 @@
 
 		.datePicker {
 			cursor: pointer;
-			margin: 10px 0;
+			margin: 10px 0 100px;
 			width: 100%;
 			border-radius: 12px;
 			padding: 16px 21px;
@@ -152,7 +152,7 @@
 
 		.list {
 			overflow: hidden;
-			margin: 10px 0 100px;
+			margin: 10px 0 ;
 			border-radius: 12px;
 			backdrop-filter: blur(13px);
 			background: rgba(218, 173, 205, 0.17);

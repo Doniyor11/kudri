@@ -1,11 +1,20 @@
 import { Box, Button, Center, Grid, Image, Text } from "@mantine/core"
 import cx from "clsx"
+import { useEffect } from "react"
 import { Case, Switch, When } from "react-if"
 import { useNavigate } from "react-router-dom"
 
 import { useGetMasterListQuery } from "@/pages/home/model/query.ts"
 
+import { useCreateMasterStore } from "@/features/create-master/model"
+import {
+	useCreateMasterQuery,
+	useCreateServiceQuery,
+} from "@/features/create-master/model/query.ts"
+
+import { localEnv } from "@/shared/constants/env.ts"
 import { AppPages } from "@/shared/constants/routes.ts"
+import { socket } from "@/shared/libs/socket.ts"
 import { getValueFromGivenObjectByKey } from "@/shared/libs/utils.ts"
 import { useViewerStore } from "@/shared/stores/viewer"
 import { Loader } from "@/shared/ui/loader"
@@ -15,8 +24,45 @@ import s from "./styles.module.scss"
 export const HomePage = () => {
 	const navigate = useNavigate()
 	const [userTgInfo] = useViewerStore((s) => [s.userTgInfo])
+	const [formValues, serviceList, removeFieldFromStorage, removeService] =
+		useCreateMasterStore((s) => [
+			s.formValues,
+			s.serviceList,
+			s.removeFieldFromStorage,
+			s.removeService,
+		])
 
 	const { data, isLoading, isError } = useGetMasterListQuery(userTgInfo?.id)
+	const { mutate: createService } = useCreateServiceQuery({
+		onSuccess: () => {},
+	})
+
+	const { mutate } = useCreateMasterQuery({
+		onSuccess: () => {
+			navigate(AppPages.RecordsPage)
+			serviceList.forEach((item) => {
+				createService(item, {
+					onSuccess: () => {
+						removeService(item.service_name)
+					},
+				})
+			})
+			removeFieldFromStorage(localEnv.CREATE_MASTER_FORM_VALUES)
+		},
+	})
+
+	useEffect(() => {
+		socket.onopen = () => {
+			console.log("Соединение установлено")
+		}
+		socket.onmessage = (event) => {
+			const data = JSON.parse(event.data || "{}")
+
+			if (data?.status === "PAID" && Object.keys(formValues).length) {
+				mutate(formValues)
+			}
+		}
+	}, [])
 
 	return (
 		<>

@@ -165,7 +165,7 @@ export const Records = () => {
 						</Button>
 						<Button
 							className={cx(s.btnFilled, s.pen)}
-							onClick={() => navigate(AppPages.AddWorkerPage)}
+							onClick={() => navigate(AppPages.EditWorkerPage)}
 						>
 							<IconPen />
 						</Button>

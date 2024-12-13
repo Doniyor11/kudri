@@ -1,3 +1,5 @@
+import { localEnv } from "@/shared/constants/env.ts"
+
 export interface FormValues {
 	work_experience: string
 	specialization: string
@@ -23,17 +25,24 @@ export const initialValues: FormValues = {
 }
 
 export interface IServiceCreate {
-	tg_id: number
+	tg_id: number | ""
 	service_name: string
-	price: number
-	time: number
+	price: number | ""
+	time: number | ""
 }
 
 export interface IInitialState {
-	isModalOpen: boolean
-	paymentLink: string
+	formValues: FormValues
+	serviceList: IServiceCreate[]
 }
 
 export interface ICreateMasterStore extends IInitialState {
-	setIsModalOpen: (isOpen: boolean, url: string) => void
+	setFormValues: (values: FormValues) => void
+	setServiceList: (values: IServiceCreate) => void
+	removeService: (serviceName: string) => void
+	removeFieldFromStorage: (
+		field:
+			| localEnv.CREATE_MASTER_FORM_VALUES
+			| localEnv.CREATE_MASTER_SERVICE_LIST,
+	) => void
 }
