@@ -23,16 +23,6 @@ import s from "@/pages/add-worker/ui/styles.module.scss"
 import { useCreateInvoiceQuery } from "@/pages/home/model/query.ts"
 import { useGetMasterDetailQuery } from "@/pages/master-info/model/query.ts"
 
-import {
-	useCreateMasterQuery,
-	useCreateServiceQuery,
-	useDeleteServiceQuery,
-} from "@/features/create-master/model/query.ts"
-import {
-	FormValues,
-	initialValues,
-} from "@/features/create-master/model/types.ts"
-
 import { ReactComponent as IconArrow } from "@/shared/assets/images/icon-arrow-left-2.svg"
 import { ReactComponent as IconPen } from "@/shared/assets/images/icon-pencil.svg"
 import { ReactComponent as IconTrash } from "@/shared/assets/images/icon-trash.svg"
@@ -43,6 +33,13 @@ import {
 	useMasterCurrency,
 	useServiceList,
 } from "@/shared/stores/viewer/query.ts"
+
+import {
+	useCreateMasterQuery,
+	useCreateServiceQuery,
+	useDeleteServiceQuery,
+} from "../model/query.ts"
+import { FormValues, initialValues } from "../model/types.ts"
 
 const validationStr = (value: string) =>
 	value?.toString()?.length ? null : "Это поле обязательное"
