@@ -67,6 +67,7 @@
 				}
 			}
 		}
+
 	}
 
 	.bottomBtn {
@@ -82,4 +83,52 @@
 			overflow: initial;
 		}
 	}
+}
+
+.emptyContainer{
+	//margin: 0 15%;
+	height: calc(100vh - 100px);
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 10px;
+
+	.emptyTitle{
+		margin-top: 10px;
+		font-size: 24px;
+		font-weight: 700;
+		line-height: 28.64px;
+		text-align: center;
+	}
+	.emptyText{
+		font-size: 20px;
+		font-weight: 600;
+		line-height: 24.25px;
+		text-align: center;
+		color: #ABB5BD;
+	}
+}
+
+.closeBottomBtn{
+	position: absolute;
+	bottom: 36px;
+	width: 100%;
+	border-radius: 12px;
+	height: 59px;
+
+	backdrop-filter: blur(13px);
+	background: #ff90e0;
+	font-weight: 700;
+	font-size: 20px;
+	line-height: 82%;
+	color: #fff;
+
+	&:hover {
+		background: #ff90e0;
+	}
+}
+
+.errorWrapper{
+	background: url('../../../shared/assets/images/Group 476.png') no-repeat center -15%, url('../../../shared/assets/images/Group 477.png') no-repeat bottom center;
+	background-size: contain;
 }

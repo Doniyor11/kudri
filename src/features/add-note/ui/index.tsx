@@ -79,7 +79,7 @@ export const AddNote = () => {
 					<div className={s.inputsWrapper}>
 						<Text className={cx(s.label, s.input)}>Заметка о Клиенте</Text>
 						<Textarea
-							placeholder={"Наборный текст"}
+							placeholder={"Набранные текст"}
 							className={s.textarea}
 							value={formValues.note_text}
 							onChange={(e) => {

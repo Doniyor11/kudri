@@ -9,7 +9,7 @@ export interface InitialState {
 export interface IViewerStore extends InitialState {
 	initTelegram: (mutate: (id: number | undefined) => void) => void
 	backButtonEvents: ({ pathname }: { pathname: string }) => void
-	getUserInfo: (data: ViewerInfo) => void
+	getUserInfo: (data: ViewerInfo, pathName: string) => void
 }
 
 export interface Service {

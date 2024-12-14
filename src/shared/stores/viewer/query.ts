@@ -1,4 +1,5 @@
 import { useMutation, useQuery } from "@tanstack/react-query"
+import { useLocation } from "react-router-dom"
 
 import { apiKeys } from "../../constants/api-keys.ts"
 import { ViewerInfo } from "../../types/example-user.ts"
@@ -7,9 +8,10 @@ import { useViewerStore } from "./index.ts"
 
 export const useUserInfoQuery = () => {
 	const [getUserInfo] = useViewerStore((s) => [s.getUserInfo])
+	const location = useLocation()
 	return useMutation((id: number | undefined) => webUserInfo(id), {
 		onSuccess: (data: ViewerInfo) => {
-			getUserInfo(data)
+			getUserInfo(data, location.pathname)
 		},
 	})
 }

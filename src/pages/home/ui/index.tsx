@@ -1,7 +1,8 @@
 import { Box, Button, Center, Grid, Image, Text } from "@mantine/core"
+import { AxiosError } from "axios"
 import cx from "clsx"
 import { useEffect } from "react"
-import { Case, Switch, When } from "react-if"
+import { Case, Else, If, Switch, Then, When } from "react-if"
 import { useNavigate } from "react-router-dom"
 
 import { useGetMasterListQuery } from "@/pages/home/model/query.ts"
@@ -12,6 +13,7 @@ import {
 	useCreateServiceQuery,
 } from "@/features/create-master/model/query.ts"
 
+import { ReactComponent as CakeIcon } from "@/shared/assets/images/logo.svg"
 import { localEnv } from "@/shared/constants/env.ts"
 import { AppPages } from "@/shared/constants/routes.ts"
 import { socket } from "@/shared/libs/socket.ts"
@@ -20,6 +22,8 @@ import { useViewerStore } from "@/shared/stores/viewer"
 import { Loader } from "@/shared/ui/loader"
 
 import s from "./styles.module.scss"
+
+const tg = Telegram.WebApp
 
 export const HomePage = () => {
 	const navigate = useNavigate()
@@ -32,7 +36,9 @@ export const HomePage = () => {
 			s.removeService,
 		])
 
-	const { data, isLoading, isError } = useGetMasterListQuery(userTgInfo?.id)
+	const { data, isLoading, isError, error } = useGetMasterListQuery(
+		userTgInfo?.id,
+	)
 	const { mutate: createService } = useCreateServiceQuery({
 		onSuccess: () => {},
 	})
@@ -69,86 +75,113 @@ export const HomePage = () => {
 			<When condition={isLoading}>
 				<Loader />
 			</When>
-			<Box className={cx(s.sectionWrapper, "container")}>
-				<div className={s.content}>
-					<Text component={"p"} className={s.label}>
-						Мои записи
-					</Text>
-					<Switch>
-						<Case condition={!isError && data?.length}>
-							<Grid className={s.cards}>
-								{data?.map((item, index) => (
-									<Grid.Col span={6} className={s.card} key={index}>
-										<Box>
-											<Image
-												src={item.photo_url}
-												withPlaceholder
-												alt={"ImageMaster"}
-												radius={18}
-												width={"100%"}
-												height={196}
-												fit={"cover"}
-											/>
-											<Text className={s.name} component={"p"}>
-												{getValueFromGivenObjectByKey(item, "name")}{" "}
-												{getValueFromGivenObjectByKey(item, "last_name", "")}
-												<span className={s.point} />
-											</Text>
-											<Text className={s.infoText} component={"p"}>
-												{getValueFromGivenObjectByKey(item, "specialization")},{" "}
-												{getValueFromGivenObjectByKey(item, "date_of_birthday")}
-											</Text>
-										</Box>
+			<If
+				condition={
+					error instanceof AxiosError && error?.response?.status === 500
+				}
+			>
+				<Then>
+					<div className={s.errorWrapper}>
+						<Box m={"0 20px"} pos={"relative"} h={"100vh"}>
+							<Box className={s.emptyContainer} m={"0 10%"}>
+								<Center>
+									<CakeIcon />
+								</Center>
+								<Text className={s.emptyTitle}>Похоже мы не знакомы</Text>
+								<Text className={s.emptyText}>
+									Пройдите регистрацию в личных сообщениях с ботом
+								</Text>
+							</Box>
+							<Button
+								className={s.closeBottomBtn}
+								onClick={() => {
+									tg.close()
+								}}
+							>
+								Хорошо
+							</Button>
+						</Box>
+					</div>
+				</Then>
+				<Else>
+					<Box className={cx(s.sectionWrapper, "container")}>
+						<div className={s.content}>
+							<Text component={"p"} className={s.label}>
+								Мои записи
+							</Text>
+							<Switch>
+								<Case condition={!isError && data?.length}>
+									<Grid className={s.cards}>
+										{data?.map((item, index) => (
+											<Grid.Col span={6} className={s.card} key={index}>
+												<Box>
+													<Image
+														src={item.photo_url}
+														withPlaceholder
+														alt={"ImageMaster"}
+														radius={18}
+														width={"100%"}
+														height={196}
+														fit={"cover"}
+													/>
+													<Text className={s.name} component={"p"}>
+														{getValueFromGivenObjectByKey(item, "name")}{" "}
+														{getValueFromGivenObjectByKey(
+															item,
+															"last_name",
+															"",
+														)}
+														<span className={s.point} />
+													</Text>
+													<Text className={s.infoText} component={"p"}>
+														{getValueFromGivenObjectByKey(
+															item,
+															"specialization",
+														)}
+														,{" "}
+														{getValueFromGivenObjectByKey(
+															item,
+															"date_of_birthday",
+														)}
+													</Text>
+												</Box>
 
-										<Button
-											onClick={() => navigate(`/${item.id}`)}
-											className={s.btn}
-										>
-											Подробности
-										</Button>
-									</Grid.Col>
-								))}
-								{/*<div className={cx(s.card, s.disabled)}>*/}
-								{/*	<Image*/}
-								{/*		src={ImageMaster}*/}
-								{/*		alt={"ImageMaster"}*/}
-								{/*		className={s.image}*/}
-								{/*		radius={18}*/}
-								{/*		width={"100%"}*/}
-								{/*		height={196}*/}
-								{/*		fit={"cover"}*/}
-								{/*	/>*/}
-								{/*	<Text className={s.name} component={"p"}>*/}
-								{/*		Наталья Вишнева*/}
-								{/*	</Text>*/}
-								{/*	<Text className={s.infoText} component={"p"}>*/}
-								{/*		Депиляция ног, <br /> подмышек 18 августа, 12:00*/}
-								{/*	</Text>*/}
-								{/*	<Button className={s.btn}>Подробности</Button>*/}
-								{/*</div>*/}
-							</Grid>
-						</Case>
-						<Case condition={isError}>
-							<Center>
-								<Text>Ошибка</Text>
-							</Center>
-						</Case>
-						<Case condition={!data?.length}>
-							<Center>
-								<Text>Нет данных</Text>
-							</Center>
-						</Case>
-					</Switch>
-				</div>
-				<Button
-					className={s.bottomBtn}
-					onClick={() => {
-						navigate(AppPages.AddWorkerPage)
-					}}
-				>
-					Стать мастером
-				</Button>
-			</Box>
+												<Button
+													onClick={() => navigate(`/${item.id}`)}
+													className={s.btn}
+												>
+													Подробности
+												</Button>
+											</Grid.Col>
+										))}
+									</Grid>
+								</Case>
+								<Case condition={!data?.length || isError}>
+									<Box className={s.emptyContainer} m={"0 15%"}>
+										<Center>
+											<CakeIcon />
+										</Center>
+										<Text className={s.emptyTitle}>
+											Похоже ваш список записей пуст
+										</Text>
+										<Text className={s.emptyText}>
+											Подберите себе мастера для оказания услуг
+										</Text>
+									</Box>
+								</Case>
+							</Switch>
+						</div>
+						<Button
+							className={s.bottomBtn}
+							onClick={() => {
+								navigate(AppPages.AddWorkerPage)
+							}}
+						>
+							Стать мастером
+						</Button>
+					</Box>
+				</Else>
+			</If>
 		</>
 	)
 }

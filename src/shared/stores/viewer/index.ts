@@ -12,6 +12,14 @@ const initialState: InitialState = {
 }
 const tg = Telegram.WebApp
 
+const masterLocations: string[] = [
+	AppPages.RecordsPage,
+	AppPages.EditWorkerPage,
+	AppPages.AddRecordPage,
+	AppPages.SelectDateForNewRecordPage,
+	AppPages.InviteClientPage,
+]
+
 export const useViewerStore = create<IViewerStore>()(
 	devtools((set) => ({
 		...initialState,
@@ -40,11 +48,13 @@ export const useViewerStore = create<IViewerStore>()(
 				})
 			}
 		},
-		getUserInfo: (data) => {
+		getUserInfo: (data, pathName) => {
 			if (data.role === UserRoles.MASTER) {
 				routeHistory.push(AppPages.RecordsPage)
 			} else {
-				routeHistory.push(AppPages.RootPage)
+				if (masterLocations.includes(pathName)) {
+					routeHistory.push(AppPages.RootPage)
+				}
 			}
 			set({ webAppUser: data })
 		},

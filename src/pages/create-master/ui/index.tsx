@@ -129,14 +129,16 @@ export const UpdateMaster = () => {
 
 	useEffect(() => {
 		if (!data) return
+		const [day, month, year] = (data.date_of_birthday || "").split(".")
+		const formattedDate = new Date(`${year}-${month}-${day}`)
 		form.setValues({
 			work_experience: data.work_experience
 				? data?.work_experience?.toString()
 				: "",
 			specialization: data.specialization || "",
-			// date_of_birthday: data.date_of_birthday
-			// 	? new Date(data.date_of_birthday)
-			// 	: (undefined as any),
+			date_of_birthday: data.date_of_birthday
+				? formattedDate
+				: (undefined as any),
 			address: data.address || "",
 			name: data.name ? data.name.split(" ")[0] : "",
 			last_name: data.name ? data.name.split(" ")[1] : "",
