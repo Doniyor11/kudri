@@ -11,6 +11,7 @@ export enum AppPages {
 	InviteClientPage = "/invite-client",
 	ChooseDatePage = "/choose-date",
 	MasterInfo = "/:id",
+	OrderNotes = "/order-notes",
 	NotFoundPage = "/404",
 	AnyPage = "*",
 }

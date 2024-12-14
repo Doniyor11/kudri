@@ -17,6 +17,7 @@ const SelectDateForNewRecordPage = lazy(
 const Records = lazy(() => import("@/pages/records"))
 const NotFoundPage = lazy(() => import("@/pages/not-found"))
 const InviteClient = lazy(() => import("@/pages/invite-client"))
+const AddNote = lazy(() => import("@/features/add-note"))
 
 const routesView = [
 	{
@@ -43,6 +44,10 @@ const routesView = [
 	{
 		path: AppPages.EditWorkerPage,
 		element: <EditWorker />,
+	},
+	{
+		path: AppPages.OrderNotes,
+		element: <AddNote />,
 	},
 	{
 		path: AppPages.AddRecordPage,

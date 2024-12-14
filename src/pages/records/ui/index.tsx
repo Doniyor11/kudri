@@ -9,7 +9,6 @@ import {
 } from "@/pages/records/model/query.ts"
 
 import { useAddNoteStore } from "@/features/add-note/model"
-import { AddNote } from "@/features/add-note/ui"
 import { useCompleteDrawerStore } from "@/features/complete-drawer/model"
 import { CompleteDrawer } from "@/features/complete-drawer/ui"
 
@@ -26,10 +25,7 @@ export const Records = () => {
 	const [setCompleteDrawer] = useCompleteDrawerStore((s) => [
 		s.setCompleteDrawer,
 	])
-	const [setAddNote, setOrderInfo] = useAddNoteStore((s) => [
-		s.setAddNote,
-		s.setOrderInfo,
-	])
+	const [setOrderInfo] = useAddNoteStore((s) => [s.setOrderInfo])
 	const [webAppUser, userTgInfo] = useViewerStore((s) => [
 		s.webAppUser,
 		s.userTgInfo,
@@ -110,7 +106,7 @@ export const Records = () => {
 											className={cx(s.cardBtn, s.addBtn)}
 											onClick={() => {
 												setOrderInfo(i)
-												setAddNote(true)
+												navigate(AppPages.OrderNotes)
 											}}
 										>
 											Добавить заметку
@@ -147,7 +143,7 @@ export const Records = () => {
 											className={cx(s.cardBtn, s.addBtn)}
 											onClick={() => {
 												setOrderInfo(i)
-												setAddNote(true)
+												navigate(AppPages.OrderNotes)
 											}}
 										>
 											Добавить заметку
@@ -182,7 +178,6 @@ export const Records = () => {
 					</Button>
 				</Box>
 			</div>
-			<AddNote />
 			<CompleteDrawer />
 		</>
 	)

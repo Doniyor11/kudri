@@ -1,12 +1,10 @@
 import { MastersOrders } from "@/pages/records/model/types.ts"
 
 export interface IInitialState {
-	addNote: boolean
 	orderInfo: MastersOrders | null
 }
 
 export interface IAddNoteStore extends IInitialState {
-	setAddNote: (addNote: boolean) => void
 	setOrderInfo: (item: MastersOrders) => void
 }
 

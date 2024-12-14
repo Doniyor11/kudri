@@ -1,14 +1,16 @@
-import { Button, Drawer, FileInput, Text, Textarea } from "@mantine/core"
+import { Button, FileInput, Text, Textarea } from "@mantine/core"
 import cx from "clsx"
 import dayjs from "dayjs"
 import "dayjs/locale/ru"
-import { useState } from "react"
+import { useEffect, useState } from "react"
+import { useNavigate } from "react-router-dom"
 
 import { useAddNoteStore } from "@/features/add-note/model"
 import { useChangeNotesQuery } from "@/features/add-note/model/query.ts"
 import { FormValues, NoteValues } from "@/features/add-note/model/types.ts"
 
 import { ReactComponent as IconAttach } from "@/shared/assets/images/icon-attach.svg"
+import { AppPages } from "@/shared/constants/routes.ts"
 import { getValueFromGivenObjectByKey } from "@/shared/libs/utils.ts"
 import { useViewerStore } from "@/shared/stores/viewer"
 import { InfoCard } from "@/shared/ui/info-card"
@@ -22,17 +24,20 @@ const initialVal = {
 	photo: "",
 }
 export const AddNote = () => {
+	const navigate = useNavigate()
 	const [formValues, setFormValues] = useState<NoteValues>(initialVal)
 
 	const [webAppUser, userTgInfo] = useViewerStore((s) => [
 		s.webAppUser,
 		s.userTgInfo,
 	])
-	const [addNote, setAddNote, orderInfo] = useAddNoteStore((s) => [
-		s.addNote,
-		s.setAddNote,
-		s.orderInfo,
-	])
+	const [orderInfo] = useAddNoteStore((s) => [s.orderInfo])
+
+	useEffect(() => {
+		if (!orderInfo) {
+			onClose()
+		}
+	}, [orderInfo])
 
 	const { mutate, isLoading } = useChangeNotesQuery({
 		onSuccess: () => {
@@ -41,8 +46,8 @@ export const AddNote = () => {
 	})
 
 	const onClose = () => {
-		setAddNote(false)
 		setFormValues(initialVal)
+		navigate(AppPages.RecordsPage)
 	}
 
 	const handleSubmit = () => {
@@ -55,66 +60,57 @@ export const AddNote = () => {
 	}
 
 	return (
-		<>
-			<Drawer
-				size={"100%"}
-				opened={addNote}
-				onClose={onClose}
-				padding={20}
-				withCloseButton={false}
-				position={"bottom"}
-			>
-				<div className={s.content}>
-					<div className={s.card}>
-						<Text className={s.label} component={"p"}>
-							Добавить заметку о:
-						</Text>
-						<InfoCard
-							day={orderInfo?.date}
-							start_time={orderInfo?.start_time}
-							name={getValueFromGivenObjectByKey(orderInfo, "user_name")}
-							price={getValueFromGivenObjectByKey(orderInfo, "price")}
-							services={getValueFromGivenObjectByKey(orderInfo, "service_name")}
-							image={orderInfo?.image || ""}
-							tgId={orderInfo?.tg_id || userTgInfo?.id}
-						/>
-					</div>
-					<div className={s.inputsWrapper}>
-						<Text className={cx(s.label, s.input)}>Заметка о Клиенте</Text>
-						<Textarea
-							placeholder={"Набранные текст"}
-							className={s.textarea}
-							value={formValues.note_text}
-							onChange={(e) => {
-								setFormValues({
-									...formValues,
-									note_text: e.target.value,
-								})
-							}}
-						/>
-
-						<FileInput
-							icon={<IconAttach />}
-							onChange={(e) => {
-								setFormValues({
-									...formValues,
-									photo: e as any,
-								})
-							}}
-							placeholder="Attach file"
-							className={s.fileInput}
-						/>
-					</div>
+		<div className={"container"}>
+			<div className={s.content}>
+				<div className={s.card}>
+					<Text className={s.label} component={"p"}>
+						Добавить заметку о:
+					</Text>
+					<InfoCard
+						day={orderInfo?.date}
+						start_time={orderInfo?.start_time}
+						name={getValueFromGivenObjectByKey(orderInfo, "user_name")}
+						price={getValueFromGivenObjectByKey(orderInfo, "price")}
+						services={getValueFromGivenObjectByKey(orderInfo, "service_name")}
+						image={orderInfo?.image || ""}
+						tgId={orderInfo?.tg_id || userTgInfo?.id}
+					/>
 				</div>
-				<Button
-					className={s.btn}
-					onClick={handleSubmit}
-					disabled={!formValues.note_text}
-					loading={isLoading}
-				>
-					Сохранить
-				</Button>
-			</Drawer>
-		</>
+				<div className={s.inputsWrapper}>
+					<Text className={cx(s.label, s.input)}>Заметка о Клиенте</Text>
+					<Textarea
+						placeholder={"Набранные текст"}
+						className={s.textarea}
+						value={formValues.note_text}
+						onChange={(e) => {
+							setFormValues({
+								...formValues,
+								note_text: e.target.value,
+							})
+						}}
+					/>
+
+					<FileInput
+						icon={<IconAttach />}
+						onChange={(e) => {
+							setFormValues({
+								...formValues,
+								photo: e as any,
+							})
+						}}
+						placeholder="Attach file"
+						className={s.fileInput}
+					/>
+				</div>
+			</div>
+			<Button
+				className={s.btn}
+				onClick={handleSubmit}
+				disabled={!formValues.note_text}
+				loading={isLoading}
+			>
+				Сохранить
+			</Button>
+		</div>
 	)
 }
