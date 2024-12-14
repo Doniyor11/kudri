@@ -13,7 +13,8 @@ import {
 	useCreateServiceQuery,
 } from "@/features/create-master/model/query.ts"
 
-import { ReactComponent as CakeIcon } from "@/shared/assets/images/logo.svg"
+import { ReactComponent as CakeIcon } from "@/shared/assets/images/cupcake_1f9c1 1.svg"
+import { ReactComponent as ShavedIcon } from "@/shared/assets/images/shaved-ice_1f367 1.svg"
 import { localEnv } from "@/shared/constants/env.ts"
 import { AppPages } from "@/shared/constants/routes.ts"
 import { socket } from "@/shared/libs/socket.ts"
@@ -85,7 +86,7 @@ export const HomePage = () => {
 						<Box m={"0 20px"} pos={"relative"} h={"100vh"}>
 							<Box className={s.emptyContainer} m={"0 10%"}>
 								<Center>
-									<CakeIcon />
+									<ShavedIcon />
 								</Center>
 								<Text className={s.emptyTitle}>Похоже мы не знакомы</Text>
 								<Text className={s.emptyText}>
