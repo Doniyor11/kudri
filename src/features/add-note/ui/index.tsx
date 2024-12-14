@@ -24,7 +24,10 @@ const initialVal = {
 export const AddNote = () => {
 	const [formValues, setFormValues] = useState<NoteValues>(initialVal)
 
-	const [webAppUser] = useViewerStore((s) => [s.webAppUser])
+	const [webAppUser, userTgInfo] = useViewerStore((s) => [
+		s.webAppUser,
+		s.userTgInfo,
+	])
 	const [addNote, setAddNote, orderInfo] = useAddNoteStore((s) => [
 		s.addNote,
 		s.setAddNote,
@@ -73,7 +76,7 @@ export const AddNote = () => {
 							price={getValueFromGivenObjectByKey(orderInfo, "price")}
 							services={getValueFromGivenObjectByKey(orderInfo, "service_name")}
 							image={orderInfo?.image || ""}
-							tgId={orderInfo?.tg_id}
+							tgId={orderInfo?.tg_id || userTgInfo?.id}
 						/>
 					</div>
 					<div className={s.inputsWrapper}>

@@ -30,7 +30,10 @@ export const Records = () => {
 		s.setAddNote,
 		s.setOrderInfo,
 	])
-	const [webAppUser] = useViewerStore((s) => [s.webAppUser])
+	const [webAppUser, userTgInfo] = useViewerStore((s) => [
+		s.webAppUser,
+		s.userTgInfo,
+	])
 
 	const { data } = useGetMasterOrdersQuery(webAppUser?.master_id)
 	// const { mutate: acceptOrderMutate, isLoading: isAcceptOrderLoading } =
@@ -93,7 +96,7 @@ export const Records = () => {
 										price={getValueFromGivenObjectByKey(i, "price")}
 										services={getValueFromGivenObjectByKey(i, "service_name")}
 										image={i.image}
-										tgId={i.tg_id}
+										tgId={i.tg_id || userTgInfo?.id}
 									/>
 									<Flex gap={14} mt={10}>
 										<Button
@@ -129,7 +132,7 @@ export const Records = () => {
 										price={getValueFromGivenObjectByKey(i, "price")}
 										services={getValueFromGivenObjectByKey(i, "service_name")}
 										image={i.image}
-										tgId={i.tg_id}
+										tgId={i.tg_id || userTgInfo?.id}
 									/>
 									<Flex gap={14} mt={10}>
 										<Button
