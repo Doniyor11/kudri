@@ -3,29 +3,19 @@ import { toast } from "react-toastify"
 
 import { apiKeys } from "@/shared/constants/api-keys.ts"
 
-import {
-	createMaster,
-	deleteService,
-	serviceCreate,
-	updateMaster,
-} from "./api.ts"
+import { deleteService, serviceCreate, updateMaster } from "./api.ts"
 
-export const useCreateMasterQuery = ({
+export const useEditMasterQuery = ({
 	onSuccess,
 }: {
 	onSuccess: () => void
 }) => {
-	return useMutation(
-		(body: any) => {
-			return body?.master_id ? updateMaster(body) : createMaster(body)
+	return useMutation(updateMaster, {
+		onSuccess: (data) => {
+			onSuccess()
+			toast.success(data.status)
 		},
-		{
-			onSuccess: (data) => {
-				onSuccess()
-				toast.success(data.status)
-			},
-		},
-	)
+	})
 }
 
 export const useCreateServiceQuery = ({

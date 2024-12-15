@@ -3,9 +3,9 @@ import dayjs from "dayjs"
 import clientApi from "@/shared/api/base-api.ts"
 import { apiKeys } from "@/shared/constants/api-keys.ts"
 
-import { IServiceCreate } from "./types.ts"
+import { FormValues, IServiceCreate } from "./types.ts"
 
-const setFormData = (body: any) => {
+const setFormData = (body: FormValues & { master_id: number }) => {
 	const formData = new FormData()
 
 	Object.entries(body).forEach(([key, value]) => {
@@ -20,14 +20,7 @@ const setFormData = (body: any) => {
 	return formData
 }
 
-export async function createMaster(body: any) {
-	const response = await clientApi.post(
-		`${apiKeys.reg_master}`,
-		setFormData(body),
-	)
-	return response.data
-}
-export async function updateMaster(body: any) {
+export async function updateMaster(body: FormValues & { master_id: number }) {
 	const response = await clientApi.put(
 		`${apiKeys.update_master}`,
 		setFormData(body),

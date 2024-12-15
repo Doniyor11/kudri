@@ -15,12 +15,12 @@ import {
 import { DateInput } from "@mantine/dates"
 import { useForm } from "@mantine/form"
 import cx from "clsx"
+import dayjs from "dayjs"
 import { useEffect, useRef, useState } from "react"
 import { When } from "react-if"
 import { useNavigate } from "react-router-dom"
 
 import s from "@/pages/add-worker/ui/styles.module.scss"
-import { useCreateInvoiceQuery } from "@/pages/home/model/query.ts"
 import { useGetMasterDetailQuery } from "@/pages/master-info/model/query.ts"
 
 import { ReactComponent as IconArrow } from "@/shared/assets/images/icon-arrow-left-2.svg"
@@ -35,9 +35,9 @@ import {
 } from "@/shared/stores/viewer/query.ts"
 
 import {
-	useCreateMasterQuery,
 	useCreateServiceQuery,
 	useDeleteServiceQuery,
+	useEditMasterQuery,
 } from "../model/query.ts"
 import { FormValues, initialValues } from "../model/types.ts"
 
@@ -56,6 +56,18 @@ const experience = [
 	{ value: "9", label: "9 лет" },
 	{ value: "10", label: "10 лет" },
 ]
+
+const supportedFormats = ["YYYY-MM-DD", "DD.MM.YYYY"]
+
+function parseDate(dateString: string | null) {
+	if (!dateString) return undefined
+	const parsedDate = dayjs(dateString, supportedFormats, true) // Strict mode enabled
+	if (parsedDate.isValid()) {
+		return new Date(parsedDate.format("YYYY-MM-DD")) // Standardized output
+	} else {
+		return undefined
+	}
+}
 
 export const UpdateMaster = () => {
 	const navigate = useNavigate()
@@ -81,21 +93,9 @@ export const UpdateMaster = () => {
 		tg_id: userTgInfo?.id,
 	})
 
-	const { mutate: createInvoice, isLoading: createInvoiceLoading } =
-		useCreateInvoiceQuery({
-			onSuccess: () => {
-				navigate(AppPages.RootPage)
-			},
-		})
-
-	const { mutate } = useCreateMasterQuery({
+	const { mutate, isLoading } = useEditMasterQuery({
 		onSuccess: () => {
-			if (webAppUser?.master_id) {
-				navigate(-1)
-			} else {
-				if (!userTgInfo?.id || webAppUser?.master_id) return
-				createInvoice(userTgInfo?.id)
-			}
+			navigate(AppPages.RecordsPage)
 		},
 	})
 
@@ -129,32 +129,26 @@ export const UpdateMaster = () => {
 
 	useEffect(() => {
 		if (!data) return
-		const [day, month, year] = (data.date_of_birthday || "").split(".")
-		const formattedDate = new Date(`${year}-${month}-${day}`)
 		form.setValues({
 			work_experience: data.work_experience
 				? data?.work_experience?.toString()
 				: "",
 			specialization: data.specialization || "",
-			date_of_birthday: data.date_of_birthday
-				? formattedDate
-				: (undefined as any),
+			date_of_birthday: parseDate(data.date_of_birthday) as string | undefined,
 			address: data.address || "",
-			name: data.name ? data.name.split(" ")[0] : "",
-			last_name: data.name ? data.name.split(" ")[1] : "",
+			name: data.name ? data.name.split(" ")?.[0] : "",
+			last_name: data.name ? data.name.split(" ")?.[1] : "",
 			photo: data.image || "",
 		})
 	}, [data])
 
 	function handleSubmit(values: FormValues) {
-		if (!userTgInfo) return
-		const payload = webAppUser?.master_id
-			? {
-					...values,
-					master_id: webAppUser.master_id!,
-					photo: typeof values.photo === "string" ? "" : values.photo,
-			  }
-			: { ...values, user_id: userTgInfo.id! }
+		if (!webAppUser) return
+		const payload = {
+			...values,
+			master_id: webAppUser.master_id,
+			photo: typeof values.photo === "string" ? "" : values.photo,
+		}
 		mutate(payload)
 	}
 
@@ -380,12 +374,8 @@ export const UpdateMaster = () => {
 					</Collapse>
 				</div>
 
-				<Button
-					className={s.btn}
-					type={"submit"}
-					loading={createInvoiceLoading}
-				>
-					{webAppUser?.master_id ? "Обновить данные" : "Оплатить подписку"}
+				<Button className={s.btn} type={"submit"} loading={isLoading}>
+					Обновить данные
 				</Button>
 			</form>
 		</div>
