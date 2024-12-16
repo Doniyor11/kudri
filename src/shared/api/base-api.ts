@@ -27,7 +27,6 @@ clientApi.interceptors.response.use(
 	},
 	(err) => {
 		if (err instanceof AxiosError) {
-			console.log(err)
 			const errors = err.response?.data as ResponseError
 			const notFoundMessage = "404: User not found"
 			const notFoundMessageSecond = "An error occurred: 404: User not found"
