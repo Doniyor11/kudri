@@ -44,7 +44,7 @@ export const CreateMaster = () => {
 	const navigate = useNavigate()
 	const photoRef = useRef<any>(null)
 	const [addService, setAddService] = useState(false)
-	const [serviceName, setServiceName] = useState<number | string>("")
+	const [serviceName, setServiceName] = useState("")
 	const [servicesValues, setServicesValues] = useState(initialServiceValues)
 
 	const [userTgInfo] = useViewerStore((s) => [s.userTgInfo])
@@ -69,17 +69,6 @@ export const CreateMaster = () => {
 				navigate(AppPages.RootPage)
 			},
 		})
-
-	// const { mutate } = useCreateMasterQuery({
-	// 	onSuccess: () => {
-	// 		if (webAppUser?.master_id) {
-	// 			navigate(-1)
-	// 		} else {
-	// 			if (!userTgInfo?.id || webAppUser?.master_id) return
-	// 			createInvoice(userTgInfo?.id)
-	// 		}
-	// 	},
-	// })
 
 	const form = useForm<FormValues>({
 		initialValues,

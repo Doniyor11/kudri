@@ -27,6 +27,7 @@ clientApi.interceptors.response.use(
 	},
 	(err) => {
 		if (err instanceof AxiosError) {
+			console.log(err)
 			const errors = err.response?.data as ResponseError
 			const notFoundMessage = "404: User not found"
 			const notFoundMessageSecond = "An error occurred: 404: User not found"
@@ -40,14 +41,16 @@ clientApi.interceptors.response.use(
 				}
 				return Promise.reject(err)
 			}
-			if (errors && Array.isArray(errors.detail)) {
-				errors.detail.forEach((error) => {
-					toast.error(error.msg)
-				})
-			} else if (errors && !Array.isArray(errors.detail)) {
-				toast.error(errors.detail as string)
-			} else {
-				toast.error(err.message)
+			if (err?.config?.method?.toLowerCase() === "post") {
+				if (errors && Array.isArray(errors.detail)) {
+					errors.detail.forEach((error) => {
+						toast.error(error.msg)
+					})
+				} else if (errors && !Array.isArray(errors.detail)) {
+					toast.error(errors.detail as string)
+				} else {
+					toast.error(err.message)
+				}
 			}
 		}
 		return Promise.reject(err)

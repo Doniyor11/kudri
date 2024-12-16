@@ -63,7 +63,8 @@ export const HomePage = () => {
 			console.log("Соединение установлено")
 		}
 		socket.onmessage = (event) => {
-			const data = JSON.parse(event.data || "{}")
+			if (!event) return
+			const data = JSON.parse(event?.data || "{}")
 
 			if (data?.status === "PAID" && Object.keys(formValues).length) {
 				mutate(formValues)
