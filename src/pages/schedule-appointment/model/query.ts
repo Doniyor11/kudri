@@ -1,5 +1,4 @@
 import { useMutation } from "@tanstack/react-query"
-import { toast } from "react-toastify"
 
 import { createOrder } from "./api.ts"
 
@@ -10,9 +9,9 @@ export const useCreateOrderMutation = ({
 }) => {
 	return useMutation({
 		mutationFn: createOrder,
-		onSuccess: (data) => {
+		onSuccess: () => {
 			onSuccess()
-			toast.success(data.status)
+			// toast.success(data.status)
 		},
 	})
 }

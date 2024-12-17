@@ -1,5 +1,4 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { toast } from "react-toastify"
 
 import { apiKeys } from "@/shared/constants/api-keys.ts"
 
@@ -14,12 +13,12 @@ export const useChangeNotesQuery = ({
 	const queryClient = useQueryClient()
 
 	return useMutation((body: FormValues) => changeNotes(body), {
-		onSuccess: (data) => {
+		onSuccess: () => {
 			queryClient.invalidateQueries({
 				queryKey: [apiKeys.masters_orders],
 			})
 			onSuccess()
-			toast.success(data.status)
+			// toast.success(data.status)
 		},
 	})
 }
