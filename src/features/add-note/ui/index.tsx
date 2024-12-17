@@ -27,10 +27,7 @@ export const AddNote = () => {
 	const navigate = useNavigate()
 	const [formValues, setFormValues] = useState<NoteValues>(initialVal)
 
-	const [webAppUser, userTgInfo] = useViewerStore((s) => [
-		s.webAppUser,
-		s.userTgInfo,
-	])
+	const [webAppUser] = useViewerStore((s) => [s.webAppUser])
 	const [orderInfo] = useAddNoteStore((s) => [s.orderInfo])
 
 	useEffect(() => {
@@ -51,10 +48,11 @@ export const AddNote = () => {
 	}
 
 	const handleSubmit = () => {
+		if (!webAppUser?.master_id || !orderInfo?.tg_id) return
 		const payload: FormValues = {
 			...formValues,
-			master_id: webAppUser?.master_id!,
-			user_id: webAppUser?.tg_id!,
+			master_id: webAppUser?.master_id,
+			user_id: orderInfo?.tg_id,
 		}
 		mutate(payload)
 	}
@@ -73,7 +71,7 @@ export const AddNote = () => {
 						price={getValueFromGivenObjectByKey(orderInfo, "price")}
 						services={getValueFromGivenObjectByKey(orderInfo, "service_name")}
 						image={orderInfo?.image || ""}
-						tgId={orderInfo?.tg_id || userTgInfo?.id}
+						tgId={orderInfo?.tg_id}
 					/>
 				</div>
 				<div className={s.inputsWrapper}>
@@ -106,7 +104,7 @@ export const AddNote = () => {
 			<Button
 				className={s.btn}
 				onClick={handleSubmit}
-				disabled={!formValues.note_text}
+				disabled={!formValues.note_text || !orderInfo?.tg_id}
 				loading={isLoading}
 			>
 				Сохранить

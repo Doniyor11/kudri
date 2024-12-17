@@ -1,9 +1,11 @@
-import { Anchor, Box, Flex, Image, Text } from "@mantine/core"
+import { Anchor, Box, Flex, Image, Popover, Text } from "@mantine/core"
+import cx from "clsx"
 import dayjs from "dayjs"
-import { FC } from "react"
+import { FC, useState } from "react"
 
 import { ReactComponent as IconArrow } from "@/shared/assets/images/icon-arrow-left.svg"
 import { ReactComponent as IconTg } from "@/shared/assets/images/icon-tg.svg"
+import { useViewerStore } from "@/shared/stores/viewer"
 import { useMasterCurrency } from "@/shared/stores/viewer/query.ts"
 import { useGetTelegramUserLink } from "@/shared/ui/info-card/query.ts"
 
@@ -19,8 +21,11 @@ export const InfoCard: FC<IInfoCardTYpe> = ({
 	start_time,
 	day,
 }) => {
+	const [opened, setOpened] = useState(false)
+	const [userTgInfo] = useViewerStore((s) => [s.userTgInfo])
+
 	const { data } = useGetTelegramUserLink(tgId)
-	const { data: currency } = useMasterCurrency(tgId)
+	const { data: currency } = useMasterCurrency(userTgInfo?.id)
 
 	return (
 		<div className={s.card}>
@@ -47,7 +52,7 @@ export const InfoCard: FC<IInfoCardTYpe> = ({
 					</Text>
 					<Flex w={"100%"} gap={12} mt={8}>
 						<Text className={s.badge}>
-							{price ? `${price} ${currency}` : "-"}
+							{price ? `${price} ${currency || ""}` : "-"}
 						</Text>
 						<Text className={s.badge}>
 							{`${day ? dayjs(day).format("DD-MM") : ""}, ${
@@ -56,10 +61,41 @@ export const InfoCard: FC<IInfoCardTYpe> = ({
 									: ""
 							}`}
 						</Text>
-						<Anchor href={data?.telegram_link || ""} className={s.tgLink}>
-							<IconTg />
-							<IconArrow />
-						</Anchor>
+						<Popover
+							opened={opened}
+							onChange={setOpened}
+							shadow="xl"
+							offset={{
+								crossAxis: -100,
+							}}
+							radius={"md"}
+							position={"top"}
+						>
+							<Popover.Target>
+								<Anchor
+									href={
+										tgId && data?.telegram_link
+											? data?.telegram_link
+											: undefined
+									}
+									onClick={() => {
+										if (!tgId) {
+											setOpened(true)
+										}
+									}}
+									className={cx(s.tgLink, [!tgId && s.disabled])}
+								>
+									<IconTg />
+									<IconArrow />
+								</Anchor>
+							</Popover.Target>
+
+							<Popover.Dropdown>
+								<Text className={s.label} component={"p"}>
+									У этого пользователя нет телеграмма
+								</Text>
+							</Popover.Dropdown>
+						</Popover>
 					</Flex>
 				</Box>
 			</Box>

@@ -73,10 +73,21 @@
 			display: flex;
 			align-items: center;
 			column-gap: 8px;
+			&.disabled {
+				opacity: 0.5;
+				cursor: not-allowed;
+			}
 		}
 	}
 }
 
 .placeholder{
 	border: 3px solid rgba(245, 52, 191, 0.3);
+}
+
+.label {
+	//color: #000 !important;
+	font-weight: 600;
+	font-size: 14px;
+	line-height: 82%;
 }

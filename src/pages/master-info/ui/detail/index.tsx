@@ -142,7 +142,13 @@ const MasterInfoPage = () => {
 								</Text>
 							</Flex>
 							<Text className={s.description} component={"p"}>
-								{getValueFromGivenObjectByKey(data, "description")}
+								{`${getValueFromGivenObjectByKey(
+									data,
+									"specialization",
+								)}, ${getValueFromGivenObjectByKey(
+									data,
+									"date_of_birthday",
+								)}, ${getValueFromGivenObjectByKey(data, "description")}`}
 							</Text>
 
 							<div className={s.mapWrapper}>
@@ -194,10 +200,9 @@ const MasterInfoPage = () => {
 												})
 											}}
 											className={s.switch}
-											label={`${getValueFromGivenObjectByKey(
-												item,
-												"price",
-											)} ${currency}`}
+											label={`${getValueFromGivenObjectByKey(item, "price")} ${
+												currency || ""
+											}`}
 											labelPosition={"left"}
 											size={"md"}
 										/>

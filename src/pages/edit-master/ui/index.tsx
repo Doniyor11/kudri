@@ -290,7 +290,7 @@ export const UpdateMaster = () => {
 										placeholder={"Время выполнения (в минутах)"}
 										className={s.input}
 										w={"100%"}
-										value={`${item.price} ${currency}`}
+										value={`${item.price} ${currency || ""}`}
 									/>
 								</Flex>
 							</Collapse>

@@ -4,7 +4,6 @@ import { toast } from "react-toastify"
 import { apiKeys } from "@/shared/constants/api-keys.ts"
 
 import { changeNotes } from "./api.ts"
-import { FormValues } from "./types.ts"
 
 export const useChangeNotesQuery = ({
 	onSuccess,
@@ -13,7 +12,7 @@ export const useChangeNotesQuery = ({
 }) => {
 	const queryClient = useQueryClient()
 
-	return useMutation((body: FormValues) => changeNotes(body), {
+	return useMutation(changeNotes, {
 		onSuccess: (data) => {
 			queryClient.invalidateQueries({
 				queryKey: [apiKeys.masters_orders],

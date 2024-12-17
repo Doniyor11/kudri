@@ -17,6 +17,7 @@
 			height: calc(100vh - 100px);
 			overflow: auto;
 			.card {
+				max-height: 370px;
 				width: 100%;
 				overflow-wrap: break-word;
 				display: flex;
