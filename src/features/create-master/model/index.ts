@@ -1,3 +1,4 @@
+import Cookies from "js-cookie"
 import { create } from "zustand"
 import { devtools } from "zustand/middleware"
 
@@ -22,32 +23,26 @@ export const validationStr = (value: string) =>
 	value?.toString()?.length ? null : "Это поле обязательное"
 
 const initialState: IInitialState = {
-	formValues: JSON.parse(
-		localStorage.getItem(localEnv.CREATE_MASTER_FORM_VALUES) || "{}",
-	) as IInitialState["formValues"],
-	serviceList: JSON.parse(
-		localStorage.getItem(localEnv.CREATE_MASTER_SERVICE_LIST) || "[]",
-	) as IInitialState["serviceList"],
+	formValues: (Cookies.get(localEnv.CREATE_MASTER_FORM_VALUES) ||
+		{}) as IInitialState["formValues"],
+	serviceList: (Cookies.get(localEnv.CREATE_MASTER_FORM_VALUES) ||
+		[]) as IInitialState["serviceList"],
 }
 
 export const useCreateMasterStore = create<ICreateMasterStore>()(
 	devtools((set) => ({
 		...initialState,
 		setFormValues: (values) => {
-			localStorage.setItem(
-				localEnv.CREATE_MASTER_FORM_VALUES,
-				JSON.stringify(values),
-			)
+			Cookies.set(localEnv.CREATE_MASTER_FORM_VALUES, JSON.stringify(values))
 			set({ formValues: values })
 		},
 		setServiceList: (values) => {
-			const serviceList = JSON.parse(
-				localStorage.getItem(localEnv.CREATE_MASTER_SERVICE_LIST) || "[]",
-			) as IInitialState["serviceList"]
+			const serviceList = (Cookies.get(localEnv.CREATE_MASTER_FORM_VALUES) ||
+				[]) as IInitialState["serviceList"]
 
 			const newServiceList = [...serviceList, values]
 
-			localStorage.setItem(
+			Cookies.set(
 				localEnv.CREATE_MASTER_SERVICE_LIST,
 				JSON.stringify(newServiceList),
 			)
@@ -55,15 +50,14 @@ export const useCreateMasterStore = create<ICreateMasterStore>()(
 			set({ serviceList: newServiceList })
 		},
 		removeService: (serviceName) => {
-			const serviceList = JSON.parse(
-				localStorage.getItem(localEnv.CREATE_MASTER_SERVICE_LIST) || "[]",
-			) as IInitialState["serviceList"]
+			const serviceList = (Cookies.get(localEnv.CREATE_MASTER_FORM_VALUES) ||
+				[]) as IInitialState["serviceList"]
 
 			const newServiceList = serviceList.filter(
 				(service) => service.service_name !== serviceName,
 			)
 
-			localStorage.setItem(
+			Cookies.set(
 				localEnv.CREATE_MASTER_SERVICE_LIST,
 				JSON.stringify(newServiceList),
 			)
@@ -71,7 +65,7 @@ export const useCreateMasterStore = create<ICreateMasterStore>()(
 			set({ serviceList: newServiceList })
 		},
 		removeFieldFromStorage: (field) => {
-			localStorage.removeItem(field)
+			Cookies.remove(field)
 			set(initialState)
 		},
 	})),

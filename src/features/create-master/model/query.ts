@@ -1,5 +1,4 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { toast } from "react-toastify"
 
 import { apiKeys } from "@/shared/constants/api-keys.ts"
 
@@ -15,9 +14,9 @@ export const useCreateMasterQuery = ({
 			return createMaster(body)
 		},
 		{
-			onSuccess: (data) => {
+			onSuccess: () => {
 				onSuccess()
-				toast.success(data.status)
+				// toast.success(data.status)
 			},
 		},
 	)
@@ -31,12 +30,12 @@ export const useCreateServiceQuery = ({
 	const queryClient = useQueryClient()
 
 	return useMutation(serviceCreate, {
-		onSuccess: (data) => {
+		onSuccess: () => {
 			queryClient.invalidateQueries({
 				queryKey: [apiKeys.service_list],
 			})
 			onSuccess()
-			toast.success(data.status)
+			// toast.success(data.status)
 		},
 	})
 }
@@ -45,11 +44,11 @@ export const useDeleteServiceQuery = () => {
 	const queryClient = useQueryClient()
 
 	return useMutation(deleteService, {
-		onSuccess: (data) => {
+		onSuccess: () => {
 			queryClient.invalidateQueries({
 				queryKey: [apiKeys.service_list],
 			})
-			toast.success(data.status)
+			// toast.success(data.status)
 		},
 	})
 }

@@ -3,7 +3,6 @@ import axios, {
 	AxiosResponse,
 	InternalAxiosRequestConfig,
 } from "axios"
-import { toast } from "react-toastify"
 
 import { AppPages, routeHistory } from "@/shared/constants/routes.ts"
 
@@ -28,7 +27,7 @@ clientApi.interceptors.response.use(
 	(err) => {
 		if (err instanceof AxiosError) {
 			const errors = err.response?.data as ResponseError
-			const method = err?.config?.method?.toLowerCase()
+			// const method = err?.config?.method?.toLowerCase()
 			const notFoundMessage = "404: User not found"
 			const notFoundMessageSecond = "An error occurred: 404: User not found"
 			if (
@@ -41,17 +40,17 @@ clientApi.interceptors.response.use(
 				}
 				return Promise.reject(err)
 			}
-			if (method === "post" || method === "put" || method === "delete") {
-				if (errors && Array.isArray(errors.detail)) {
-					errors.detail.forEach((error) => {
-						toast.error(error.msg)
-					})
-				} else if (errors && !Array.isArray(errors.detail)) {
-					toast.error(errors.detail as string)
-				} else {
-					toast.error(err.message)
-				}
-			}
+			// if (method === "post" || method === "put" || method === "delete") {
+			// 	if (errors && Array.isArray(errors.detail)) {
+			// 		errors.detail.forEach((error) => {
+			// 			toast.error(error.msg)
+			// 		})
+			// 	} else if (errors && !Array.isArray(errors.detail)) {
+			// 		toast.error(errors.detail as string)
+			// 	} else {
+			// 		toast.error(err.message)
+			// 	}
+			// }
 		}
 		return Promise.reject(err)
 	},

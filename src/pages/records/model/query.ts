@@ -1,5 +1,4 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { toast } from "react-toastify"
 
 import { apiKeys } from "@/shared/constants/api-keys.ts"
 
@@ -15,11 +14,11 @@ export const useGetMasterOrdersQuery = (id: number | undefined) => {
 export const useAcceptOrderQuery = () => {
 	const queryClient = useQueryClient()
 	return useMutation(acceptOrder, {
-		onSuccess: (data) => {
+		onSuccess: () => {
 			queryClient.invalidateQueries({
 				queryKey: [apiKeys.masters_orders],
 			})
-			toast.success(data.status)
+			// toast.success(data.status)
 		},
 	})
 }
@@ -27,11 +26,11 @@ export const useAcceptOrderQuery = () => {
 export const useDeclineOrderQuery = () => {
 	const queryClient = useQueryClient()
 	return useMutation(declineOrder, {
-		onSuccess: (data) => {
+		onSuccess: () => {
 			queryClient.invalidateQueries({
 				queryKey: [apiKeys.masters_orders],
 			})
-			toast.success(data.status)
+			// toast.success(data.status)
 		},
 	})
 }
