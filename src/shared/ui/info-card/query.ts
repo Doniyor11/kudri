@@ -5,7 +5,7 @@ import { apiKeys } from "@/shared/constants/api-keys.ts"
 
 export const useGetTelegramUserLink = (userTgId?: number) => {
 	return useQuery(
-		[apiKeys.telegram_link_user],
+		[apiKeys.telegram_link_user, userTgId],
 		() => getTelegramUserLink(userTgId!),
 		{
 			enabled: !!userTgId,
