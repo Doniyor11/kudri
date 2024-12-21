@@ -9,4 +9,5 @@ export interface MastersOrders {
 	image: string
 	status: string
 	tg_id: number
+	user_id: number
 }

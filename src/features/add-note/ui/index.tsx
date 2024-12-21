@@ -48,11 +48,11 @@ export const AddNote = () => {
 	}
 
 	const handleSubmit = () => {
-		if (!webAppUser?.master_id || !orderInfo?.tg_id) return
+		if (!webAppUser?.master_id || !orderInfo?.user_id) return
 		const payload: FormValues = {
 			...formValues,
 			master_id: webAppUser?.master_id,
-			user_id: orderInfo?.tg_id,
+			user_id: orderInfo?.user_id,
 		}
 		mutate(payload)
 	}
@@ -104,7 +104,7 @@ export const AddNote = () => {
 			<Button
 				className={s.btn}
 				onClick={handleSubmit}
-				disabled={!formValues.note_text || !orderInfo?.tg_id}
+				disabled={!formValues.note_text || !orderInfo?.user_id}
 				loading={isLoading}
 			>
 				Сохранить
