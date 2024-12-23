@@ -144,9 +144,6 @@ const MasterInfoPage = () => {
 							<Text className={s.description} component={"p"}>
 								{`${getValueFromGivenObjectByKey(
 									data,
-									"specialization",
-								)}, ${getValueFromGivenObjectByKey(
-									data,
 									"date_of_birthday",
 								)}, ${getValueFromGivenObjectByKey(data, "description")}`}
 							</Text>
