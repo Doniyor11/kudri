@@ -79,11 +79,13 @@ export const InfoCard: FC<IInfoCardTYpe> = ({
 											: undefined
 									}
 									onClick={() => {
-										if (!tgId) {
+										if (!tgId || !data?.telegram_link) {
 											setOpened(true)
 										}
 									}}
-									className={cx(s.tgLink, [!tgId && s.disabled])}
+									className={cx(s.tgLink, [
+										(!tgId || !data?.telegram_link) && s.disabled,
+									])}
 								>
 									<IconTg />
 									<IconArrow />
