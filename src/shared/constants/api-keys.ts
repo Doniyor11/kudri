@@ -29,4 +29,8 @@ export enum apiKeys {
 	order_create_master = "order_create_master",
 	create_invoice = "create-invoice",
 	get_master_currency = "get_master_currency",
+	check_comments_exist = "comments/check_comment_existence",
+	create_comment = "comments/create_comment",
+	get_master_comments = "comments/get_master_comments",
+	get_master_info = "master/detail",
 }

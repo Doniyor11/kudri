@@ -8,7 +8,7 @@ import tsconfigPaths from "vite-tsconfig-paths"
 export default defineConfig({
 	server: {
 		port: 5001,
-		host: true
+		host: true,
 	},
 	plugins: [react(), tsconfigPaths(), svgr()],
 	resolve: {

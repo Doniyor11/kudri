@@ -18,3 +18,16 @@ export interface Service {
 	price: number
 	time: number
 }
+
+export interface ExistenceComments {
+	master_id: number
+	image: string | null
+	full_name: string
+	date: Date | null
+}
+
+export interface NotFoundUser {
+	detail: string
+}
+
+export type ResCheckCommentsExist = ExistenceComments | NotFoundUser | null

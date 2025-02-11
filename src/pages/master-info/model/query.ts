@@ -74,7 +74,6 @@ export const useOrdersCreateMutation = ({
 		mutationFn: ordersCreate,
 		onSuccess: () => {
 			onSuccess()
-			// toast.success(data.status)
 		},
 	})
 }
@@ -87,7 +86,6 @@ export const useFavoritesCreateMutation = () => {
 			queryClient.invalidateQueries({
 				queryKey: [apiKeys.master_detail],
 			})
-			// toast.success(data.status)
 		},
 	})
 }
@@ -100,7 +98,6 @@ export const useFavoritesDeleteMutation = () => {
 			queryClient.invalidateQueries({
 				queryKey: [apiKeys.master_detail],
 			})
-			// toast.success(data.status)
 		},
 	})
 }

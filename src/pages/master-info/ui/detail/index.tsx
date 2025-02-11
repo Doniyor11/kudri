@@ -10,6 +10,7 @@ import {
 } from "@mantine/core"
 import cx from "clsx"
 import dayjs from "dayjs"
+import { EmblaOptionsType } from "embla-carousel"
 import { Map } from "leaflet"
 import { Ref, useMemo, useRef } from "react"
 import { Case, Else, If, Switch as SwitchIf, Then, When } from "react-if"
@@ -29,6 +30,7 @@ import { AppPages } from "@/shared/constants/routes.ts"
 import { getValueFromGivenObjectByKey } from "@/shared/libs/utils.ts"
 import { useViewerStore } from "@/shared/stores/viewer"
 import { useMasterCurrency } from "@/shared/stores/viewer/query.ts"
+import { Comments } from "@/shared/ui/comments"
 import { Loader } from "@/shared/ui/loader"
 
 import {
@@ -38,6 +40,13 @@ import {
 	useOrdersCreateMutation,
 } from "../../model/query.ts"
 import s from "./styles.module.scss"
+
+const OPTIONS: EmblaOptionsType = {
+	dragFree: true,
+	containScroll: "keepSnaps",
+	watchSlides: false,
+	watchResize: false,
+}
 
 const MasterInfoPage = () => {
 	const params = useParams()
@@ -147,7 +156,7 @@ const MasterInfoPage = () => {
 									"date_of_birthday",
 								)}, ${getValueFromGivenObjectByKey(data, "description")}`}
 							</Text>
-
+							<Comments options={OPTIONS} masterId={Number(params.id)} />
 							<div className={s.mapWrapper}>
 								<Text className={s.address}>
 									{getValueFromGivenObjectByKey(data, "address")}

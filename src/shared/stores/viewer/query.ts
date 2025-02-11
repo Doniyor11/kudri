@@ -1,9 +1,18 @@
 import { useMutation, useQuery } from "@tanstack/react-query"
 import { useLocation } from "react-router-dom"
 
+import { useCompleteDrawerStore } from "@/features/write-comment/model.ts"
+
+import { ExistenceComments } from "@/shared/stores/viewer/types.ts"
+
 import { apiKeys } from "../../constants/api-keys.ts"
 import { ViewerInfo } from "../../types/example-user.ts"
-import { getMasterCurrency, getServiceList, webUserInfo } from "./api"
+import {
+	checkCommentsExist,
+	getMasterCurrency,
+	getServiceList,
+	webUserInfo,
+} from "./api"
 import { useViewerStore } from "./index.ts"
 
 export const useUserInfoQuery = () => {
@@ -35,6 +44,27 @@ export const useMasterCurrency = (tg_id: number | undefined) => {
 		{
 			enabled: !!tg_id,
 			select: (data) => data.data || "",
+		},
+	)
+}
+
+export const useCheckCommentsExist = (tg_id: number | undefined) => {
+	const [handleOpenDrawer, setUserCommentData] = useCompleteDrawerStore((s) => [
+		s.handleOpenDrawer,
+		s.setUserCommentData,
+	])
+
+	return useQuery(
+		[apiKeys.check_comments_exist],
+		() => checkCommentsExist(tg_id),
+		{
+			enabled: !!tg_id,
+			onSuccess: (data) => {
+				if (data) {
+					handleOpenDrawer()
+					setUserCommentData(data as ExistenceComments)
+				}
+			},
 		},
 	)
 }

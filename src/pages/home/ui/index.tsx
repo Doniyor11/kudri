@@ -12,6 +12,7 @@ import {
 	useCreateMasterQuery,
 	useCreateServiceQuery,
 } from "@/features/create-master/model/query.ts"
+import LeaveComment from "@/features/write-comment"
 
 import { ReactComponent as CakeIcon } from "@/shared/assets/images/cupcake_1f9c1 1.svg"
 import { ReactComponent as ShavedIcon } from "@/shared/assets/images/shaved-ice_1f367 1.svg"
@@ -20,6 +21,7 @@ import { AppPages } from "@/shared/constants/routes.ts"
 import { socket } from "@/shared/libs/socket.ts"
 import { getValueFromGivenObjectByKey } from "@/shared/libs/utils.ts"
 import { useViewerStore } from "@/shared/stores/viewer"
+import { useCheckCommentsExist } from "@/shared/stores/viewer/query.ts"
 import { Loader } from "@/shared/ui/loader"
 
 import s from "./styles.module.scss"
@@ -36,6 +38,8 @@ export const HomePage = () => {
 			s.removeFieldFromStorage,
 			s.removeService,
 		])
+
+	useCheckCommentsExist(userTgInfo?.id)
 
 	const { data, isLoading, isError, error } = useGetMasterListQuery(
 		userTgInfo?.id,
@@ -185,6 +189,7 @@ export const HomePage = () => {
 					</Box>
 				</Else>
 			</If>
+			<LeaveComment />
 		</>
 	)
 }
