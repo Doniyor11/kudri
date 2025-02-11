@@ -94,7 +94,7 @@ export const InfoCard: FC<IInfoCardTYpe> = ({
 
 							<Popover.Dropdown>
 								<Text className={s.label} component={"p"}>
-									У этого пользователя нет телеграмма
+									У данного пользователя нет username
 								</Text>
 							</Popover.Dropdown>
 						</Popover>
