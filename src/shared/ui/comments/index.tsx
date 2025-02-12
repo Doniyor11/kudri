@@ -4,7 +4,7 @@ import { EmblaCarouselType, EmblaOptionsType, EngineType } from "embla-carousel"
 import useEmblaCarousel from "embla-carousel-react"
 import { useCallback, useEffect, useRef, useState } from "react"
 
-import { ReactComponent as IconCalendar } from "@/shared/assets/images/icon-calender.svg"
+import { ReactComponent as IconNetwork } from "@/shared/assets/images/icon-network.svg"
 import { getValueFromGivenObjectByKey } from "@/shared/libs/utils.ts"
 import { getMasterComments } from "@/shared/ui/comments/api.ts"
 
@@ -134,7 +134,7 @@ export const Comments = ({ options, masterId }: PropType) => {
 		<Flex direction={"column"}>
 			<div className={"comments-header"}>
 				<Text component={"p"}>
-					<IconCalendar />
+					<IconNetwork />
 					Отзывы
 				</Text>
 				<Text component={"p"}>{comments?.length} Отзывов</Text>

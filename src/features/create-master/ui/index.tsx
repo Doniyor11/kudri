@@ -94,6 +94,8 @@ export const CreateMaster = () => {
 		createInvoice(userTgInfo.id!)
 	}
 
+	console.log(serviceList, "serviceList")
+
 	return (
 		<form onSubmit={form.onSubmit(handleSubmit)}>
 			<Center mb={20}>
@@ -187,58 +189,59 @@ export const CreateMaster = () => {
 			<div className={s.services}>
 				<Text className={s.label}>Услуги</Text>
 
-				{serviceList?.map((item, index) => (
-					<Box key={index}>
-						<div className={s.item}>
-							<Text component={"p"}>
-								{getValueFromGivenObjectByKey(item, "service_name")}
-							</Text>
-							<Flex align={"center"} gap={15}>
-								<IconArrow
-									onClick={() => {
-										setServiceName(
-											serviceName === item.service_name
-												? ""
-												: item.service_name,
-										)
-									}}
-									className={cx(s.iconArrow, {
-										[s.active]: serviceName === item.service_name,
-									})}
-								/>
-								<ActionIcon
-									variant={"transparent"}
-									className={s.deleteBtn}
-									onClick={() => {
-										removeService(item.service_name)
-									}}
-								>
-									<IconTrash />
-								</ActionIcon>
-							</Flex>
-						</div>
-						<Collapse in={serviceName === item.service_name}>
-							<Flex gap={8} w={"100%"}>
-								<Input
-									disabled
-									mt={8}
-									placeholder={"Время выполнения (в минутах)"}
-									className={s.input}
-									w={"100%"}
-									value={`${item.time} минут`}
-								/>
-								<Input
-									disabled
-									mt={8}
-									placeholder={"Время выполнения (в минутах)"}
-									className={s.input}
-									w={"100%"}
-									value={`${item.price} ${currency || ""}`}
-								/>
-							</Flex>
-						</Collapse>
-					</Box>
-				))}
+				{serviceList?.length &&
+					serviceList?.map((item, index) => (
+						<Box key={index}>
+							<div className={s.item}>
+								<Text component={"p"}>
+									{getValueFromGivenObjectByKey(item, "service_name")}
+								</Text>
+								<Flex align={"center"} gap={15}>
+									<IconArrow
+										onClick={() => {
+											setServiceName(
+												serviceName === item.service_name
+													? ""
+													: item.service_name,
+											)
+										}}
+										className={cx(s.iconArrow, {
+											[s.active]: serviceName === item.service_name,
+										})}
+									/>
+									<ActionIcon
+										variant={"transparent"}
+										className={s.deleteBtn}
+										onClick={() => {
+											removeService(item.service_name)
+										}}
+									>
+										<IconTrash />
+									</ActionIcon>
+								</Flex>
+							</div>
+							<Collapse in={serviceName === item.service_name}>
+								<Flex gap={8} w={"100%"}>
+									<Input
+										disabled
+										mt={8}
+										placeholder={"Время выполнения (в минутах)"}
+										className={s.input}
+										w={"100%"}
+										value={`${item.time} минут`}
+									/>
+									<Input
+										disabled
+										mt={8}
+										placeholder={"Время выполнения (в минутах)"}
+										className={s.input}
+										w={"100%"}
+										value={`${item.price} ${currency || ""}`}
+									/>
+								</Flex>
+							</Collapse>
+						</Box>
+					))}
 
 				<Box
 					mb={8}

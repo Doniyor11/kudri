@@ -73,9 +73,7 @@ export const LeaveComment = () => {
 							{getValueFromGivenObjectByKey(userCommentData, "masterInfo.name")}
 						</Text>
 						<Text className={s.masterProfession} lineClamp={1}>
-							{dayjs(
-								getValueFromGivenObjectByKey(userCommentData, "master.date"),
-							).format("DD MMMM YYYY, HH:mm")}
+							{dayjs().format("DD MMMM YYYY, HH:mm")}
 						</Text>
 					</Flex>
 				</Flex>

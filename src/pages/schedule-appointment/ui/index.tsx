@@ -132,67 +132,68 @@ export const ScheduleAppointment = () => {
 						<Text color={"red"}>{form.errors.service_id}</Text>
 					)}
 
-					{serviceList?.map((item, index) => (
-						<Box key={index}>
-							<div className={s.item}>
-								<Text component={"p"}>
-									{getValueFromGivenObjectByKey(item, "service_name")}
-								</Text>
-								<Flex align={"center"} gap={3}>
-									<IconArrow
-										onClick={() => {
-											setServiceId(serviceId === item.id ? "" : item.id)
-										}}
-										className={cx(s.iconArrow, {
-											[s.active]: serviceId === item.id,
-										})}
-									/>
-									<Switch
-										className={s.switch}
-										size={"md"}
-										checked={form.values.service_id === item.id}
-										onChange={() => {
-											form.setFieldValue(
-												"service_id",
-												form.values.service_id === item.id ? null : item.id,
-											)
-										}}
-									/>
-									<ActionIcon
-										loading={isLoadingDeleteService}
-										variant={"transparent"}
-										className={s.deleteBtn}
-										onClick={() => {
-											if (!item.id) return
-											deleteServiceMutate(item.id)
-										}}
-									>
-										<IconTrash />
-									</ActionIcon>
-								</Flex>
-							</div>
-							<Collapse in={serviceId === item.id}>
-								<Flex gap={8} w={"100%"}>
-									<Input
-										disabled
-										mt={8}
-										placeholder={"Время выполнения (в минутах)"}
-										className={s.input}
-										w={"100%"}
-										value={`${item.time} минут`}
-									/>
-									<Input
-										disabled
-										mt={8}
-										placeholder={"Время выполнения (в минутах)"}
-										className={s.input}
-										w={"100%"}
-										value={`${item.price} ${currency || ""}`}
-									/>
-								</Flex>
-							</Collapse>
-						</Box>
-					))}
+					{serviceList?.length &&
+						serviceList?.map((item, index) => (
+							<Box key={index}>
+								<div className={s.item}>
+									<Text component={"p"}>
+										{getValueFromGivenObjectByKey(item, "service_name")}
+									</Text>
+									<Flex align={"center"} gap={3}>
+										<IconArrow
+											onClick={() => {
+												setServiceId(serviceId === item.id ? "" : item.id)
+											}}
+											className={cx(s.iconArrow, {
+												[s.active]: serviceId === item.id,
+											})}
+										/>
+										<Switch
+											className={s.switch}
+											size={"md"}
+											checked={form.values.service_id === item.id}
+											onChange={() => {
+												form.setFieldValue(
+													"service_id",
+													form.values.service_id === item.id ? null : item.id,
+												)
+											}}
+										/>
+										<ActionIcon
+											loading={isLoadingDeleteService}
+											variant={"transparent"}
+											className={s.deleteBtn}
+											onClick={() => {
+												if (!item.id) return
+												deleteServiceMutate(item.id)
+											}}
+										>
+											<IconTrash />
+										</ActionIcon>
+									</Flex>
+								</div>
+								<Collapse in={serviceId === item.id}>
+									<Flex gap={8} w={"100%"}>
+										<Input
+											disabled
+											mt={8}
+											placeholder={"Время выполнения (в минутах)"}
+											className={s.input}
+											w={"100%"}
+											value={`${item.time} минут`}
+										/>
+										<Input
+											disabled
+											mt={8}
+											placeholder={"Время выполнения (в минутах)"}
+											className={s.input}
+											w={"100%"}
+											value={`${item.price} ${currency || ""}`}
+										/>
+									</Flex>
+								</Collapse>
+							</Box>
+						))}
 					<Box
 						mb={8}
 						onClick={() => setAddService(!addService)}
