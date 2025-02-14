@@ -23,7 +23,7 @@ export const Comments = ({ options, masterId }: PropType) => {
 	const [comments, setComments] = useState<Comment[]>([])
 	const [hasMoreToLoad, setHasMoreToLoad] = useState(true)
 	const [loadingMore, setLoadingMore] = useState(false)
-	const [page, setPage] = useState(1)
+	const [page, setPage] = useState(0)
 
 	const [emblaRef, emblaApi] = useEmblaCarousel({
 		...options,
@@ -84,7 +84,11 @@ export const Comments = ({ options, masterId }: PropType) => {
 				return
 			}
 
-			setComments((prev) => [...prev, ...response])
+			setComments((prev) => {
+				return [...prev, ...response].filter((i, index, list) => {
+					return list.findIndex((j) => j.comment_id === i.comment_id) === index
+				})
+			})
 		} finally {
 			setLoadingMore(false)
 		}
