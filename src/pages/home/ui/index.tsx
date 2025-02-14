@@ -13,6 +13,7 @@ import {
 	useCreateServiceQuery,
 } from "@/features/create-master/model/query.ts"
 import LeaveComment from "@/features/write-comment"
+import { useCompleteDrawerStore } from "@/features/write-comment/model.ts"
 
 import { ReactComponent as CakeIcon } from "@/shared/assets/images/cupcake_1f9c1 1.svg"
 import { ReactComponent as ShavedIcon } from "@/shared/assets/images/shaved-ice_1f367 1.svg"
@@ -38,7 +39,9 @@ export const HomePage = () => {
 			s.removeFieldFromStorage,
 			s.removeService,
 		])
-
+	const [isCommentDrawerOpen] = useCompleteDrawerStore((s) => [
+		s.isCommentDrawerOpen,
+	])
 	useCheckCommentsExist(userTgInfo?.id)
 
 	const { data, isLoading, isError, error } = useGetMasterListQuery(
@@ -187,9 +190,9 @@ export const HomePage = () => {
 							Стать мастером
 						</Button>
 					</Box>
+					{isCommentDrawerOpen && <LeaveComment />}
 				</Else>
 			</If>
-			<LeaveComment />
 		</>
 	)
 }

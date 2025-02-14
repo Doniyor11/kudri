@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react"
 
 import { ReactComponent as IconNetwork } from "@/shared/assets/images/icon-network.svg"
 import { getValueFromGivenObjectByKey } from "@/shared/libs/utils.ts"
-import { getMasterComments } from "@/shared/ui/comments/api.ts"
+import { Comment, getMasterComments } from "@/shared/ui/comments/api.ts"
 
 import "./index.css"
 
@@ -20,7 +20,7 @@ export const Comments = ({ options, masterId }: PropType) => {
 	const listenForScrollRef = useRef(true)
 	const hasMoreToLoadRef = useRef(true)
 
-	const [comments, setComments] = useState<{ id: number; name: string }[]>([])
+	const [comments, setComments] = useState<Comment[]>([])
 	const [hasMoreToLoad, setHasMoreToLoad] = useState(true)
 	const [loadingMore, setLoadingMore] = useState(false)
 	const [page, setPage] = useState(1)
@@ -74,21 +74,17 @@ export const Comments = ({ options, masterId }: PropType) => {
 		if (!masterId) return
 		setLoadingMore(true)
 		try {
-			// const response = await getMasterComments({
-			// 	master_id: masterId,
-			// 	offset: pageNumber,
-			// 	limit: 10,
-			// })
-			const response = await fetch(
-				`https://jsonplaceholder.typicode.com/users?_page=${pageNumber}&_limit=10`,
-			)
-			const data = await response.json()
-			if (data.length === 0) {
+			const response = await getMasterComments({
+				master_id: masterId,
+				offset: pageNumber,
+				limit: 10,
+			})
+			if (response?.length === 0) {
 				setHasMoreToLoad(false)
 				return
 			}
 
-			setComments((prev) => [...prev, ...data])
+			setComments((prev) => [...prev, ...response])
 		} finally {
 			setLoadingMore(false)
 		}
@@ -144,19 +140,25 @@ export const Comments = ({ options, masterId }: PropType) => {
 					<div className="embla__viewport" ref={emblaRef}>
 						<div className="embla__container">
 							{comments.map((item) => (
-								<div className="embla__slide" key={item.id}>
+								<div className="embla__slide" key={item.comment_id}>
 									<div className="embla__slide__number">
 										<Text component={"p"} className={"name"} lineClamp={1}>
 											{`${getValueFromGivenObjectByKey(
 												item,
-												"name",
-											)}, ${getValueFromGivenObjectByKey(item, "id")}`}
+												"full_name",
+											)}, ${getValueFromGivenObjectByKey(item, "user_tg_id")}`}
 										</Text>
 										<Text className={"item-date"} lineClamp={1}>
-											{dayjs().format("DD MMMM YYYY, HH:mm")}
+											{getValueFromGivenObjectByKey(item, "created_at", "")
+												? dayjs(
+														new Date(
+															getValueFromGivenObjectByKey(item, "created_at"),
+														),
+												  ).format("DD MMMM YYYY, HH:mm")
+												: "-"}
 										</Text>
 										<Text span className={"comment"} fz="sm" lineClamp={6}>
-											{getValueFromGivenObjectByKey(item, "company.title")}
+											{getValueFromGivenObjectByKey(item, "comment")}
 										</Text>
 									</div>
 								</div>

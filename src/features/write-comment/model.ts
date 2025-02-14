@@ -1,4 +1,3 @@
-import { navigate } from "@storybook/addon-links"
 import { useMutation } from "@tanstack/react-query"
 import { create } from "zustand"
 import { devtools } from "zustand/middleware"
@@ -6,11 +5,10 @@ import { devtools } from "zustand/middleware"
 import clientApi from "@/shared/api/base-api.ts"
 import { apiKeys } from "@/shared/constants/api-keys.ts"
 import { routeHistory } from "@/shared/constants/routes.ts"
-import { ExistenceComments } from "@/shared/stores/viewer/types.ts"
 
 export interface InitialState {
 	isCommentDrawerOpen: boolean
-	userCommentData: ExistenceComments | null
+	userCommentData: number | null
 	comment: string
 }
 
@@ -23,7 +21,7 @@ export interface FormValue {
 interface StoreStatesAndAction extends InitialState {
 	handleCloseDrawer: () => void
 	handleOpenDrawer: () => void
-	setUserCommentData: (data: ExistenceComments) => void
+	setUserCommentData: (data: number) => void
 	setCommentValue: (value: string) => void
 }
 
@@ -40,7 +38,11 @@ export const useCompleteDrawerStore = create<StoreStatesAndAction>()(
 			set({ isCommentDrawerOpen: true })
 		},
 		handleCloseDrawer: () => {
-			set(initialState)
+			set({
+				isCommentDrawerOpen: false,
+				userCommentData: null,
+				comment: "",
+			})
 		},
 		setUserCommentData: (data) => {
 			set({ userCommentData: data })
@@ -52,23 +54,20 @@ export const useCompleteDrawerStore = create<StoreStatesAndAction>()(
 )
 
 const createComment = async (body: FormValue) => {
-	const res = await clientApi.post<ExistenceComments>(
-		`${apiKeys.create_comment}/`,
-		body,
+	const res = await clientApi.post(
+		`${apiKeys.create_comment}/?user_tg_id=${body.user_tg_id}&master_id=${body.master_id}&comment_str=${body.comment_str}`,
 	)
 	return res.data
 }
 
-export const useCreateCommentMutation = () => {
+export const useCreateCommentMutation = (masterId: number | null) => {
 	const [handleCloseDrawer] = useCompleteDrawerStore((s) => [
 		s.handleCloseDrawer,
 	])
 	return useMutation({
 		mutationFn: createComment,
-		onSuccess: (data) => {
+		onSuccess: () => {
 			handleCloseDrawer()
-			const masterId = data.master_id
-
 			if (masterId) {
 				routeHistory.push(`/${masterId}`)
 			}

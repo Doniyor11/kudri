@@ -3,7 +3,7 @@ import { useLocation } from "react-router-dom"
 
 import { useCompleteDrawerStore } from "@/features/write-comment/model.ts"
 
-import { ExistenceComments } from "@/shared/stores/viewer/types.ts"
+import { AppPages } from "@/shared/constants/routes.ts"
 
 import { apiKeys } from "../../constants/api-keys.ts"
 import { ViewerInfo } from "../../types/example-user.ts"
@@ -53,6 +53,7 @@ export const useCheckCommentsExist = (tg_id: number | undefined) => {
 		s.handleOpenDrawer,
 		s.setUserCommentData,
 	])
+	const location = useLocation()
 
 	return useQuery(
 		[apiKeys.check_comments_exist],
@@ -60,9 +61,13 @@ export const useCheckCommentsExist = (tg_id: number | undefined) => {
 		{
 			enabled: !!tg_id,
 			onSuccess: (data) => {
-				if (data) {
+				if (
+					data &&
+					typeof data === "number" &&
+					location.pathname === AppPages.RootPage
+				) {
 					handleOpenDrawer()
-					setUserCommentData(data as ExistenceComments)
+					setUserCommentData(data)
 				}
 			},
 		},

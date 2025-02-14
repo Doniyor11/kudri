@@ -1,8 +1,8 @@
 import { Button, Drawer, Flex, Image, Text, Textarea } from "@mantine/core"
 import cx from "clsx"
-import dayjs from "dayjs"
 
-import ImageMaster from "@/shared/assets/images/image-master.png"
+import { useGetMasterDetailQuery } from "@/pages/master-info/model/query.ts"
+
 import { getValueFromGivenObjectByKey } from "@/shared/libs/utils.ts"
 import { useViewerStore } from "@/shared/stores/viewer"
 
@@ -29,13 +29,18 @@ export const LeaveComment = () => {
 	])
 	const [userTgInfo] = useViewerStore((s) => [s.userTgInfo])
 
-	const { mutate, isLoading } = useCreateCommentMutation()
+	const { mutate, isLoading } = useCreateCommentMutation(userCommentData)
+	const { data } = useGetMasterDetailQuery({
+		master_id: userCommentData!,
+		tg_id: userTgInfo?.id,
+	})
 
 	const onSubmit = () => {
+		if (!userCommentData) return
 		const payload: FormValue = {
 			user_tg_id: userTgInfo?.id!,
 			comment_str: comment,
-			master_id: userCommentData?.master_id!,
+			master_id: userCommentData!,
 		}
 		mutate(payload)
 	}
@@ -58,7 +63,8 @@ export const LeaveComment = () => {
 			<Flex direction={"column"} h={"100%"} pos={"relative"}>
 				<Flex className={s.masterInfo}>
 					<Image
-						src={ImageMaster}
+						src={data?.image || ""}
+						withPlaceholder
 						alt={"Master Image"}
 						width={50}
 						height={50}
@@ -66,14 +72,14 @@ export const LeaveComment = () => {
 					/>
 					<Flex direction={"column"} ml={"10px"}>
 						<Text component={"p"} className={s.masterName} lineClamp={1}>
-							{getValueFromGivenObjectByKey(userCommentData, "masterInfo.name")}
+							{getValueFromGivenObjectByKey(data, "name")}
 							<span className={s.point} />
 						</Text>
 						<Text className={s.masterProfession} lineClamp={1}>
-							{getValueFromGivenObjectByKey(userCommentData, "masterInfo.name")}
+							{getValueFromGivenObjectByKey(data, "specialization")}
 						</Text>
 						<Text className={s.masterProfession} lineClamp={1}>
-							{dayjs().format("DD MMMM YYYY, HH:mm")}
+							{getValueFromGivenObjectByKey(data, "date_of_birthday")}
 						</Text>
 					</Flex>
 				</Flex>
