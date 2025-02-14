@@ -79,13 +79,6 @@ export const HomePage = () => {
 		}
 	}, [])
 
-	const cardBodyText = (item: unknown) => {
-		return `${getValueFromGivenObjectByKey(
-			item,
-			"specialization",
-		)}, ${getValueFromGivenObjectByKey(item, "date_of_birthday")}`
-	}
-
 	return (
 		<>
 			<When condition={isLoading}>
@@ -149,10 +142,11 @@ export const HomePage = () => {
 														)}
 														<span className={s.point} />
 													</Text>
-													<Text className={s.infoText} component={"p"}>
-														{cardBodyText(item).length < 64
-															? cardBodyText(item)
-															: `${cardBodyText(item).slice(0, 64)}...`}
+													<Text className={s.infoText} component={"p"} lineClamp={3}>
+														{`${getValueFromGivenObjectByKey(
+															item,
+															"specialization",
+														)}, ${getValueFromGivenObjectByKey(item, "date_of_birthday")}`}
 													</Text>
 												</Box>
 

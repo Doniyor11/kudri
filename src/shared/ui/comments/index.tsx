@@ -91,6 +91,7 @@ export const Comments = ({ options, masterId }: PropType) => {
 			})
 		} finally {
 			setLoadingMore(false)
+			setHasMoreToLoad(false)
 		}
 	}
 
