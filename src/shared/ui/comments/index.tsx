@@ -151,7 +151,7 @@ export const Comments = ({ options, masterId }: PropType) => {
 											{`${getValueFromGivenObjectByKey(
 												item,
 												"full_name",
-											)}, ${getValueFromGivenObjectByKey(item, "user_tg_id")}`}
+											)}, ${getValueFromGivenObjectByKey(item, "age")}`}
 										</Text>
 										<Text className={"item-date"} lineClamp={1}>
 											{getValueFromGivenObjectByKey(item, "created_at", "")
